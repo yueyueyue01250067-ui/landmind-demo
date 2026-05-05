@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LandMind AI 策略生成页 Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; }
+    .page { max-width: 1300px; margin: 0 auto; }
+    .header { margin-bottom: 22px; }
+    .header h1 { margin: 0; font-size: 2.8rem; letter-spacing: -0.04em; line-height: 1.05; }
+    .header p { margin: 14px 0 0; color: #475569; max-width: 780px; font-size: 1rem; }
+    .page-status { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; align-items: center; }
+    .status-pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 700; font-size: 0.96rem; border: 1px solid #dbeafe; }
+    .status-note { color: #64748b; font-size: 0.95rem; }
+    .main-grid { display: grid; gap: 24px; grid-template-columns: minmax(240px, 280px) minmax(420px, 1fr) minmax(260px, 320px); align-items: start; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 24px; padding: 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06); }
+    .card h2 { margin-top: 0; font-size: 1.2rem; }
+    .card p, .card li { color: #475569; }
+    .summary-card { background: #f8fafc; border-color: #dde5f3; }
+    .summary-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .summary-item { display: grid; gap: 4px; }
+    .summary-item strong { display: block; color: #0f172a; font-size: 0.96rem; }
+    .summary-item span { color: #475569; }
+    .small-tag-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-size: 0.84rem; background: #eef2ff; color: #3730a3; }
+    .tag.secondary { background: #e2e8f0; color: #334155; }
+    .tag.dark { background: #f1f5f9; color: #475569; }
+    .control-card { border-color: #dde4f7; background: #f8fafc; }
+    .group-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; margin-bottom: 18px; }
+    .group-card:last-child { margin-bottom: 0; }
+    .control-group label { display: block; margin-bottom: 12px; font-weight: 700; color: #0f172a; letter-spacing: 0.01em; }
+    .options { display: grid; gap: 12px; }
+    .option-button { border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; background: #ffffff; color: #0f172a; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; text-align: left; }
+    .option-button.selected { background: #4338ca; color: #ffffff; border-color: #4338ca; box-shadow: 0 14px 30px rgba(67, 56, 202, 0.15); }
+    .option-button:hover { transform: translateY(-1px); }
+    .button-row { display: grid; grid-template-columns: 1.8fr 1fr; gap: 12px; margin-top: 24px; }
+    .button-row-secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .button { border: none; border-radius: 16px; padding: 14px 18px; font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button.primary { background: #4338ca; color: #ffffff; box-shadow: 0 18px 40px rgba(67, 56, 202, 0.18); }
+    .button.secondary { background: #ffffff; color: #475569; border: 1px solid #d1d5db; }
+    .button.gray { background: #f8fafc; color: #475569; border: 1px solid #d1d5db; }
+    .button.small { font-size: 0.92rem; padding: 12px 14px; }
+    .status-chip { display: block; margin-top: 22px; padding: 16px 18px; border-radius: 18px; background: #eff6ff; color: #1e3a8a; font-weight: 700; border: 1px solid #dbeafe; }
+    .flow-card { border-radius: 18px; background: #ffffff; border: 1px solid #e2e8f0; padding: 14px 16px; margin-bottom: 10px; }
+    .flow-card.active { border-color: #c7d2fe; background: #eef2ff; }
+    .flow-card h3 { margin: 0 0 8px; font-size: 0.96rem; color: #0f172a; }
+    .flow-card p { margin: 0; color: #475569; font-size: 0.94rem; line-height: 1.6; }
+    .flow-step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .step-number { min-width: 32px; height: 32px; border-radius: 50%; background: #eef2ff; color: #4338ca; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .flow-step h3 { margin: 0; font-size: 0.95rem; }
+    .flow-step p { margin: 4px 0 0; color: #475569; font-size: 0.94rem; line-height: 1.55; }
+    .output-section { margin-top: 34px; }
+    .output-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 22px; }
+    .output-header h2 { margin: 0; font-size: 1.45rem; }
+    .output-header p { margin: 6px 0 0; color: #475569; max-width: 740px; font-size: 0.97rem; }
+    .output-grid { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .result-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 24px; min-height: 220px; display: flex; flex-direction: column; gap: 16px; }
+    .result-card h3 { margin: 0; font-size: 1.05rem; color: #0f172a; }
+    .result-card#output-strategies { background: #f8f9ff; border-color: #c7d2fe; }
+    .result-card ul { margin: 0; padding-left: 20px; color: #475569; }
+    .note { margin-top: 16px; color: #64748b; font-size: 0.94rem; }
+    .footer { margin-top: 30px; padding: 20px 24px; border-radius: 20px; background: #eef2ff; color: #1d4ed8; font-size: 0.97rem; }
+    @media (max-width: 1180px) { .main-grid, .output-grid { grid-template-columns: 1fr; } .button-row { grid-template-columns: 1fr; } .button-row-secondary { grid-template-columns: 1fr; } .page-status { flex-direction: column; align-items: flex-start; } }
+    @media (max-width: 720px) { body { padding: 18px; } .card { padding: 18px; } .group-card { padding: 16px; } .output-header { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>AI 策略生成</h1>
+      <p>基于场地分析与人群需求，推导设计目标、空间策略与分析图框架。此页面为 LandMind 静态 Demo，用于作品集展示与面试演示。</p>
+      <div class="page-status">
+        <span class="status-pill">主页面：推导设置为主操作区</span>
+        <span class="status-note">当前阶段：优化页面交互优先级，弱化 AI 推导链路视觉权重。</span>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="card summary-card" id="input-summary">
+        <h2>项目输入摘要</h2>
+        <ul class="summary-list">
+          <li class="summary-item"><strong>项目</strong><span>社区宠物友好公园设计</span></li>
+          <li class="summary-item"><strong>场地</strong><span>上海市宝山区大场镇社区公园</span></li>
+          <li class="summary-item"><strong>面积</strong><span>约 1.2 公顷</span></li>
+          <li class="summary-item"><strong>场地类型</strong><span>社区公园</span></li>
+          <li class="summary-item"><strong>设计方向</strong><span>宠物友好 / 社区共享</span></li>
+          <li class="summary-item"><strong>目标人群</strong><span>养宠居民、儿童、老人、普通社区居民</span></li>
+          <li class="summary-item"><strong>现状问题</strong><span>人宠混行、宠物设施不足、动线不清、停留节点不足</span></li>
+        </ul>
+        <div class="small-tag-row">
+          <span class="tag">项目背景</span>
+          <span class="tag secondary">输入上下文</span>
+          <span class="tag dark">作品集截图</span>
+        </div>
+      </section>
+
+      <aside class="card control-card" id="control-panel">
+        <h2>推导设置</h2>
+        <div class="group-card">
+          <div class="control-group">
+            <label>推导模式</label>
+            <div class="options" id="mode-options">
+              <button class="option-button selected" data-value="学术严谨">学术严谨</button>
+              <button class="option-button" data-value="创意发散">创意发散</button>
+              <button class="option-button" data-value="快速出稿">快速出稿</button>
+            </div>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="control-group">
+            <label>重点方向</label>
+            <div class="options" id="focus-options">
+              <button class="option-button selected" data-value="宠物友好">宠物友好</button>
+              <button class="option-button selected" data-value="社区共享">社区共享</button>
+              <button class="option-button" data-value="儿童安全">儿童安全</button>
+              <button class="option-button" data-value="老人友好">老人友好</button>
+              <button class="option-button" data-value="生态修复">生态修复</button>
+              <button class="option-button" data-value="课程汇报表达">课程汇报表达</button>
+            </div>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="control-group">
+            <label>输出深度</label>
+            <div class="options" id="depth-options">
+              <button class="option-button" data-value="简洁版">简洁版</button>
+              <button class="option-button selected" data-value="标准版">标准版</button>
+              <button class="option-button" data-value="详细版">详细版</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="button primary" id="generate-strategy">生成设计策略</button>
+          <button class="button secondary" id="regenerate">重新生成</button>
+        </div>
+        <div class="button-row-secondary">
+          <button class="button gray" id="edit-text">编辑文本</button>
+          <button class="button gray" id="confirm-issues">确认核心问题</button>
+          <button class="button secondary" id="generate-frame">生成图面框架</button>
+        </div>
+        <div class="button-row-secondary">
+          <button class="button gray" id="copy-result">复制结果</button>
+          <button class="button secondary" id="save-project">保存到项目</button>
+        </div>
+
+        <div class="status-chip" id="status-chip">当前状态：等待操作</div>
+      </aside>
+
+      <section class="card" id="derivation-flow">
+        <h2>AI 推导链路</h2>
+        <div class="flow-step active">
+          <div class="step-number">1</div>
+          <div>
+            <h3>场地信息输入</h3>
+            <p>从项目基础信息与现状问题出发，建立设计推导上下文。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">2</div>
+          <div>
+            <h3>问题识别</h3>
+            <p>提炼用户当前的关键场地问题和矛盾点。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">3</div>
+          <div>
+            <h3>用户确认核心问题</h3>
+            <p>用户可选择、删除或补充问题，避免 AI 黑箱推导。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">4</div>
+          <div>
+            <h3>人群需求匹配</h3>
+            <p>将目标人群行为转化为空间需求与使用关系。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">5</div>
+          <div>
+            <h3>核心矛盾提炼</h3>
+            <p>将问题与人群需求压缩为关键设计矛盾。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">6</div>
+          <div>
+            <h3>设计目标</h3>
+            <p>从矛盾中生成明确的设计目标，指导后续策略。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">7</div>
+          <div>
+            <h3>设计策略</h3>
+            <p>将设计目标转化为空间策略、分区和设施方案。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-number">8</div>
+          <div>
+            <h3>分析图框架</h3>
+            <p>生成可用于作品集和汇报的图面框架说明。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="output-section">
+      <div class="output-header">
+        <h2>输出结果区</h2>
+        <p>核心成果一目了然，设计策略模块略微突出，便于作品集展示与面试讲解。</p>
+      </div>
+      <div class="output-grid">
+        <div class="result-card" id="output-issues">
+          <h3>核心问题清单</h3>
+          <ul>
+            <li>[重点] 宠物活动空间不足</li>
+            <li>[重点] 人宠活动边界不清</li>
+            <li>[普通] 慢行路径不连续</li>
+            <li>[普通] 社区停留节点不足</li>
+          </ul>
+        </div>
+        <div class="result-card" id="output-goals">
+          <h3>设计目标</h3>
+          <ul>
+            <li>目标 1：建立清晰的人宠分区，降低活动冲突。</li>
+            <li>目标 2：补充宠物友好设施，提升养宠居民使用体验。</li>
+            <li>目标 3：优化慢行系统，提升场地通行与停留体验。</li>
+          </ul>
+        </div>
+        <div class="result-card" id="output-strategies">
+          <h3>设计策略</h3>
+          <ul>
+            <li>策略 1：人宠分区 — 设置宠物活动区、儿童活动区、老人休憩区和共享交流区。</li>
+            <li>策略 2：环形慢行 — 组织连续慢行路径，串联入口、活动区和停留节点。</li>
+            <li>策略 3：设施补充 — 在宠物活动区周边设置饮水点、拾便设施、等候座椅。</li>
+            <li>策略 4：边界缓冲 — 通过绿化带和低矮围合缓冲不同功能区。</li>
+          </ul>
+        </div>
+        <div class="result-card" id="output-frame">
+          <h3>策略分析图框架</h3>
+          <p><strong>图名：</strong>设计策略分析图</p>
+          <p><strong>图层：</strong>场地边界、入口、主路径、功能分区、宠物设施点、共享节点、缓冲绿化。</p>
+          <p><strong>图例：</strong>宠物活动区、儿童活动区、老人休憩区、共享交流区、主要动线、缓冲绿化。</p>
+          <p><strong>标注文案：</strong></p>
+          <ul>
+            <li>“人宠分区降低活动冲突”</li>
+            <li>“环形慢行串联日常活动”</li>
+            <li>“宠物设施提升使用体验”</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">提示：静态页面演示可作为作品集截图素材。按钮提供交互反馈但不调用真实 AI。</p>
+    </section>
+
+    <div class="footer">
+      此页面为 LandMind AI 策略生成页静态 Demo，实现了输入摘要、AI 推导链路、推导控制面板和输出结果区。它适合用于作品集展示与面试讲述。
+    </div>
+  </div>
+
+  <script>
+    const statusChip = document.getElementById('status-chip');
+    const generateBtn = document.getElementById('generate-strategy');
+    const regenerateBtn = document.getElementById('regenerate');
+    const editTextBtn = document.getElementById('edit-text');
+    const confirmIssuesBtn = document.getElementById('confirm-issues');
+    const generateFrameBtn = document.getElementById('generate-frame');
+    const copyResultBtn = document.getElementById('copy-result');
+    const saveProjectBtn = document.getElementById('save-project');
+    const buttons = document.querySelectorAll('.option-button');
+
+    function updateStatus(text) {
+      statusChip.textContent = '当前状态：' + text;
+    }
+
+    function clearSelection(containerId, allowMultiple = false) {
+      const options = document.getElementById(containerId).querySelectorAll('.option-button');
+      options.forEach(button => {
+        if (!allowMultiple) button.classList.remove('selected');
+      });
+    }
+
+    function toggleOption(event, allowMultiple = false) {
+      const btn = event.target;
+      if (allowMultiple) {
+        btn.classList.toggle('selected');
+      } else {
+        const group = btn.parentElement;
+        group.querySelectorAll('.option-button').forEach(item => item.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+    }
+
+    document.getElementById('mode-options').addEventListener('click', event => {
+      if (event.target.classList.contains('option-button')) toggleOption(event, false);
+    });
+    document.getElementById('focus-options').addEventListener('click', event => {
+      if (event.target.classList.contains('option-button')) toggleOption(event, true);
+    });
+    document.getElementById('depth-options').addEventListener('click', event => {
+      if (event.target.classList.contains('option-button')) toggleOption(event, false);
+    });
+
+    generateBtn.addEventListener('click', () => {
+      updateStatus('已生成设计策略，结果可用于图面框架');
+      document.querySelectorAll('#output-issues, #output-goals, #output-strategies, #output-frame').forEach(card => {
+        card.style.borderColor = '#4338ca';
+        card.style.background = '#eef2ff';
+      });
+    });
+
+    regenerateBtn.addEventListener('click', () => {
+      updateStatus('已重新生成，结果已刷新');
+      document.querySelectorAll('#output-issues, #output-goals, #output-strategies, #output-frame').forEach(card => {
+        card.style.borderColor = '#e5e7eb';
+        card.style.background = '#ffffff';
+      });
+    });
+
+    editTextBtn.addEventListener('click', () => updateStatus('编辑模式已激活，可调整输出文本'));
+    confirmIssuesBtn.addEventListener('click', () => updateStatus('已确认核心问题'));
+    generateFrameBtn.addEventListener('click', () => updateStatus('已生成图面框架，准备进入输出页'));
+    copyResultBtn.addEventListener('click', () => updateStatus('已复制结果'));
+    saveProjectBtn.addEventListener('click', () => updateStatus('已保存到项目'));
+  </script>
+</body>
+</html>
