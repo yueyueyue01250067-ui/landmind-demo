@@ -50,21 +50,22 @@ Avoid:
 
 The UI must clearly express:
 
-Site information → Problem identification → User needs → Design goals → Design strategies → Diagram expression
+Project summary → Core judgment → Problem-user-strategy mapping → Strategy results and report copy
 
 Chinese expression:
 
-场地信息 → 问题识别 → 人群需求 → 设计目标 → 设计策略 → 图面表达
+项目摘要与推导设置 → 核心判断选择 → 问题 - 人群 - 策略映射确认 → 策略结果与汇报文案
 
 ## MVP Scope
 
 Only focus on:
 
-1. Project creation and basic information input
-2. Site analysis
-3. User group analysis
-4. Design strategy generation
-5. Analysis diagram framework output
+1. Project summary confirmation
+2. Derivation mode, focus direction, and output depth settings
+3. Core issue candidate selection and confirmation
+4. Core conflict and design goal confirmation
+5. Problem-user-strategy mapping confirmation
+6. Strategy results and copyable report text output
 
 Do not add:
 
@@ -72,21 +73,24 @@ Do not add:
 2. Database
 3. Payment
 4. Multi-user collaboration
-5. Real CAD/GIS parsing
-6. Full master plan generation
-7. Planting plan generation
-8. AI rendering generation
-9. Complex backend
+5. Analysis diagram auto-generation
+6. Drawing brief generation
+7. Sketch reference generation
+8. Real CAD/GIS parsing
+9. Full master plan generation
+10. Planting plan generation
+11. AI rendering generation
+12. Complex backend
 
 ## Priority Pages
 
 Only optimize these pages first:
 
 1. AI strategy generation page
-2. Analysis output page
-3. Homepage / dashboard
+2. Step 2 core judgment flow
+3. Step 4 strategy results and report copy
 
-These three pages must be screenshot-ready.
+These core views must be screenshot-ready.
 
 ## AI Strategy Page Rules
 
