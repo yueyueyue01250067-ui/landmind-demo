@@ -89,6 +89,8 @@
     .flow-card.sub-step h3 { font-size: 0.86rem; }
     .flow-card.sub-step p { font-size: 0.8rem; }
     .flow-card.sub-step.active { background: rgba(79, 70, 229, 0.06); border-left-color: #8b7ee8; opacity: 1; font-weight: 600; }
+    .flow-card.sub-step.completed { opacity: 1; border-left-color: rgba(79, 70, 229, 0.32); }
+    .flow-card.sub-step.pending { opacity: 0.55; }
     .step2-substeps { display: none; }
     .step2-substeps.visible { display: block; }
     .flow-card:last-child { margin-bottom: 0; }
@@ -99,6 +101,9 @@
     .step-number { width: 28px; height: 28px; border-radius: 50%; background: #eef2ff; color: #4338ca; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
     .flow-card h3 { margin: 0; font-size: 0.92rem; color: #17243f; }
     .flow-card p { margin: 0; color: #4f617d; font-size: 0.86rem; line-height: 1.4; }
+    .substep-state { margin-top: 2px; font-size: 0.78rem; color: #6b7890; }
+    .flow-card.sub-step.active .substep-state { color: #4338ca; font-weight: 700; }
+    .flow-card.sub-step.completed .substep-state { color: #27418c; }
     .output-section { margin-top: 34px; }
     .output-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 28px; }
     .output-header h2 { margin: 0; font-size: 1.45rem; color: #17243f; }
@@ -106,8 +111,11 @@
     .output-note { font-size: 0.95rem; color: #5a6b86; }
     .output-grid { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(240px, 1fr)); align-items: stretch; }
     .result-card { background: #ffffff; border-radius: 26px; padding: 28px; border: none; box-shadow: 0 18px 32px rgba(26, 44, 80, 0.06); display: flex; flex-direction: column; gap: 18px; transition: transform .2s ease, box-shadow .2s ease; min-height: 360px; }
-    .issue-card { background: #f8f9ff; border-radius: 18px; padding: 18px; margin-bottom: 16px; }
     .issue-card h4 { margin: 0 0 10px; font-size: 1rem; color: #17243f; }
+    .section-summary { background: #f0f2f7; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+    .section-summary p { margin: 0 0 8px; font-size: 0.9rem; color: #4f617d; }
+    .modify-btn { background: none; border: 1px solid #d1d6e4; border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; color: #4f617d; cursor: pointer; }
+    .modify-btn:hover { background: #e7eefc; }
     .issue-card p { margin: 0 0 8px; color: #4f617d; font-size: 0.95rem; line-height: 1.55; }
     .card-note { margin: 0 0 14px; color: #4f617d; font-size: 0.92rem; }
     .featured-card { background: #f5f7ff; border: 1px solid rgba(79, 70, 229, 0.12); }
@@ -223,6 +231,10 @@
       <p class="card-note">AI 先生成候选核心问题与核心矛盾，用户选择或补充后再继续推导。</p>
       <div class="result-section" id="core-issue-section" data-substep="issues">
         <h4>核心问题候选</h4>
+        <div class="section-summary hidden">
+          <p></p>
+          <button class="modify-btn">修改</button>
+        </div>
         <div class="options-grid" id="core-issue-options">
           <div class="selectable-card selected" data-choice="宠物活动空间不足">
             <div class="selectable-row">
@@ -278,6 +290,10 @@
 
       <div class="result-section hidden" id="core-contradiction-block" data-substep="conflict">
         <h4>核心矛盾候选</h4>
+        <div class="section-summary hidden">
+          <p></p>
+          <button class="modify-btn">修改</button>
+        </div>
         <div class="options-grid" id="core-contradiction-options">
           <div class="selectable-card selected" data-choice="多类人群需求与空间支撑不足">
             <div class="selectable-row">
@@ -324,6 +340,7 @@
           <button class="button primary small" id="confirm-design-goal">确认设计目标</button>
         </div>
       </div>
+      <p class="status-note" id="step2-status">当前：请选择并确认核心问题。</p>
       <div class="return-button-row">
         <button class="button secondary small" id="back-to-setup">返回上一步</button>
       </div>
@@ -429,6 +446,7 @@
             <div class="step-number">•</div>
             <div>
               <h3>核心问题候选</h3>
+              <p class="substep-state">当前</p>
             </div>
           </div>
         </div>
@@ -437,6 +455,7 @@
             <div class="step-number">•</div>
             <div>
               <h3>核心矛盾候选</h3>
+              <p class="substep-state">未开始</p>
             </div>
           </div>
         </div>
@@ -445,6 +464,7 @@
             <div class="step-number">•</div>
             <div>
               <h3>设计目标</h3>
+              <p class="substep-state">未开始</p>
             </div>
           </div>
         </div>
@@ -484,6 +504,11 @@
     const step2SubstepsContainer = document.querySelector('.step2-substeps');
     let currentStep = 1;
     let currentStep2Substep = 'issues';
+    const step2Progress = {
+      issues: 'active',
+      conflict: 'pending',
+      goal: 'pending'
+    };
     const coreIssueOptions = document.getElementById('core-issue-options');
     const coreContradictionBlock = document.getElementById('core-contradiction-block');
     const coreContradictionOptions = document.getElementById('core-contradiction-options');
@@ -506,6 +531,7 @@
     const depthOptions = document.getElementById('depth-options');
     const saveSummaryBtn = document.getElementById('save-summary');
     const progressStatus = document.getElementById('progress-status');
+    const step2Status = document.getElementById('step2-status');
     const stepPanels = document.querySelectorAll('.step-panel');
 
     function updateSelection(event, allowMultiple = false) {
@@ -535,8 +561,7 @@
       if (step2SubstepsContainer) {
         if (step === 2) {
           step2SubstepsContainer.classList.add('visible');
-          currentStep2Substep = 'issues';
-          showStep2Substep('issues');
+          showStep2Substep(currentStep2Substep);
         } else {
           step2SubstepsContainer.classList.remove('visible');
         }
@@ -552,36 +577,118 @@
       }
     }
 
-    function showStep2Substep(substep) {
-      currentStep2Substep = substep;
-      const substepMap = {
-        'issues': 'core-issue-options',
-        'conflict': 'core-contradiction-block',
-        'goal': 'design-goal-block'
-      };
-      const substepLabels = {
-        'issues': '核心问题候选',
-        'conflict': '核心矛盾候选',
-        'goal': '设计目标'
-      };
-      step2SubstepCards.forEach(card => {
-        card.classList.toggle('active', card.dataset.substep === substep);
+    function setStep2Status(message) {
+      if (step2Status) step2Status.textContent = message;
+      if (progressStatus) progressStatus.textContent = message;
+    }
+
+    function resetStep2Progress() {
+      step2Progress.issues = 'active';
+      step2Progress.conflict = 'pending';
+      step2Progress.goal = 'pending';
+      currentStep2Substep = 'issues';
+      ['core-issue-section', 'core-contradiction-block'].forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+        const options = section.querySelector('.options-grid');
+        const summary = section.querySelector('.section-summary');
+        const buttons = section.querySelector('.button-row');
+        if (options) options.classList.remove('hidden');
+        if (buttons) buttons.classList.remove('hidden');
+        if (summary) summary.classList.add('hidden');
       });
-      const targetId = substepMap[substep];
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
+      showStep2Substep('issues');
+      setStep2Status('当前：请选择并确认核心问题。');
+    }
+
+    function updateStep2SubstepStates() {
+      step2SubstepCards.forEach(card => {
+        const state = step2Progress[card.dataset.substep] || 'pending';
+        const stateText = {
+          completed: '已完成',
+          active: '当前',
+          pending: '未开始'
+        }[state];
+        card.classList.toggle('completed', state === 'completed');
+        card.classList.toggle('active', state === 'active');
+        card.classList.toggle('pending', state === 'pending');
+        const stateLabel = card.querySelector('.substep-state');
+        if (stateLabel) stateLabel.textContent = stateText;
+      });
+    }
+
+    function showStep2Substep(substep, shouldScroll = true) {
+      currentStep2Substep = substep;
+      const sections = {
+        issues: document.getElementById('core-issue-section'),
+        conflict: coreContradictionBlock,
+        goal: designGoalBlock
+      };
+      Object.entries(sections).forEach(([key, section]) => {
+        if (!section) return;
+        const isVisible = step2Progress[key] === 'completed' || key === substep;
+        section.classList.toggle('hidden', !isVisible);
+      });
+      updateStep2SubstepStates();
+      const targetElement = sections[substep];
+      if (shouldScroll && targetElement) {
         targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
-    function toggleSelectableCard(card) {
-      card.classList.toggle('selected');
-      const marker = card.querySelector('.select-marker');
-      if (card.classList.contains('selected')) {
-        marker.textContent = '✓';
-      } else {
-        marker.textContent = '';
+    function foldSection(sectionId, summaryText) {
+      const section = document.getElementById(sectionId);
+      const options = section.querySelector('.options-grid');
+      const summary = section.querySelector('.section-summary');
+      const buttons = section.querySelector('.button-row');
+      if (options) options.classList.add('hidden');
+      if (buttons) buttons.classList.add('hidden');
+      if (summary) {
+        summary.querySelector('p').textContent = summaryText;
+        summary.classList.remove('hidden');
       }
+    }
+
+    function unfoldSection(sectionId, substep) {
+      const section = document.getElementById(sectionId);
+      const options = section.querySelector('.options-grid');
+      const summary = section.querySelector('.section-summary');
+      const buttons = section.querySelector('.button-row');
+      if (options) options.classList.remove('hidden');
+      if (buttons) buttons.classList.remove('hidden');
+      if (summary) summary.classList.add('hidden');
+      step2Progress.issues = sectionId === 'core-issue-section' ? 'active' : step2Progress.issues;
+      step2Progress.conflict = sectionId === 'core-contradiction-block' ? 'active' : step2Progress.conflict;
+      if (sectionId === 'core-issue-section') {
+        step2Progress.conflict = 'pending';
+        step2Progress.goal = 'pending';
+        coreContradictionBlock.classList.add('hidden');
+        designGoalBlock.classList.add('hidden');
+        setStep2Status('当前：请选择并确认核心问题。');
+      }
+      if (sectionId === 'core-contradiction-block') {
+        step2Progress.goal = 'pending';
+        designGoalBlock.classList.add('hidden');
+        setStep2Status('当前：请选择并确认核心矛盾。');
+      }
+      showStep2Substep(substep);
+    }
+
+    function toggleSelectableCard(card) {
+      const group = card.closest('.options-grid');
+      const isSingleChoice = group && group.id === 'core-contradiction-options';
+      if (isSingleChoice) {
+        group.querySelectorAll('.selectable-card').forEach(item => {
+          item.classList.remove('selected');
+          const itemMarker = item.querySelector('.select-marker');
+          if (itemMarker) itemMarker.textContent = '';
+        });
+        card.classList.add('selected');
+      } else {
+        card.classList.toggle('selected');
+      }
+      const marker = card.querySelector('.select-marker');
+      if (marker) marker.textContent = card.classList.contains('selected') ? '✓' : '';
     }
 
     modeOptions.addEventListener('click', event => updateSelection(event, false));
@@ -592,9 +699,21 @@
       card.addEventListener('click', () => toggleSelectableCard(card));
     });
 
+    document.querySelectorAll('.modify-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = btn.closest('.result-section');
+        const sectionId = section.id;
+        let substep;
+        if (sectionId === 'core-issue-section') substep = 'issues';
+        else if (sectionId === 'core-contradiction-block') substep = 'conflict';
+        unfoldSection(sectionId, substep);
+      });
+    });
+
     generateBtn.addEventListener('click', () => {
+      resetStep2Progress();
       showStep(2);
-      summaryStatus.textContent = '已生成候选核心问题，进入核心判断选择。';
+      setStep2Status('当前：已生成候选核心问题，请选择并确认。');
     });
 
     saveSummaryBtn.addEventListener('click', () => {
@@ -619,27 +738,48 @@
     });
 
     addCoreIssueBtn.addEventListener('click', () => {
-      alert('新增核心问题已启用：请在真实流程中补充候选内容。');
+      setStep2Status('当前：新增核心问题入口已启用，Demo 中请从候选项继续选择。');
     });
 
     confirmCoreIssuesBtn.addEventListener('click', () => {
-      coreContradictionBlock.classList.remove('hidden');
+      const selectedIssues = Array.from(document.querySelectorAll('#core-issue-options .selectable-card.selected h4')).map(h4 => h4.textContent);
+      if (!selectedIssues.length) {
+        setStep2Status('当前：请至少选择一个核心问题后再确认。');
+        return;
+      }
+      const summaryText = `已确认核心问题：${selectedIssues.join('、')}`;
+      foldSection('core-issue-section', summaryText);
+      step2Progress.issues = 'completed';
+      step2Progress.conflict = 'active';
+      step2Progress.goal = 'pending';
       showStep2Substep('conflict');
-      summaryStatus.textContent = '已确认核心问题，正在生成核心矛盾候选。';
+      setStep2Status(`当前：已确认 ${selectedIssues.length} 个核心问题，请选择核心矛盾。`);
     });
 
     addCoreContradictionBtn.addEventListener('click', () => {
-      alert('新增核心矛盾已启用：请在真实流程中补充候选内容。');
+      setStep2Status('当前：新增核心矛盾入口已启用，Demo 中请从候选项继续选择。');
     });
 
     confirmCoreContradictionBtn.addEventListener('click', () => {
-      designGoalBlock.classList.remove('hidden');
+      const selectedConflictCard = document.querySelector('#core-contradiction-options .selectable-card.selected h4');
+      if (!selectedConflictCard) {
+        setStep2Status('当前：请选择一个核心矛盾后再确认。');
+        return;
+      }
+      const selectedConflict = selectedConflictCard.textContent;
+      const summaryText = `已确认核心矛盾：${selectedConflict}`;
+      foldSection('core-contradiction-block', summaryText);
+      step2Progress.issues = 'completed';
+      step2Progress.conflict = 'completed';
+      step2Progress.goal = 'active';
       showStep2Substep('goal');
-      summaryStatus.textContent = '已确认核心矛盾，设计目标已生成。';
+      setStep2Status('当前：已确认核心矛盾，设计目标已生成。');
     });
 
     confirmDesignGoalBtn.addEventListener('click', () => {
-      summaryStatus.textContent = '设计目标已确认，进入映射关系确认。';
+      step2Progress.goal = 'completed';
+      updateStep2SubstepStates();
+      setStep2Status('当前：设计目标已确认，进入映射关系确认。');
       showStep(3);
     });
 
@@ -669,9 +809,12 @@
     });
 
     backToJudgmentBtn.addEventListener('click', () => {
-      summaryStatus.textContent = '已返回 Step 2，可继续调整核心判断。';
+      step2Progress.issues = 'completed';
+      step2Progress.conflict = 'completed';
+      step2Progress.goal = 'active';
+      currentStep2Substep = 'goal';
       showStep(2);
-      coreIssueOptions.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setStep2Status('当前：已返回 Step 2，可继续调整设计目标或修改前序判断。');
     });
 
     showStep(1);
