@@ -268,7 +268,16 @@
 
     <section class="panel step-panel hidden" id="step-2-panel">
       <h2>Step 2：核心判断选择</h2>
-      <p class="card-note">AI 根据项目主题、场地位置、目标人群与场地现状观察，提炼候选核心问题与核心矛盾，用户确认后再继续推导。</p>
+      <p class="card-note">AI 根据项目主题、场地位置、目标人群、场地现状观察与推导设置，提炼候选核心问题与核心矛盾，用户确认后再继续推导。</p>
+      <div class="step-context-card" id="step2-settings-summary">
+        <h3>当前推导设置</h3>
+        <p class="substep-desc">以下设置来自 Step 1，将影响本轮候选问题的默认推荐方向。</p>
+        <div class="step-context-list">
+          <p><strong>推导模式：</strong><span id="step2-summary-mode">学术严谨</span></p>
+          <p><strong>推荐重点：</strong><span id="step2-summary-focus">宠物友好、人宠边界、社区共享</span></p>
+          <p><strong>输出深度：</strong><span id="step2-summary-depth">标准版</span></p>
+        </div>
+      </div>
       <div class="result-section" id="core-issue-section" data-substep="issues">
         <h4>核心问题候选</h4>
         <p class="substep-desc">AI 已根据项目摘要中的场地现状观察，提炼出以下候选核心问题。你可以选择符合当前项目的问题，也可以补充新的问题。</p>
@@ -529,6 +538,15 @@
     <section class="panel step-panel hidden" id="step-4-panel">
       <h2>Step 4：策略推导结果包</h2>
       <p class="card-note">最终输出基于 AI 候选与用户确认结果，形成可用于前期分析、方案推导和汇报表达的结构化策略结果。</p>
+      <div class="step-context-card" id="final-settings-summary">
+        <h3>本次推导配置</h3>
+        <p class="substep-desc">以下配置来自 Step 1，用于说明本次结果包的推导取向。</p>
+        <div class="step-context-list">
+          <p><strong>推导模式：</strong><span id="final-summary-mode">学术严谨</span></p>
+          <p><strong>推荐重点：</strong><span id="final-summary-focus">宠物友好、人宠边界、社区共享</span></p>
+          <p><strong>输出深度：</strong><span id="final-summary-depth">标准版</span></p>
+        </div>
+      </div>
       <div class="hidden" id="derivation-summary-card">
         <span id="summary-confirmed-issues">尚未确认核心问题</span>
         <span id="summary-confirmed-conflict">尚未确认核心矛盾</span>
@@ -669,11 +687,11 @@
       <h2>流程进度</h2>
       <div class="flow-card active" data-step="1">
         <div class="flow-step">
-          <div class="step-number">1</div>
-          <div>
-            <h3>推导设置</h3>
-            <p>选择模式、方向与深度，AI 生成候选路径。</p>
-          </div>
+            <div class="step-number">1</div>
+            <div>
+              <h3>推导设置</h3>
+              <p>设置推导模式、重点与深度，影响候选问题的推荐方向。</p>
+            </div>
         </div>
       </div>
       <div class="flow-card" data-step="2">
@@ -783,6 +801,12 @@
     const returnAdjustBtn = document.getElementById('return-adjust');
     const finalStatus = document.getElementById('final-status');
     const reportCopyText = document.getElementById('report-copy-text');
+    const step2SummaryMode = document.getElementById('step2-summary-mode');
+    const step2SummaryFocus = document.getElementById('step2-summary-focus');
+    const step2SummaryDepth = document.getElementById('step2-summary-depth');
+    const finalSummaryMode = document.getElementById('final-summary-mode');
+    const finalSummaryFocus = document.getElementById('final-summary-focus');
+    const finalSummaryDepth = document.getElementById('final-summary-depth');
     const summaryConfirmedIssues = document.getElementById('summary-confirmed-issues');
     const summaryConfirmedConflict = document.getElementById('summary-confirmed-conflict');
     const summaryConfirmedGoal = document.getElementById('summary-confirmed-goal');
@@ -1029,6 +1053,59 @@
         .filter(Boolean);
     }
 
+    function getCurrentSettings() {
+      const mode = document.querySelector('#mode-options .option-button.selected')?.dataset.value || '学术严谨';
+      const focuses = Array.from(document.querySelectorAll('#focus-options .option-button.selected'))
+        .map(item => item.dataset.value || item.textContent.trim())
+        .filter(Boolean);
+      const depth = document.querySelector('#depth-options .option-button.selected')?.dataset.value || '标准版';
+
+      return { mode, focuses, depth };
+    }
+
+    function formatFocuses(focuses) {
+      return focuses.length ? focuses.join('、') : '未选择推荐重点';
+    }
+
+    function updateStep2SettingsSummary() {
+      const settings = getCurrentSettings();
+      step2SummaryMode.textContent = settings.mode;
+      step2SummaryFocus.textContent = formatFocuses(settings.focuses);
+      step2SummaryDepth.textContent = settings.depth;
+    }
+
+    function updateFinalSettingsSummary() {
+      const settings = getCurrentSettings();
+      finalSummaryMode.textContent = settings.mode;
+      finalSummaryFocus.textContent = formatFocuses(settings.focuses);
+      finalSummaryDepth.textContent = settings.depth;
+    }
+
+    function setCoreIssueCardSelected(card, isSelected) {
+      card.classList.toggle('selected', isSelected);
+      const marker = card.querySelector('.select-marker');
+      if (marker) marker.textContent = isSelected ? '✓' : '';
+    }
+
+    function applyFocusToDefaultIssues() {
+      const settings = getCurrentSettings();
+      const focusIssueMap = {
+        '宠物友好': '宠物活动空间不足',
+        '人宠边界': '人宠活动边界不清',
+        '慢行组织': '慢行系统不连续',
+        '社区共享': '停留节点不足'
+      };
+      const defaultIssues = settings.focuses.length
+        ? settings.focuses.map(focus => focusIssueMap[focus]).filter(Boolean)
+        : ['宠物活动空间不足', '人宠活动边界不清'];
+
+      document.querySelectorAll('#core-issue-options .selectable-card').forEach(card => {
+        const isPresetCard = Object.values(focusIssueMap).includes(card.dataset.choice);
+        if (!isPresetCard) return;
+        setCoreIssueCardSelected(card, defaultIssues.includes(card.dataset.choice));
+      });
+    }
+
     function updateDerivationSummary() {
       const issues = getSelectedTexts('#core-issue-options .selectable-card.selected h4');
       const conflict = document.querySelector('#core-contradiction-options .selectable-card.selected h4');
@@ -1160,6 +1237,7 @@
 
     function updateFinalOutput() {
       updateDerivationSummary();
+      updateFinalSettingsSummary();
       updateFinalIssueList();
       updateFinalMappingTable();
       updateFinalStrategyList();
@@ -1387,6 +1465,8 @@
 
     generateBtn.addEventListener('click', () => {
       resetStep2Progress();
+      updateStep2SettingsSummary();
+      applyFocusToDefaultIssues();
       showStep(2);
       setStep2Status('当前：已基于项目摘要生成核心判断候选，请选择并确认核心问题。');
     });
