@@ -619,7 +619,7 @@
 
         <div class="result-card">
           <h3>设计目标归纳</h3>
-          <p>基于 Step 2 确认的阶段性目标与 Step 3 的映射关系，归纳生成可用于方案表达的设计目标。</p>
+          <p id="design-goal-summary">基于 Step 2 确认的阶段性目标与 Step 3 的映射关系，归纳生成可用于方案表达的设计目标。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-goals">复制设计目标</button>
             <span class="copy-feedback" id="copy-goals-feedback"></span>
@@ -1235,11 +1235,56 @@
       });
     }
 
+    const designGoalMap = {
+      '人宠活动边界不清': '明确人宠活动边界，降低儿童、老人、养宠居民之间的空间冲突。',
+      '宠物活动空间不足': '补足宠物活动空间与基础服务设施，提升养宠居民的日常使用体验。',
+      '慢行系统不连续': '优化连续慢行路径，串联入口、活动区与停留节点，提升场地可达性。',
+      '停留节点不足': '植入共享停留节点，增强居民休憩、交流与看护体验。',
+      '儿童活动与宠物活动存在安全冲突': '分离儿童活动与宠物活动空间，并通过缓冲边界降低安全风险。'
+    };
+
+    function updateFinalDesignGoals() {
+      const designGoalList = document.getElementById('design-goal-list');
+      const designGoalSummary = document.getElementById('design-goal-summary');
+      if (!designGoalList) return;
+
+      const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
+      const confirmedGoal = document.querySelector('#design-goal-block .selectable-card.selected p')?.textContent.trim();
+      const goalTexts = [];
+
+      selectedIssues.forEach(issue => {
+        const goalText = designGoalMap[issue];
+        if (goalText && !goalTexts.includes(goalText)) goalTexts.push(goalText);
+      });
+
+      if (designGoalSummary) {
+        designGoalSummary.textContent = confirmedGoal
+          ? `围绕“${confirmedGoal}”，本轮设计目标归纳为：`
+          : '基于 Step 3 的映射关系，归纳生成可用于方案表达的设计目标。';
+      }
+
+      designGoalList.innerHTML = '';
+
+      if (!goalTexts.length) {
+        const item = document.createElement('li');
+        item.textContent = '暂无可生成的设计目标，请返回 Step 3 确认至少一条映射关系。';
+        designGoalList.appendChild(item);
+        return;
+      }
+
+      goalTexts.forEach(goalText => {
+        const item = document.createElement('li');
+        item.textContent = goalText;
+        designGoalList.appendChild(item);
+      });
+    }
+
     function updateFinalOutput() {
       updateDerivationSummary();
       updateFinalSettingsSummary();
       updateFinalIssueList();
       updateFinalMappingTable();
+      updateFinalDesignGoals();
       updateFinalStrategyList();
     }
 
