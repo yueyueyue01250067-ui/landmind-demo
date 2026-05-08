@@ -1410,8 +1410,37 @@
       const audienceText = audienceList.length ? audienceList.join('、') : '相关使用人群';
       const goalText = goals.length ? goals.join('；') : '已确认的阶段性设计目标';
       const strategyText = strategies.length ? strategies.join('、') : '相应空间组织';
+      const settings = getCurrentSettings();
 
-      reportCopyText.textContent = `本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以提升场地的安全性、秩序性与社区共享体验。`;
+      if (settings.depth === '简洁版') {
+        if (settings.mode === '创意发散') {
+          reportCopyText.textContent = `本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}塑造更友好的人宠共处体验与社区共享活力。`;
+        } else if (settings.mode === '快速出稿') {
+          reportCopyText.textContent = `本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，提升场地安全性、秩序性与共享体验。`;
+        } else {
+          reportCopyText.textContent = `本项目基于${issueText}，围绕${goalText}，提出${strategyText}，以回应${audienceText}的核心使用需求。`;
+        }
+        return;
+      }
+
+      if (settings.depth === '详细版') {
+        if (settings.mode === '创意发散') {
+          reportCopyText.textContent = `本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，使宠物友好、邻里交流与公共秩序在同一场地中形成平衡。`;
+        } else if (settings.mode === '快速出稿') {
+          reportCopyText.textContent = `本项目确认的核心问题为${issueText}，主要影响${audienceText}。设计围绕${goalText}展开，采用${strategyText}进行回应。整体逻辑是先识别场地问题，再匹配人群需求，最后转化为空间策略，重点提升场地安全性、使用秩序和社区共享体验，便于后续方案深化和汇报表达。`;
+        } else {
+          reportCopyText.textContent = `本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并进一步提升场地安全性、秩序性与社区共享体验。`;
+        }
+        return;
+      }
+
+      if (settings.mode === '创意发散') {
+        reportCopyText.textContent = `本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，塑造更清晰的人宠共处边界、更连续的空间体验与更有活力的社区共享场景。`;
+      } else if (settings.mode === '快速出稿') {
+        reportCopyText.textContent = `本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，提升安全性、秩序性与社区共享体验。`;
+      } else {
+        reportCopyText.textContent = `本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以提升场地的安全性、秩序性与社区共享体验。`;
+      }
     }
 
     function updateFinalOutput() {
@@ -1649,7 +1678,7 @@
       updateStep2SettingsSummary();
       applyFocusToDefaultIssues();
       showStep(2);
-      setStep2Status('当前：已基于项目摘要生成核心判断候选，请选择并确认核心问题。');
+      setStep2Status('当前：已基于项目摘要生成核心判断候选，请选择并确认核心问题。本轮为规则模拟推导，暂不接入真实 AI 重新分析。');
     });
 
     saveSummaryBtn.addEventListener('click', () => {
@@ -1659,7 +1688,7 @@
       });
       saveSummaryBtn.classList.add('hidden');
       editSummaryBtn.classList.remove('hidden');
-      summaryStatus.textContent = '摘要已更新，将基于新信息继续推导。';
+      summaryStatus.textContent = '摘要已更新。当前 Demo 会保留编辑后的展示内容，但候选问题仍基于示例项目规则生成。';
     });
 
 
