@@ -948,6 +948,19 @@
       }
     }
 
+    function resetSectionSelectionState(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      const options = section.querySelector('.options-grid');
+      const summary = section.querySelector('.section-summary');
+      const buttons = section.querySelector('.button-row');
+      const inlineAdd = section.querySelector('.inline-add');
+      if (options) options.classList.remove('hidden');
+      if (buttons) buttons.classList.remove('hidden');
+      if (inlineAdd) inlineAdd.classList.add('hidden');
+      if (summary) summary.classList.add('hidden');
+    }
+
     function unfoldSection(sectionId, substep) {
       const section = document.getElementById(sectionId);
       const options = section.querySelector('.options-grid');
@@ -1051,6 +1064,83 @@
       return Array.from(document.querySelectorAll(selector))
         .map(item => item.textContent.trim())
         .filter(Boolean);
+    }
+
+    function getSelectedCoreIssues() {
+      return getSelectedTexts('#core-issue-options .selectable-card.selected h4');
+    }
+
+    function hasIssue(issues, issueName) {
+      return issues.includes(issueName);
+    }
+
+    function selectCoreContradictionByText(targetText) {
+      coreContradictionOptions.querySelectorAll('.selectable-card').forEach(card => {
+        const cardText = card.querySelector('h4')?.textContent.trim() || '';
+        const isSelected = cardText === targetText;
+        card.classList.toggle('selected', isSelected);
+        const marker = card.querySelector('.select-marker');
+        if (marker) marker.textContent = isSelected ? '✓' : '';
+      });
+    }
+
+    function updateRecommendedCoreContradiction() {
+      const selectedIssues = getSelectedCoreIssues();
+      const multiGroupConflict = '社区公园需要服务多类人群，但现有空间边界与设施支撑不足。';
+      const humanPetConflict = '养宠活动需求增加，但公共空间尚未形成安全有序的人宠共处关系。';
+      const pathNodeConflict = '场地具备社区共享潜力，但路径、节点和功能组织较弱。';
+      let recommendedConflict = multiGroupConflict;
+
+      if (selectedIssues.length >= 3) {
+        recommendedConflict = multiGroupConflict;
+      } else if (
+        hasIssue(selectedIssues, '宠物活动空间不足') ||
+        hasIssue(selectedIssues, '人宠活动边界不清')
+      ) {
+        recommendedConflict = humanPetConflict;
+      } else if (
+        hasIssue(selectedIssues, '慢行系统不连续') ||
+        hasIssue(selectedIssues, '停留节点不足')
+      ) {
+        recommendedConflict = pathNodeConflict;
+      }
+
+      selectCoreContradictionByText(recommendedConflict);
+    }
+
+    function updateStep2DesignGoal() {
+      const selectedIssues = getSelectedCoreIssues();
+      const selectedConflict = document.querySelector('#core-contradiction-options .selectable-card.selected h4')?.textContent.trim() || '';
+      const goalCard = document.querySelector('#design-goal-block .selectable-card.selected');
+      const goalTextElement = goalCard?.querySelector('p');
+      if (!goalCard || !goalTextElement) return;
+
+      let goalText = '建立安全、有序、可共享的社区活动空间。';
+
+      if (
+        hasIssue(selectedIssues, '宠物活动空间不足') &&
+        hasIssue(selectedIssues, '人宠活动边界不清')
+      ) {
+        goalText = '建立宠物活动空间明确、人宠边界清晰、社区使用秩序更安全的共享公园空间。';
+      } else if (
+        hasIssue(selectedIssues, '慢行系统不连续') &&
+        hasIssue(selectedIssues, '停留节点不足')
+      ) {
+        goalText = '构建连续慢行路径与多层级停留节点，提升社区公园的可达性、停留性与日常交流体验。';
+      } else if (hasIssue(selectedIssues, '儿童活动与宠物活动存在安全冲突')) {
+        goalText = '分离儿童活动与宠物活动空间，通过缓冲边界和路径分流降低安全风险。';
+      } else if (hasIssue(selectedIssues, '宠物活动空间不足')) {
+        goalText = '补足宠物活动空间与基础服务设施，提升养宠居民的日常使用体验。';
+      } else if (hasIssue(selectedIssues, '人宠活动边界不清')) {
+        goalText = '明确人宠活动边界与活动秩序，降低不同人群之间的空间冲突。';
+      } else if (selectedConflict.includes('路径、节点和功能组织较弱')) {
+        goalText = '构建连续慢行路径与多层级停留节点，提升社区公园的可达性、停留性与日常交流体验。';
+      } else if (selectedConflict.includes('人宠共处关系')) {
+        goalText = '建立宠物活动空间明确、人宠边界清晰、社区使用秩序更安全的共享公园空间。';
+      }
+
+      goalTextElement.textContent = goalText;
+      goalCard.dataset.choice = goalText;
     }
 
     function getCurrentSettings() {
@@ -1193,14 +1283,14 @@
       '儿童活动与宠物活动存在安全冲突': ['边界缓冲策略']
     };
 
-    function createStrategyItem(strategyName, strategy) {
+    function createStrategyItem(strategyName, strategy, relatedIssuesText) {
       const item = document.createElement('li');
 
       const title = document.createElement('strong');
       title.textContent = strategyName;
 
       const related = document.createElement('p');
-      related.innerHTML = `<strong>对应问题：</strong>${strategy.relatedIssues}`;
+      related.innerHTML = `<strong>对应问题：</strong>${relatedIssuesText || strategy.relatedIssues}`;
 
       const action = document.createElement('p');
       action.innerHTML = `<strong>空间动作：</strong>${strategy.action}`;
@@ -1214,9 +1304,12 @@
 
       const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
       const strategyNames = [];
+      const strategyIssueMap = {};
       selectedIssues.forEach(issue => {
         (issueStrategyMap[issue] || []).forEach(strategyName => {
           if (!strategyNames.includes(strategyName)) strategyNames.push(strategyName);
+          if (!strategyIssueMap[strategyName]) strategyIssueMap[strategyName] = [];
+          if (!strategyIssueMap[strategyName].includes(issue)) strategyIssueMap[strategyName].push(issue);
         });
       });
 
@@ -1231,7 +1324,8 @@
 
       strategyNames.forEach(strategyName => {
         const strategy = strategyLibrary[strategyName];
-        if (strategy) finalStrategyList.appendChild(createStrategyItem(strategyName, strategy));
+        const relatedIssuesText = (strategyIssueMap[strategyName] || []).join('、');
+        if (strategy) finalStrategyList.appendChild(createStrategyItem(strategyName, strategy, relatedIssuesText));
       });
     }
 
@@ -1607,11 +1701,13 @@
     });
 
     confirmCoreIssuesBtn.addEventListener('click', () => {
-      const selectedIssues = Array.from(document.querySelectorAll('#core-issue-options .selectable-card.selected h4')).map(h4 => h4.textContent);
+      const selectedIssues = getSelectedCoreIssues();
       if (!selectedIssues.length) {
         setStep2Status('当前：请至少选择一个核心问题后再确认。');
         return;
       }
+      updateRecommendedCoreContradiction();
+      resetSectionSelectionState('core-contradiction-block');
       const summaryText = `核心问题：${selectedIssues.join('、')}`;
       foldSection('core-issue-section', summaryText);
       step2Progress.issues = 'completed';
@@ -1657,6 +1753,7 @@
       const selectedConflict = selectedConflictCard.textContent;
       const summaryText = `核心矛盾：${selectedConflict}`;
       foldSection('core-contradiction-block', summaryText);
+      updateStep2DesignGoal();
       step2Progress.issues = 'completed';
       step2Progress.conflict = 'completed';
       step2Progress.goal = 'active';
@@ -1678,6 +1775,7 @@
         setStep2Status('请至少确认一条映射关系后再生成结果包。');
         return;
       }
+      clearCopyFeedback();
       updateFinalOutput();
       showStep(4);
       finalStatus.textContent = '当前结果为 AI + 用户确认的协同推导输出。';
@@ -1700,6 +1798,7 @@
     });
 
     returnAdjustBtn.addEventListener('click', () => {
+      clearCopyFeedback();
       showStep(3);
       finalStatus.textContent = '已返回 Step 3，可继续调整映射关系。';
     });
@@ -1712,6 +1811,7 @@
     });
 
     backToJudgmentBtn.addEventListener('click', () => {
+      clearCopyFeedback();
       step2Progress.issues = 'completed';
       step2Progress.conflict = 'completed';
       step2Progress.goal = 'active';
