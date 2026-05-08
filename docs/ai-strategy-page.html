@@ -133,6 +133,23 @@
     .result-card li { margin-bottom: 8px; }
     .result-card li:last-child { margin-bottom: 0; }
     .strategy-content { padding-bottom: 24px; }
+    .result-stack { display: grid; gap: 18px; }
+    .result-stack .result-card { min-height: auto; gap: 12px; padding: 24px; }
+    .result-card.core-output { background: #f8f9ff; border: 1px solid rgba(79, 70, 229, 0.14); }
+    .result-table-wrap { width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid rgba(84, 110, 164, 0.14); }
+    .result-table { width: 100%; min-width: 760px; border-collapse: collapse; background: #ffffff; }
+    .result-table th, .result-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(84, 110, 164, 0.12); color: #4f617d; }
+    .result-table th { background: #eef2ff; color: #17243f; font-size: 0.92rem; }
+    .result-table tr:last-child td { border-bottom: 0; }
+    .priority-issue-list { display: grid; gap: 12px; }
+    .priority-issue-card { display: grid; gap: 8px; padding: 16px; border-radius: 16px; background: #ffffff; border: 1px solid rgba(84, 110, 164, 0.12); }
+    .priority-badge { display: inline-flex; align-items: center; width: max-content; padding: 4px 10px; border-radius: 999px; background: #e7eefc; color: #27418c; font-size: 0.78rem; font-weight: 700; }
+    .priority-title { margin: 0; font-size: 1rem; color: #17243f; font-weight: 800; }
+    .priority-desc { margin: 0; color: #4f617d; line-height: 1.55; }
+    .module-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+    .strategy-list { display: grid; gap: 14px; padding-left: 20px; list-style: decimal; }
+    .strategy-list li { margin: 0; padding: 16px; border-radius: 16px; background: #ffffff; border: 1px solid rgba(84, 110, 164, 0.12); }
+    .strategy-list p { margin-top: 6px; }
     .derivation-summary-card { min-height: auto; background: #f5f7ff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
     .derivation-summary-list { display: grid; gap: 10px; }
     .derivation-summary-list p { margin: 0; line-height: 1.55; }
@@ -401,50 +418,133 @@
     </section>
 
     <section class="panel step-panel hidden" id="step-4-panel">
-      <h2>Step 4：策略结果与汇报文案</h2>
-      <p class="card-note">最终输出基于 AI 候选 + 用户确认的协同推导结果。</p>
-      <div class="result-card derivation-summary-card" id="derivation-summary-card">
-        <h3>推导依据摘要</h3>
-        <div class="derivation-summary-list">
-          <p><strong>核心问题：</strong><span id="summary-confirmed-issues">尚未确认核心问题</span></p>
-          <p><strong>核心矛盾：</strong><span id="summary-confirmed-conflict">尚未确认核心矛盾</span></p>
-          <p><strong>设计目标：</strong><span id="summary-confirmed-goal">尚未确认设计目标</span></p>
-          <p><strong>映射关系：</strong><span id="summary-confirmed-mapping">尚未确认映射关系</span></p>
+      <h2>Step 4：策略推导结果包</h2>
+      <p class="card-note">最终输出基于 AI 候选与用户确认结果，形成可用于前期分析、方案推导和汇报表达的结构化策略结果。</p>
+      <div class="hidden" id="derivation-summary-card">
+        <span id="summary-confirmed-issues">尚未确认核心问题</span>
+        <span id="summary-confirmed-conflict">尚未确认核心矛盾</span>
+        <span id="summary-confirmed-goal">尚未确认设计目标</span>
+        <span id="summary-confirmed-mapping">尚未确认映射关系</span>
+      </div>
+      <div class="result-stack">
+        <div class="result-card">
+          <h3>优先级核心问题清单</h3>
+          <p>以下问题来自用户在 Step 2 中确认后的核心判断，并按对后续设计推导的影响程度排序。</p>
+          <div class="module-actions">
+            <button class="button tertiary small" id="copy-issues">复制问题清单</button>
+          </div>
+          <div class="priority-issue-list">
+            <div class="priority-issue-card">
+              <span class="priority-badge">优先级 1</span>
+              <h4 class="priority-title">问题名称：人宠活动边界不清</h4>
+              <p class="priority-desc">影响说明：不同人群和宠物活动交叉，容易造成安全冲突与使用干扰。</p>
+            </div>
+            <div class="priority-issue-card">
+              <span class="priority-badge">优先级 2</span>
+              <h4 class="priority-title">问题名称：宠物活动空间不足</h4>
+              <p class="priority-desc">影响说明：宠物活动需求缺少明确空间承载，容易加剧人宠混行与设施不足问题。</p>
+            </div>
+            <div class="priority-issue-card">
+              <span class="priority-badge">优先级 3</span>
+              <h4 class="priority-title">问题名称：慢行系统不连续</h4>
+              <p class="priority-desc">影响说明：日常通行、散步和遛宠路径缺乏连续组织，影响可达性与停留体验。</p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="result-card active-output strategy-content">
-        <h3>设计策略</h3>
-        <ul>
-          <li><strong>1. 人宠分区：</strong>划分宠物活动区、儿童活动区、老人休憩区和共享交流区。</li>
-          <li><strong>2. 环形慢行：</strong>组织连续路径，串联入口、活动区和停留节点。</li>
-          <li><strong>3. 设施补充：</strong>配置饮水点、拾便设施、等候座椅和提示标识。</li>
-          <li><strong>4. 边界缓冲：</strong>通过绿化、低矮围合和距离退让降低空间干扰。</li>
-        </ul>
-      </div>
-      <div class="result-card active-output">
-        <h3>空间动作</h3>
-        <ul>
-          <li>设置独立宠物区与缓冲绿带。</li>
-          <li>构建环形慢行环线与分层次停留节点。</li>
-          <li>补充饮水、座椅、提示标识等服务设施。</li>
-          <li>优化儿童与老人活动区的无障碍连接。</li>
-        </ul>
-      </div>
-      <div class="result-card active-output">
-        <h3>预期效果</h3>
-        <ul>
-          <li>降低人宠冲突，提升场地安全感。</li>
-          <li>增强慢行连贯性，提升日常通行体验。</li>
-          <li>提高社区共享使用率与停留舒适度。</li>
-        </ul>
-      </div>
-      <div class="result-card active-output">
-        <h3>可复制汇报文案</h3>
-        <p id="report-copy-text">本项目基于社区公园中人宠活动混杂、空间边界不清和慢行系统不连续等问题，提出人宠分区、环形慢行、设施补充和边界缓冲等设计策略。通过明确不同人群的活动空间与使用路径，提升场地安全性、日常使用效率和社区共享体验。</p>
-      </div>
-      <div class="button-row button-subgroup">
-        <button class="button secondary small" id="copy-report">复制文案</button>
-        <button class="button tertiary small" id="save-project">保存成果</button>
+
+        <div class="result-card core-output">
+          <h3>问题 - 人群 - 需求 - 策略映射表</h3>
+          <p>将核心问题转化为人群需求与设计策略，帮助用户解释“为什么这样设计”。</p>
+          <div class="result-table-wrap">
+            <table class="result-table">
+              <thead>
+                <tr>
+                  <th>问题</th>
+                  <th>影响人群</th>
+                  <th>需求表现</th>
+                  <th>对应策略</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>人宠活动边界不清</td>
+                  <td>儿童、老人、养宠居民</td>
+                  <td>安全活动、低干扰通行、明确宠物活动区域</td>
+                  <td>功能分区、缓冲边界、路径分流</td>
+                </tr>
+                <tr>
+                  <td>宠物活动空间不足</td>
+                  <td>养宠居民、儿童、老人</td>
+                  <td>独立遛宠空间、宠物活动设施、减少活动干扰</td>
+                  <td>宠物活动区、宠物设施补充、边界缓冲</td>
+                </tr>
+                <tr>
+                  <td>慢行系统不连续</td>
+                  <td>老人、普通居民、养宠居民</td>
+                  <td>连续步行路径、舒适停留节点、清晰动线组织</td>
+                  <td>环形慢行、节点串联、入口路径优化</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h3>设计目标</h3>
+          <p>基于已确认问题与人群需求，归纳生成阶段性设计目标。</p>
+          <div class="module-actions">
+            <button class="button tertiary small" id="copy-goals">复制设计目标</button>
+          </div>
+          <ol id="design-goal-list">
+            <li>建立清晰的人宠活动边界，降低不同人群之间的空间冲突。</li>
+            <li>补足宠物友好设施，提升养宠居民的日常使用体验。</li>
+            <li>优化慢行路径与停留节点，提高社区公园的可达性和停留舒适度。</li>
+          </ol>
+        </div>
+
+        <div class="result-card core-output">
+          <h3>设计策略清单</h3>
+          <p>输出可指导空间设计的策略动作，每条策略包含策略名称、对应问题和空间动作。</p>
+          <div class="module-actions">
+            <button class="button tertiary small" id="copy-strategies">复制策略清单</button>
+          </div>
+          <ol class="strategy-list">
+            <li>
+              <strong>人宠分区策略</strong>
+              <p><strong>对应问题：</strong>人宠活动边界不清、宠物活动空间不足</p>
+              <p><strong>空间动作：</strong>划分宠物活动区、儿童活动区、老人休憩区和共享交流区，并通过空间距离控制活动干扰。</p>
+            </li>
+            <li>
+              <strong>环形慢行组织策略</strong>
+              <p><strong>对应问题：</strong>慢行系统不连续</p>
+              <p><strong>空间动作：</strong>组织连续环形慢行路径，串联入口、宠物活动区、休憩节点和共享活动区。</p>
+            </li>
+            <li>
+              <strong>宠物设施补充策略</strong>
+              <p><strong>对应问题：</strong>宠物活动空间不足</p>
+              <p><strong>空间动作：</strong>补充宠物饮水点、拾便设施、等候座椅、宠物活动器械和提示标识。</p>
+            </li>
+            <li>
+              <strong>边界缓冲策略</strong>
+              <p><strong>对应问题：</strong>人宠活动边界不清、儿童活动与宠物活动存在安全冲突</p>
+              <p><strong>空间动作：</strong>通过绿化缓冲、低矮围合、铺装变化和距离退让，降低不同活动之间的干扰。</p>
+            </li>
+            <li>
+              <strong>共享停留节点植入策略</strong>
+              <p><strong>对应问题：</strong>停留节点不足</p>
+              <p><strong>空间动作：</strong>在慢行路径交汇处设置座椅、遮荫、交流空间和小型活动节点，提升社区停留体验。</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="result-card">
+          <h3>可复制汇报段落</h3>
+          <p>将前面的推导结果转化为可直接用于方案汇报的表达。</p>
+          <p id="report-copy-text">本项目基于社区公园中宠物活动空间不足、人宠活动边界不清和慢行系统不连续等核心问题，结合养宠居民、儿童、老人和普通社区居民的使用需求，形成问题 - 人群 - 需求 - 策略的推导关系，并提出人宠分区、环形慢行、宠物设施补充、边界缓冲和共享停留节点植入等设计策略。通过建立清晰的活动边界、完善宠物友好设施和优化慢行节点组织，提升场地安全性、日常使用效率与社区共享体验。</p>
+          <div class="module-actions">
+            <button class="button tertiary small" id="copy-report">复制汇报段落</button>
+          </div>
+        </div>
       </div>
       <div class="return-button-row">
         <button class="button secondary small" id="return-adjust">返回上一步</button>
@@ -559,8 +659,10 @@
     const cancelAddCoreContradictionBtn = document.getElementById('cancel-add-core-contradiction');
     const confirmDesignGoalBtn = document.getElementById('confirm-design-goal');
     const confirmMappingBtn = document.getElementById('confirm-mapping');
+    const copyIssuesBtn = document.getElementById('copy-issues');
+    const copyGoalsBtn = document.getElementById('copy-goals');
+    const copyStrategiesBtn = document.getElementById('copy-strategies');
     const copyReportBtn = document.getElementById('copy-report');
-    const saveProjectBtn = document.getElementById('save-project');
     const returnAdjustBtn = document.getElementById('return-adjust');
     const finalStatus = document.getElementById('final-status');
     const reportCopyText = document.getElementById('report-copy-text');
@@ -837,25 +939,78 @@
 
     async function copyReportText() {
       const reportText = reportCopyText ? reportCopyText.textContent.trim() : '';
-      if (!reportText) {
-        finalStatus.textContent = '复制失败，请手动选中文案复制。';
+      copyTextToClipboard(
+        reportText,
+        '已复制汇报段落，可直接粘贴到汇报文档。',
+        '复制失败，请手动选中汇报段落复制。'
+      );
+    }
+
+    async function copyTextToClipboard(text, successMessage, failMessage) {
+      const copyText = text ? text.trim() : '';
+      if (!copyText) {
+        finalStatus.textContent = failMessage;
         return;
       }
-
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(reportText);
-        } else if (!fallbackCopyText(reportText)) {
+          await navigator.clipboard.writeText(copyText);
+        } else if (!fallbackCopyText(copyText)) {
           throw new Error('Clipboard unavailable');
         }
-        finalStatus.textContent = '已复制，可直接粘贴到汇报文档。';
+        finalStatus.textContent = successMessage;
       } catch (error) {
-        if (fallbackCopyText(reportText)) {
-          finalStatus.textContent = '已复制，可直接粘贴到汇报文档。';
+        if (fallbackCopyText(copyText)) {
+          finalStatus.textContent = successMessage;
         } else {
-          finalStatus.textContent = '复制失败，请手动选中文案复制。';
+          finalStatus.textContent = failMessage;
         }
       }
+    }
+
+    function copyIssueList() {
+      const issueLines = Array.from(document.querySelectorAll('.priority-issue-card .priority-title'))
+        .map(title => title.textContent.trim().replace(/^问题名称：/, ''))
+        .filter(Boolean)
+        .map((text, index) => `${index + 1}. ${text}`);
+
+      copyTextToClipboard(
+        issueLines.join('\n'),
+        '已复制问题清单，可直接粘贴使用。',
+        '复制失败，请手动复制问题清单。'
+      );
+    }
+
+    function copyDesignGoals() {
+      const goalLines = Array.from(document.querySelectorAll('#design-goal-list li'))
+        .map(item => item.textContent.trim())
+        .filter(Boolean)
+        .map((text, index) => `${index + 1}. ${text}`);
+
+      copyTextToClipboard(
+        goalLines.join('\n'),
+        '已复制设计目标，可直接粘贴到方案说明。',
+        '复制失败，请手动复制设计目标。'
+      );
+    }
+
+    function copyStrategyList() {
+      const strategyLines = Array.from(document.querySelectorAll('.strategy-list li'))
+        .map((item, index) => {
+          const strategyName = item.querySelector('strong')?.textContent.trim() || '';
+          const actionText = Array.from(item.querySelectorAll('p'))
+            .map(paragraph => paragraph.textContent.trim())
+            .find(text => text.includes('空间动作：')) || '';
+          const action = actionText.replace(/^空间动作：/, '');
+          return strategyName && action ? `${index + 1}. ${strategyName}：${action}` : '';
+        })
+        .filter(Boolean);
+
+      copyTextToClipboard(
+        strategyLines.join('\n'),
+        '已复制设计策略清单，可直接粘贴到设计说明。',
+        '复制失败，请手动复制设计策略。'
+      );
     }
 
     modeOptions.addEventListener('click', event => updateSelection(event, false));
@@ -1002,12 +1157,20 @@
       finalStatus.textContent = '当前结果为 AI + 用户确认的协同推导输出。';
     });
 
-    copyReportBtn.addEventListener('click', () => {
-      copyReportText();
+    copyIssuesBtn.addEventListener('click', () => {
+      copyIssueList();
     });
 
-    saveProjectBtn.addEventListener('click', () => {
-      finalStatus.textContent = '已保存成果。';
+    copyGoalsBtn.addEventListener('click', () => {
+      copyDesignGoals();
+    });
+
+    copyStrategiesBtn.addEventListener('click', () => {
+      copyStrategyList();
+    });
+
+    copyReportBtn.addEventListener('click', () => {
+      copyReportText();
     });
 
     returnAdjustBtn.addEventListener('click', () => {
