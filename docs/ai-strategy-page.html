@@ -149,6 +149,9 @@
     .priority-title { margin: 0; font-size: 1rem; color: #17243f; font-weight: 800; }
     .priority-desc { margin: 0; color: #4f617d; line-height: 1.55; }
     .module-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+    .copy-feedback { display: inline-flex; align-items: center; min-height: 20px; color: #27418c; font-size: 0.86rem; }
+    .copy-feedback.error { color: #b42318; }
+    .copy-feedback.success { color: #166534; }
     .step-context-card { background: #f7f8fc; border: 1px solid rgba(84, 110, 164, 0.12); border-radius: 18px; padding: 16px 18px; margin: 16px 0; }
     .step-context-card h3 { margin: 0 0 6px; font-size: 1rem; color: #17243f; }
     .step-context-list { display: grid; gap: 8px; margin-top: 12px; }
@@ -383,8 +386,8 @@
       </div>
 
       <div class="result-section hidden" id="design-goal-block" data-substep="goal">
-        <h4>设计目标</h4>
-        <p class="substep-desc">基于前两步判断，AI 生成一个阶段性设计目标。确认后将进入问题-人群-策略映射。</p>
+        <h4>阶段性设计目标</h4>
+        <p class="substep-desc">基于前两步判断，AI 生成一个阶段性设计目标。确认后将进入问题-人群-需求-策略映射。</p>
         <div class="selectable-card selected" data-choice="安全有序可共享空间">
           <div class="selectable-row">
             <div class="select-marker">✓</div>
@@ -538,6 +541,7 @@
           <p>以下问题来自用户在 Step 2 中确认后的核心判断，并按对后续设计推导的影响程度排序。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-issues">复制问题清单</button>
+            <span class="copy-feedback" id="copy-issues-feedback"></span>
           </div>
           <div class="priority-issue-list" id="final-priority-issue-list">
             <div class="priority-issue-card">
@@ -596,10 +600,11 @@
         </div>
 
         <div class="result-card">
-          <h3>设计目标</h3>
-          <p>基于已确认问题与人群需求，归纳生成阶段性设计目标。</p>
+          <h3>设计目标归纳</h3>
+          <p>基于 Step 2 确认的阶段性目标与 Step 3 的映射关系，归纳生成可用于方案表达的设计目标。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-goals">复制设计目标</button>
+            <span class="copy-feedback" id="copy-goals-feedback"></span>
           </div>
           <ol id="design-goal-list">
             <li>建立清晰的人宠活动边界，降低不同人群之间的空间冲突。</li>
@@ -613,6 +618,7 @@
           <p>输出可指导空间设计的策略动作，每条策略包含策略名称、对应问题和空间动作。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-strategies">复制策略清单</button>
+            <span class="copy-feedback" id="copy-strategies-feedback"></span>
           </div>
           <ol class="strategy-list" id="final-strategy-list">
             <li>
@@ -649,6 +655,7 @@
           <p id="report-copy-text">本项目基于用户确认的社区公园核心问题，结合养宠居民、儿童、老人和普通社区居民的使用需求，形成问题 - 人群 - 需求 - 策略的推导关系，并提出人宠分区、环形慢行、宠物设施补充、边界缓冲和共享停留节点植入等设计策略。通过建立清晰的活动边界、完善宠物友好设施和优化慢行节点组织，提升场地安全性、日常使用效率与社区共享体验。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-report">复制汇报段落</button>
+            <span class="copy-feedback" id="copy-report-feedback"></span>
           </div>
         </div>
       </div>
@@ -701,7 +708,7 @@
           <div class="flow-step">
             <div class="step-number">•</div>
             <div>
-              <h3>设计目标</h3>
+              <h3>阶段性设计目标</h3>
               <p class="substep-state">未开始</p>
             </div>
           </div>
@@ -720,8 +727,8 @@
         <div class="flow-step">
           <div class="step-number">4</div>
           <div>
-            <h3>策略汇报</h3>
-            <p>输出最终策略与可复制汇报文案。</p>
+            <h3>策略结果包</h3>
+            <p>输出核心问题、映射表、设计目标、策略清单与汇报段落。</p>
           </div>
         </div>
       </div>
@@ -769,6 +776,10 @@
     const copyGoalsBtn = document.getElementById('copy-goals');
     const copyStrategiesBtn = document.getElementById('copy-strategies');
     const copyReportBtn = document.getElementById('copy-report');
+    const copyIssuesFeedback = document.getElementById('copy-issues-feedback');
+    const copyGoalsFeedback = document.getElementById('copy-goals-feedback');
+    const copyStrategiesFeedback = document.getElementById('copy-strategies-feedback');
+    const copyReportFeedback = document.getElementById('copy-report-feedback');
     const returnAdjustBtn = document.getElementById('return-adjust');
     const finalStatus = document.getElementById('final-status');
     const reportCopyText = document.getElementById('report-copy-text');
@@ -1261,15 +1272,32 @@
       const reportText = reportCopyText ? reportCopyText.textContent.trim() : '';
       copyTextToClipboard(
         reportText,
-        '已复制汇报段落，可直接粘贴到汇报文档。',
-        '复制失败，请手动选中汇报段落复制。'
+        '已复制汇报段落',
+        '暂无可复制的汇报段落',
+        copyReportFeedback
       );
     }
 
-    async function copyTextToClipboard(text, successMessage, failMessage) {
+    function clearCopyFeedback() {
+      document.querySelectorAll('.copy-feedback').forEach(item => {
+        item.textContent = '';
+        item.classList.remove('success', 'error');
+      });
+    }
+
+    function setCopyFeedback(message, type, feedbackElement = null) {
+      finalStatus.textContent = message;
+      if (!feedbackElement) return;
+      feedbackElement.textContent = message;
+      feedbackElement.classList.toggle('success', type === 'success');
+      feedbackElement.classList.toggle('error', type === 'error');
+    }
+
+    async function copyTextToClipboard(text, successMessage, failMessage, feedbackElement = null) {
+      clearCopyFeedback();
       const copyText = text ? text.trim() : '';
       if (!copyText) {
-        finalStatus.textContent = failMessage;
+        setCopyFeedback(failMessage, 'error', feedbackElement);
         return;
       }
       try {
@@ -1278,12 +1306,12 @@
         } else if (!fallbackCopyText(copyText)) {
           throw new Error('Clipboard unavailable');
         }
-        finalStatus.textContent = successMessage;
+        setCopyFeedback(successMessage, 'success', feedbackElement);
       } catch (error) {
         if (fallbackCopyText(copyText)) {
-          finalStatus.textContent = successMessage;
+          setCopyFeedback(successMessage, 'success', feedbackElement);
         } else {
-          finalStatus.textContent = failMessage;
+          setCopyFeedback(failMessage, 'error', feedbackElement);
         }
       }
     }
@@ -1291,13 +1319,15 @@
     function copyIssueList() {
       const issueLines = Array.from(document.querySelectorAll('.priority-issue-card .priority-title'))
         .map(title => title.textContent.trim().replace(/^问题名称：/, ''))
+        .filter(text => text && !text.includes('尚未确认核心问题'))
         .filter(Boolean)
         .map((text, index) => `${index + 1}. ${text}`);
 
       copyTextToClipboard(
         issueLines.join('\n'),
-        '已复制问题清单，可直接粘贴使用。',
-        '复制失败，请手动复制问题清单。'
+        '已复制问题清单',
+        '暂无可复制的问题清单',
+        copyIssuesFeedback
       );
     }
 
@@ -1309,14 +1339,16 @@
 
       copyTextToClipboard(
         goalLines.join('\n'),
-        '已复制设计目标，可直接粘贴到方案说明。',
-        '复制失败，请手动复制设计目标。'
+        '已复制设计目标',
+        '暂无可复制的设计目标',
+        copyGoalsFeedback
       );
     }
 
     function copyStrategyList() {
       const strategyLines = Array.from(document.querySelectorAll('.strategy-list li'))
         .map((item, index) => {
+          if (item.textContent.includes('暂无可生成的策略')) return '';
           const strategyName = item.querySelector('strong')?.textContent.trim() || '';
           const actionText = Array.from(item.querySelectorAll('p'))
             .map(paragraph => paragraph.textContent.trim())
@@ -1328,8 +1360,9 @@
 
       copyTextToClipboard(
         strategyLines.join('\n'),
-        '已复制设计策略清单，可直接粘贴到设计说明。',
-        '复制失败，请手动复制设计策略。'
+        '已复制策略清单',
+        '暂无可复制的策略清单',
+        copyStrategiesFeedback
       );
     }
 
