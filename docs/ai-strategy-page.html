@@ -177,7 +177,7 @@
     <header class="topbar">
       <div class="page-title">
         <h1>AI 策略生成</h1>
-        <p>将场地问题、人群需求与设计目标转化为清晰的设计策略和可复制的汇报文案。</p>
+        <p>将场地现状观察、人群需求与设计方向转化为清晰的核心问题、策略映射和可复制的汇报表达。</p>
       </div>
       <div class="brand-block">
         <div class="brand-name">LandMind</div>
@@ -191,7 +191,7 @@
         <div class="main-grid">
           <section class="panel summary-panel" id="step-1-summary">
             <h2>Step 1：项目摘要与推导设置</h2>
-            <p class="card-note">基于项目主题、场地位置、目标人群与核心问题，设置 AI 推导风格与输出深度。</p>
+            <p class="card-note">基于项目主题、场地位置、目标人群与场地现状观察，设置 AI 推导风格与输出深度。</p>
           <div class="summary-grid">
           <div class="summary-block" id="summary-topic">
             <h3>项目主题</h3>
@@ -206,8 +206,8 @@
             <p>养宠居民 / 儿童 / 老人 / 普通社区居民</p>
           </div>
           <div class="summary-block" id="summary-issue">
-            <h3>核心问题</h3>
-            <p>人宠混行、宠物设施不足、动线不清、停留节点不足</p>
+            <h3>场地现状观察</h3>
+            <p>存在人宠混行现象，宠物设施较少，场地动线不够清晰，停留节点不足。</p>
           </div>
         </div>
         <div class="button-row button-subgroup">
@@ -231,13 +231,13 @@
         </div>
         <div class="group-card">
           <div class="control-group">
-            <label>重点方向</label>
+            <label>推荐推导重点</label>
+            <p class="substep-desc">根据项目主题、目标人群与场地现状，AI 推荐以下推导重点，用户可按需调整。</p>
             <div class="options" id="focus-options">
               <button class="option-button selected" data-value="宠物友好">宠物友好</button>
+              <button class="option-button selected" data-value="人宠边界">人宠边界</button>
               <button class="option-button selected" data-value="社区共享">社区共享</button>
-              <button class="option-button" data-value="儿童安全">儿童安全</button>
-              <button class="option-button" data-value="老人友好">老人友好</button>
-              <button class="option-button" data-value="慢行系统优化">慢行系统优化</button>
+              <button class="option-button" data-value="慢行组织">慢行组织</button>
             </div>
           </div>
         </div>
@@ -262,10 +262,10 @@
 
     <section class="panel step-panel hidden" id="step-2-panel">
       <h2>Step 2：核心判断选择</h2>
-      <p class="card-note">AI 先生成候选核心问题与核心矛盾，用户选择或补充后再继续推导。</p>
+      <p class="card-note">AI 根据项目主题、场地位置、目标人群与场地现状观察，提炼候选核心问题与核心矛盾，用户确认后再继续推导。</p>
       <div class="result-section" id="core-issue-section" data-substep="issues">
         <h4>核心问题候选</h4>
-        <p class="substep-desc">AI 已根据项目摘要生成可能影响场地使用体验的核心问题，请选择最符合当前设计方向的内容。</p>
+        <p class="substep-desc">AI 已根据项目摘要中的场地现状观察，提炼出可能影响设计方向的核心问题，请选择最符合当前项目的内容。</p>
         <div class="section-summary hidden">
           <span class="confirmed-label">已确认</span>
           <p class="confirmed-text"></p>
