@@ -1279,6 +1279,47 @@
       });
     }
 
+    function getUniqueListFromText(text) {
+      return text
+        .split(/[、，,\/]/)
+        .map(item => item.trim())
+        .filter(Boolean)
+        .filter((item, index, list) => list.indexOf(item) === index);
+    }
+
+    function updateFinalReportText() {
+      if (!reportCopyText) return;
+
+      const selectedMappingCards = Array.from(document.querySelectorAll('#mapping-options .selectable-card.selected'));
+      const selectedIssues = selectedMappingCards
+        .map(card => card.querySelector('h4')?.textContent.trim())
+        .filter(Boolean);
+
+      if (!selectedIssues.length) {
+        reportCopyText.textContent = '请返回 Step 3 确认映射关系后生成汇报段落。';
+        return;
+      }
+
+      const audienceList = selectedMappingCards
+        .flatMap(card => getUniqueListFromText(getMappingFieldValue(card, '影响人群')))
+        .filter((item, index, list) => list.indexOf(item) === index);
+
+      const goals = Array.from(document.querySelectorAll('#design-goal-list li'))
+        .map(item => item.textContent.trim())
+        .filter(text => text && !text.includes('暂无可生成的设计目标'));
+
+      const strategies = Array.from(document.querySelectorAll('#final-strategy-list li strong'))
+        .map(item => item.textContent.trim())
+        .filter(Boolean);
+
+      const issueText = selectedIssues.join('、');
+      const audienceText = audienceList.length ? audienceList.join('、') : '相关使用人群';
+      const goalText = goals.length ? goals.join('；') : '已确认的阶段性设计目标';
+      const strategyText = strategies.length ? strategies.join('、') : '相应空间组织';
+
+      reportCopyText.textContent = `本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以提升场地的安全性、秩序性与社区共享体验。`;
+    }
+
     function updateFinalOutput() {
       updateDerivationSummary();
       updateFinalSettingsSummary();
@@ -1286,6 +1327,7 @@
       updateFinalMappingTable();
       updateFinalDesignGoals();
       updateFinalStrategyList();
+      updateFinalReportText();
     }
 
     function getMappingFieldValue(card, labelText) {
