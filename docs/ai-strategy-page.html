@@ -539,7 +539,7 @@
           <div class="module-actions">
             <button class="button tertiary small" id="copy-issues">复制问题清单</button>
           </div>
-          <div class="priority-issue-list">
+          <div class="priority-issue-list" id="final-priority-issue-list">
             <div class="priority-issue-card">
               <span class="priority-badge">优先级 1</span>
               <h4 class="priority-title">问题名称：人宠活动边界不清</h4>
@@ -614,7 +614,7 @@
           <div class="module-actions">
             <button class="button tertiary small" id="copy-strategies">复制策略清单</button>
           </div>
-          <ol class="strategy-list">
+          <ol class="strategy-list" id="final-strategy-list">
             <li>
               <strong>人宠分区策略</strong>
               <p><strong>对应问题：</strong>人宠活动边界不清、宠物活动空间不足</p>
@@ -646,7 +646,7 @@
         <div class="result-card">
           <h3>可复制汇报段落</h3>
           <p>将前面的推导结果转化为可直接用于方案汇报的表达。</p>
-          <p id="report-copy-text">本项目基于社区公园中宠物活动空间不足、人宠活动边界不清和慢行系统不连续等核心问题，结合养宠居民、儿童、老人和普通社区居民的使用需求，形成问题 - 人群 - 需求 - 策略的推导关系，并提出人宠分区、环形慢行、宠物设施补充、边界缓冲和共享停留节点植入等设计策略。通过建立清晰的活动边界、完善宠物友好设施和优化慢行节点组织，提升场地安全性、日常使用效率与社区共享体验。</p>
+          <p id="report-copy-text">本项目基于用户确认的社区公园核心问题，结合养宠居民、儿童、老人和普通社区居民的使用需求，形成问题 - 人群 - 需求 - 策略的推导关系，并提出人宠分区、环形慢行、宠物设施补充、边界缓冲和共享停留节点植入等设计策略。通过建立清晰的活动边界、完善宠物友好设施和优化慢行节点组织，提升场地安全性、日常使用效率与社区共享体验。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-report">复制汇报段落</button>
           </div>
@@ -784,6 +784,8 @@
     const mappingEmptyNote = document.getElementById('mapping-empty-note');
     const unmappedIssuesNote = document.getElementById('unmapped-issues-note');
     const finalMappingTableBody = document.getElementById('final-mapping-table-body');
+    const finalPriorityIssueList = document.getElementById('final-priority-issue-list');
+    const finalStrategyList = document.getElementById('final-strategy-list');
 
     const modeOptions = document.getElementById('mode-options');
     const focusOptions = document.getElementById('focus-options');
@@ -1028,6 +1030,128 @@
       summaryConfirmedMapping.textContent = mappings.length
         ? `已确认 ${mappings.length} 条映射：${mappings.join('、')}`
         : '尚未确认映射关系';
+    }
+
+    function getCoreIssueDescription(card) {
+      const description = Array.from(card.querySelectorAll('p'))
+        .find(paragraph => !paragraph.classList.contains('source-note'));
+      return description?.textContent.trim() || '用户补充的关键问题，将作为后续策略推导的重要依据。';
+    }
+
+    function updateFinalIssueList() {
+      if (!finalPriorityIssueList) return;
+
+      const selectedIssueCards = Array.from(document.querySelectorAll('#core-issue-options .selectable-card.selected'));
+      finalPriorityIssueList.innerHTML = '';
+
+      if (!selectedIssueCards.length) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'priority-issue-card';
+        emptyCard.innerHTML = '<span class="priority-badge">未确认</span><h4 class="priority-title">问题名称：尚未确认核心问题</h4><p class="priority-desc">影响说明：请返回 Step 2 选择或补充核心问题。</p>';
+        finalPriorityIssueList.appendChild(emptyCard);
+        return;
+      }
+
+      selectedIssueCards.forEach((card, index) => {
+        const issueName = card.querySelector('h4')?.textContent.trim() || '未命名问题';
+        const issueCard = document.createElement('div');
+        issueCard.className = 'priority-issue-card';
+
+        const badge = document.createElement('span');
+        badge.className = 'priority-badge';
+        badge.textContent = `优先级 ${index + 1}`;
+
+        const title = document.createElement('h4');
+        title.className = 'priority-title';
+        title.textContent = `问题名称：${issueName}`;
+
+        const desc = document.createElement('p');
+        desc.className = 'priority-desc';
+        desc.textContent = `影响说明：${getCoreIssueDescription(card)}`;
+
+        issueCard.append(badge, title, desc);
+        finalPriorityIssueList.appendChild(issueCard);
+      });
+    }
+
+    const strategyLibrary = {
+      '人宠分区策略': {
+        relatedIssues: '人宠活动边界不清、宠物活动空间不足',
+        action: '划分宠物活动区、儿童活动区、老人休憩区和共享交流区，并通过空间距离控制活动干扰。'
+      },
+      '环形慢行组织策略': {
+        relatedIssues: '慢行系统不连续',
+        action: '组织连续环形慢行路径，串联入口、宠物活动区、休憩节点和共享活动区。'
+      },
+      '宠物设施补充策略': {
+        relatedIssues: '宠物活动空间不足',
+        action: '补充宠物饮水点、拾便设施、等候座椅、宠物活动器械和提示标识。'
+      },
+      '边界缓冲策略': {
+        relatedIssues: '人宠活动边界不清、儿童活动与宠物活动存在安全冲突',
+        action: '通过绿化缓冲、低矮围合、铺装变化和距离退让，降低不同活动之间的干扰。'
+      },
+      '共享停留节点植入策略': {
+        relatedIssues: '停留节点不足',
+        action: '在慢行路径交汇处设置座椅、遮荫、交流空间和小型活动节点，提升社区停留体验。'
+      }
+    };
+
+    const issueStrategyMap = {
+      '宠物活动空间不足': ['人宠分区策略', '宠物设施补充策略'],
+      '人宠活动边界不清': ['人宠分区策略', '边界缓冲策略'],
+      '慢行系统不连续': ['环形慢行组织策略'],
+      '停留节点不足': ['共享停留节点植入策略'],
+      '儿童活动与宠物活动存在安全冲突': ['边界缓冲策略']
+    };
+
+    function createStrategyItem(strategyName, strategy) {
+      const item = document.createElement('li');
+
+      const title = document.createElement('strong');
+      title.textContent = strategyName;
+
+      const related = document.createElement('p');
+      related.innerHTML = `<strong>对应问题：</strong>${strategy.relatedIssues}`;
+
+      const action = document.createElement('p');
+      action.innerHTML = `<strong>空间动作：</strong>${strategy.action}`;
+
+      item.append(title, related, action);
+      return item;
+    }
+
+    function updateFinalStrategyList() {
+      if (!finalStrategyList) return;
+
+      const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
+      const strategyNames = [];
+      selectedIssues.forEach(issue => {
+        (issueStrategyMap[issue] || []).forEach(strategyName => {
+          if (!strategyNames.includes(strategyName)) strategyNames.push(strategyName);
+        });
+      });
+
+      finalStrategyList.innerHTML = '';
+
+      if (!strategyNames.length) {
+        const item = document.createElement('li');
+        item.textContent = '暂无可生成的策略，请返回 Step 3 确认至少一条映射关系。';
+        finalStrategyList.appendChild(item);
+        return;
+      }
+
+      strategyNames.forEach(strategyName => {
+        const strategy = strategyLibrary[strategyName];
+        if (strategy) finalStrategyList.appendChild(createStrategyItem(strategyName, strategy));
+      });
+    }
+
+    function updateFinalOutput() {
+      updateDerivationSummary();
+      updateFinalIssueList();
+      updateFinalMappingTable();
+      updateFinalStrategyList();
     }
 
     function getMappingFieldValue(card, labelText) {
@@ -1354,8 +1478,7 @@
         setStep2Status('请至少确认一条映射关系后再生成结果包。');
         return;
       }
-      updateDerivationSummary();
-      updateFinalMappingTable();
+      updateFinalOutput();
       showStep(4);
       finalStatus.textContent = '当前结果为 AI + 用户确认的协同推导输出。';
     });
