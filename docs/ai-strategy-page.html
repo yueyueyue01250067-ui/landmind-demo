@@ -147,6 +147,15 @@
     .priority-title { margin: 0; font-size: 1rem; color: #17243f; font-weight: 800; }
     .priority-desc { margin: 0; color: #4f617d; line-height: 1.55; }
     .module-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+    .step-context-card { background: #f7f8fc; border: 1px solid rgba(84, 110, 164, 0.12); border-radius: 18px; padding: 16px 18px; margin: 16px 0; }
+    .step-context-card h3 { margin: 0 0 6px; font-size: 1rem; color: #17243f; }
+    .step-context-list { display: grid; gap: 8px; margin-top: 12px; }
+    .step-context-list p { margin: 0; color: #4f617d; line-height: 1.5; }
+    .mapping-hint { margin: 14px 0; color: #5a6b86; font-size: 0.92rem; }
+    .mapping-field { display: grid; gap: 4px; margin: 0 0 12px; }
+    .mapping-field:last-child { margin-bottom: 0; }
+    .mapping-label { color: #17243f; font-size: 0.82rem; font-weight: 800; }
+    .mapping-value { color: #4f617d; line-height: 1.5; }
     .strategy-list { display: grid; gap: 14px; padding-left: 20px; list-style: decimal; }
     .strategy-list li { margin: 0; padding: 16px; border-radius: 16px; background: #ffffff; border: 1px solid rgba(84, 110, 164, 0.12); }
     .strategy-list p { margin-top: 6px; }
@@ -387,28 +396,117 @@
     </section>
 
     <section class="panel step-panel hidden" id="step-3-panel">
-      <h2>Step 3：问题 - 人群 - 策略映射确认</h2>
-      <p class="card-note">选择后，AI 将以用户确认的映射关系继续生成最终策略。</p>
+      <h2>Step 3：问题 - 人群 - 需求 - 策略映射确认</h2>
+      <p class="card-note">AI 将你在 Step 2 确认的核心问题逐条转化为人群需求与对应策略，请确认哪些映射关系符合当前设计方向。</p>
+      <div class="step-context-card" id="step3-context-card">
+        <h3>上一步确认摘要</h3>
+        <p class="substep-desc">以下内容来自 Step 2 的用户确认结果，将作为本步映射生成依据。</p>
+        <div class="step-context-list">
+          <p><strong>核心问题：</strong><span id="step3-summary-issues">尚未确认</span></p>
+          <p><strong>核心矛盾：</strong><span id="step3-summary-conflict">尚未确认</span></p>
+          <p><strong>设计目标：</strong><span id="step3-summary-goal">尚未确认</span></p>
+        </div>
+      </div>
+      <p class="mapping-hint">你可以取消不符合项目方向的映射，最终结果包只会保留已选映射。</p>
       <div class="options-grid" id="mapping-options">
         <div class="selectable-card selected" data-choice="宠物活动空间不足">
           <h4>宠物活动空间不足</h4>
-          <p><strong>影响人群：</strong>养宠居民、儿童、老人</p>
-          <p><strong>需求表现：</strong>养宠居民缺少遛狗与训练空间，儿童和老人容易受到宠物活动干扰。</p>
-          <p><strong>对应策略：</strong>设置独立宠物活动区，并通过缓冲边界降低干扰。</p>
+          <div class="mapping-field">
+            <span class="mapping-label">问题</span>
+            <span class="mapping-value">宠物活动空间不足</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">影响人群</span>
+            <span class="mapping-value">养宠居民、儿童、老人</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">需求表现</span>
+            <span class="mapping-value">养宠居民缺少遛狗与训练空间，儿童和老人容易受到宠物活动干扰。</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">对应策略</span>
+            <span class="mapping-value">设置独立宠物活动区，并通过缓冲边界降低干扰。</span>
+          </div>
         </div>
         <div class="selectable-card selected" data-choice="人宠活动边界不清">
           <h4>人宠活动边界不清</h4>
-          <p><strong>影响人群：</strong>儿童、老人、养宠居民</p>
-          <p><strong>需求表现：</strong>跑动、慢行、遛狗等行为混杂，容易产生安全冲突。</p>
-          <p><strong>对应策略：</strong>通过功能分区和路径组织明确活动边界。</p>
+          <div class="mapping-field">
+            <span class="mapping-label">问题</span>
+            <span class="mapping-value">人宠活动边界不清</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">影响人群</span>
+            <span class="mapping-value">儿童、老人、养宠居民</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">需求表现</span>
+            <span class="mapping-value">跑动、慢行、遛狗等行为混杂，容易产生安全冲突。</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">对应策略</span>
+            <span class="mapping-value">通过功能分区和路径组织明确活动边界。</span>
+          </div>
         </div>
         <div class="selectable-card" data-choice="慢行系统不连续">
           <h4>慢行系统不连续</h4>
-          <p><strong>影响人群：</strong>老人、普通居民、养宠居民</p>
-          <p><strong>需求表现：</strong>散步、通行、遛狗路径不连续，停留节点不足。</p>
-          <p><strong>对应策略：</strong>组织环形慢行路径，串联入口、活动区与休憩节点。</p>
+          <div class="mapping-field">
+            <span class="mapping-label">问题</span>
+            <span class="mapping-value">慢行系统不连续</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">影响人群</span>
+            <span class="mapping-value">老人、普通居民、养宠居民</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">需求表现</span>
+            <span class="mapping-value">散步、通行、遛狗路径不连续，停留节点不足。</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">对应策略</span>
+            <span class="mapping-value">组织环形慢行路径，串联入口、活动区与休憩节点。</span>
+          </div>
+        </div>
+        <div class="selectable-card" data-choice="停留节点不足">
+          <h4>停留节点不足</h4>
+          <div class="mapping-field">
+            <span class="mapping-label">问题</span>
+            <span class="mapping-value">停留节点不足</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">影响人群</span>
+            <span class="mapping-value">老人、儿童陪护者、普通社区居民、养宠居民</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">需求表现</span>
+            <span class="mapping-value">场地缺少可停留、可等候、可交流的节点，居民在散步、看护儿童或遛宠过程中缺少休憩空间。</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">对应策略</span>
+            <span class="mapping-value">在慢行路径交汇处、宠物活动区边缘和主要入口附近植入共享停留节点，结合座椅、遮荫和视线看护组织提升停留体验。</span>
+          </div>
+        </div>
+        <div class="selectable-card" data-choice="儿童活动与宠物活动存在安全冲突">
+          <h4>儿童活动与宠物活动存在安全冲突</h4>
+          <div class="mapping-field">
+            <span class="mapping-label">问题</span>
+            <span class="mapping-value">儿童活动与宠物活动存在安全冲突</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">影响人群</span>
+            <span class="mapping-value">儿童、儿童陪护者、养宠居民、老人</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">需求表现</span>
+            <span class="mapping-value">儿童活动区与宠物活动空间边界不清，跑跳、追逐和遛宠行为容易交叉，增加安全风险和管理难度。</span>
+          </div>
+          <div class="mapping-field">
+            <span class="mapping-label">对应策略</span>
+            <span class="mapping-value">将儿童活动区与宠物活动区进行空间分离，并通过绿化缓冲、低矮围合、路径分流和提示标识降低活动冲突。</span>
+          </div>
         </div>
       </div>
+      <p class="status-note hidden" id="unmapped-issues-note"></p>
+      <p class="status-note hidden" id="mapping-empty-note">当前确认的问题暂无可用映射，请返回上一步调整核心问题。</p>
       <div class="button-row button-subgroup">
         <button class="button primary" id="confirm-mapping">确认映射关系</button>
       </div>
@@ -465,7 +563,7 @@
                   <th>对应策略</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="final-mapping-table-body">
                 <tr>
                   <td>人宠活动边界不清</td>
                   <td>儿童、老人、养宠居民</td>
@@ -672,6 +770,12 @@
     const summaryConfirmedMapping = document.getElementById('summary-confirmed-mapping');
     const backToSetupBtn = document.getElementById('back-to-setup');
     const backToJudgmentBtn = document.getElementById('back-to-judgment');
+    const step3SummaryIssues = document.getElementById('step3-summary-issues');
+    const step3SummaryConflict = document.getElementById('step3-summary-conflict');
+    const step3SummaryGoal = document.getElementById('step3-summary-goal');
+    const mappingEmptyNote = document.getElementById('mapping-empty-note');
+    const unmappedIssuesNote = document.getElementById('unmapped-issues-note');
+    const finalMappingTableBody = document.getElementById('final-mapping-table-body');
 
     const modeOptions = document.getElementById('mode-options');
     const focusOptions = document.getElementById('focus-options');
@@ -918,6 +1022,90 @@
         : '尚未确认映射关系';
     }
 
+    function getMappingFieldValue(card, labelText) {
+      const field = Array.from(card.querySelectorAll('.mapping-field'))
+        .find(item => item.querySelector('.mapping-label')?.textContent.trim() === labelText);
+      return field?.querySelector('.mapping-value')?.textContent.trim() || '';
+    }
+
+    function updateFinalMappingTable() {
+      if (!finalMappingTableBody) return;
+
+      const selectedMappingCards = Array.from(document.querySelectorAll('#mapping-options .selectable-card.selected'));
+      finalMappingTableBody.innerHTML = '';
+
+      if (!selectedMappingCards.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 4;
+        cell.textContent = '尚未确认映射关系，请返回 Step 3 选择至少一条映射。';
+        row.appendChild(cell);
+        finalMappingTableBody.appendChild(row);
+        return;
+      }
+
+      selectedMappingCards.forEach(card => {
+        const row = document.createElement('tr');
+        const mappingValues = [
+          getMappingFieldValue(card, '问题') || card.querySelector('h4')?.textContent.trim() || '',
+          getMappingFieldValue(card, '影响人群'),
+          getMappingFieldValue(card, '需求表现'),
+          getMappingFieldValue(card, '对应策略')
+        ];
+
+        mappingValues.forEach(value => {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+
+        finalMappingTableBody.appendChild(row);
+      });
+    }
+
+    function updateStep3Context() {
+      const issues = getSelectedTexts('#core-issue-options .selectable-card.selected h4');
+      const conflict = document.querySelector('#core-contradiction-options .selectable-card.selected h4');
+      const goal = document.querySelector('#design-goal-block .selectable-card.selected p');
+
+      step3SummaryIssues.textContent = issues.length ? issues.join('、') : '尚未确认核心问题';
+      step3SummaryConflict.textContent = conflict ? conflict.textContent.trim() : '尚未确认核心矛盾';
+      step3SummaryGoal.textContent = goal ? goal.textContent.trim() : '尚未确认设计目标';
+      filterStep3MappingsBySelectedIssues(issues);
+    }
+
+    function filterStep3MappingsBySelectedIssues(selectedIssues = []) {
+      const selectedIssueSet = new Set(selectedIssues);
+      const availableIssueSet = new Set(
+        Array.from(document.querySelectorAll('#mapping-options .selectable-card'))
+          .map(card => card.dataset.choice)
+          .filter(Boolean)
+      );
+      const unmappedIssues = selectedIssues.filter(issue => !availableIssueSet.has(issue));
+      let visibleCount = 0;
+
+      document.querySelectorAll('#mapping-options .selectable-card').forEach(card => {
+        const shouldShow = selectedIssueSet.has(card.dataset.choice);
+        card.classList.toggle('hidden', !shouldShow);
+        if (shouldShow) {
+          visibleCount += 1;
+          card.classList.add('selected');
+        } else {
+          card.classList.remove('selected');
+        }
+      });
+
+      if (mappingEmptyNote) {
+        mappingEmptyNote.classList.toggle('hidden', visibleCount > 0);
+      }
+      if (unmappedIssuesNote) {
+        unmappedIssuesNote.textContent = unmappedIssues.length
+          ? `以下用户补充问题暂无预设映射，可先返回 Step 2 调整，或在后续版本中支持自定义映射：${unmappedIssues.join('、')}`
+          : '';
+        unmappedIssuesNote.classList.toggle('hidden', !unmappedIssues.length);
+      }
+    }
+
     function fallbackCopyText(text) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
@@ -1147,12 +1335,19 @@
     confirmDesignGoalBtn.addEventListener('click', () => {
       step2Progress.goal = 'completed';
       updateStep2SubstepStates();
+      updateStep3Context();
       setStep2Status('当前：设计目标已确认，进入映射关系确认。');
       showStep(3);
     });
 
     confirmMappingBtn.addEventListener('click', () => {
+      const selectedMappings = document.querySelectorAll('#mapping-options .selectable-card.selected');
+      if (!selectedMappings.length) {
+        setStep2Status('请至少确认一条映射关系后再生成结果包。');
+        return;
+      }
       updateDerivationSummary();
+      updateFinalMappingTable();
       showStep(4);
       finalStatus.textContent = '当前结果为 AI + 用户确认的协同推导输出。';
     });
