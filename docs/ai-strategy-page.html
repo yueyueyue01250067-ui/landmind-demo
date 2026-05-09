@@ -47,23 +47,25 @@
     .skip-link:focus-visible { transform: translateY(0); outline: 3px solid var(--accent-2); outline-offset: 3px; }
     .page { max-width: 1280px; margin: 0 auto; }
     .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 34px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .brand-block { display: flex; flex-direction: column; gap: 10px; }
-    .brand-name { font-size: 0.95rem; font-weight: 900; color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; }
-    .brand-subtitle { font-size: 0.95rem; color: var(--muted); }
+    .brand-block { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid color-mix(in oklch, var(--line) 48%, transparent); border-radius: var(--radius); background: color-mix(in oklch, var(--panel) 82%, transparent); }
+    .brand-name { font-size: 1rem; font-weight: 920; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; }
+    .brand-subtitle { font-size: 0.88rem; color: var(--muted); }
     .page-title { max-width: 720px; }
     .page-title h1 { margin: 0; font-size: 2.75rem; line-height: 0.98; letter-spacing: 0; text-wrap: balance; }
     .page-title p { margin: 16px 0 0; max-width: 68ch; color: var(--muted); font-size: 1rem; text-wrap: pretty; }
     .main-grid { display: flex; gap: 28px; align-items: stretch; }
     .panel { background: color-mix(in oklch, var(--panel) 98%, var(--accent-soft)); border-radius: var(--radius); padding: 22px; border: 1px solid color-mix(in oklch, var(--line) 58%, transparent); box-shadow: none; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    #step-1-panel { background: transparent; border-color: transparent; padding: 0; box-shadow: none; }
     .control-panel { flex: 1.5; }
     .summary-panel { flex: 1; }
     .derivation-flow-panel { flex: 1; }
-    .panel h2 { margin: 0 0 10px; font-size: 1.22rem; color: var(--ink); letter-spacing: 0; text-wrap: balance; }
+    .panel h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--ink); letter-spacing: 0; text-wrap: balance; }
     .panel p, .panel li, .panel span { color: var(--muted); }
     .summary-grid { display: grid; gap: 12px; }
-    .summary-block { background: color-mix(in oklch, var(--paper-2) 74%, var(--panel)); border-radius: var(--radius); padding: 14px 16px; border: 1px solid color-mix(in oklch, var(--line) 45%, transparent); }
-    .summary-block h3 { margin: 0 0 7px; font-size: 0.8rem; color: var(--soft); letter-spacing: 0.04em; text-transform: uppercase; }
-    .summary-block p { margin: 0; font-size: 0.98rem; line-height: 1.52; color: var(--ink); overflow-wrap: anywhere; }
+    .summary-block { background: transparent; border-radius: 0; padding: 12px 0; border: 0; border-top: 1px solid color-mix(in oklch, var(--line) 36%, transparent); }
+    .summary-block:first-child { border-top: 0; padding-top: 6px; }
+    .summary-block h3 { margin: 0 0 6px; font-size: 0.76rem; color: var(--soft); font-weight: 760; letter-spacing: 0.06em; text-transform: uppercase; }
+    .summary-block p { margin: 0; font-size: 1rem; line-height: 1.52; color: var(--ink); overflow-wrap: anywhere; }
     .summary-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .tag { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 999px; font-size: 0.82rem; background: var(--accent-soft); color: var(--accent); }
     .tag.secondary { background: var(--neutral-soft); color: var(--neutral-mark); }
@@ -72,19 +74,20 @@
     .control-panel .substep-desc, .control-panel p { color: var(--muted); }
     .control-panel .group-card { position: relative; background: transparent; border: 0; border-top: 1px solid color-mix(in oklch, var(--line) 52%, transparent); border-radius: 0; padding: 18px 0 18px 48px; margin-bottom: 0; }
     .control-panel .group-card:last-child { margin-bottom: 0; }
-    .control-panel .group-card::before { content: attr(data-step-index); position: absolute; left: 0; top: 20px; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in oklch, var(--accent-soft) 70%, var(--panel)); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .control-group label { display: block; margin-bottom: 12px; font-weight: 850; letter-spacing: 0.01em; }
+    .control-panel .group-card::before { content: attr(data-step-index); position: absolute; left: 0; top: 21px; width: 30px; height: auto; border-radius: 0; background: transparent; color: var(--soft); display: inline-flex; align-items: center; justify-content: flex-start; font-size: 0.72rem; font-weight: 850; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+    .control-group label { display: block; margin-bottom: 12px; font-size: 0.96rem; font-weight: 850; letter-spacing: 0.01em; }
     .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .option-button { min-height: 44px; border: 1px solid color-mix(in oklch, var(--line) 70%, transparent); border-radius: 999px; padding: 11px 16px; background: var(--paper-2); color: var(--muted); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out, transform .15s ease-out, border-color .15s ease-out; text-align: center; touch-action: manipulation; overflow-wrap: anywhere; }
-    .option-button.selected { background: var(--accent); color: var(--paper); border-color: var(--accent); font-weight: 850; box-shadow: 0 2px 6px oklch(37% 0.09 148 / 0.10); }
+    .option-button.selected { background: color-mix(in oklch, var(--accent) 88%, var(--ink)); color: var(--paper); border-color: color-mix(in oklch, var(--accent) 88%, var(--ink)); font-weight: 850; box-shadow: 0 1px 3px oklch(37% 0.09 148 / 0.08); }
     .option-button.selected::before { content: '✓'; margin-right: 6px; font-weight: 900; }
     .option-button:hover { background: color-mix(in oklch, var(--accent-soft) 72%, var(--panel)); border-color: var(--line-strong); }
     .option-button.selected:hover { background: oklch(37% 0.095 148); color: var(--paper); }
-    .options.segmented { display: flex; background: var(--paper-2); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+    .options.segmented { display: flex; background: color-mix(in oklch, var(--paper-2) 70%, var(--panel)); padding: 3px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--line) 58%, transparent); }
     .options.segmented .option-button { background: transparent; border-color: transparent; border-radius: 999px; padding: 11px 16px; color: var(--muted); }
-    .options.segmented .option-button.selected { background: var(--accent); color: var(--paper); }
+    .options.segmented .option-button.selected { background: var(--panel); color: var(--accent); border-color: color-mix(in oklch, var(--line) 50%, transparent); box-shadow: none; }
+    .options.segmented .option-button.selected::before { content: ''; margin-right: 0; }
     .button-row { display: grid; gap: 14px; margin-top: 26px; }
-    .button-row.buttons-main { grid-template-columns: 1fr; }
+    .button-row.buttons-main { grid-template-columns: 1fr; margin-top: 18px; padding-top: 18px; border-top: 1px solid color-mix(in oklch, var(--line) 52%, transparent); }
     .button-row.button-subgroup { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
     .card-actions { grid-template-columns: repeat(2, minmax(120px, max-content)); justify-content: end; }
     .button { min-height: 44px; border: none; border-radius: var(--radius); padding: 13px 18px; font-weight: 800; cursor: pointer; transition: transform .15s ease-out, background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, box-shadow .15s ease-out; touch-action: manipulation; }
@@ -121,8 +124,10 @@
     .step2-substep { display: grid; gap: 10px; margin-left: 16px; margin-top: 8px; }
     .substep-indicator { font-size: 0.82rem; padding: 6px 10px; border-radius: 999px; background: var(--paper-2); color: var(--muted); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
     .substep-indicator.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-    .return-button-row { display: grid; gap: 10px; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px; }
-    .flow-card { position: relative; border-radius: var(--radius); background: transparent; padding: 12px 14px; margin-bottom: 10px; border: 1px solid transparent; opacity: 0.58; }
+    .return-button-row,
+    .step-action-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; border-top: 1px solid color-mix(in oklch, var(--line) 62%, transparent); padding-top: 16px; }
+    .step-action-row .button.primary { margin-left: auto; }
+    .flow-card { position: relative; border-radius: var(--radius); background: transparent; padding: 11px 12px; margin-bottom: 10px; border: 1px solid transparent; opacity: 0.44; }
     .flow-card[data-step] { margin-bottom: 14px; }
     .flow-card.sub-step { margin-bottom: 8px; margin-left: 12px; padding: 10px 12px; background: transparent; border: 1px solid transparent; font-size: 0.9rem; opacity: 0.7; }
     .flow-card.sub-step .step-number { width: 24px; height: 24px; font-size: 0.8rem; }
@@ -134,10 +139,10 @@
     .step2-substeps { display: none; }
     .step2-substeps.visible { display: block; }
     .flow-card:last-child { margin-bottom: 0; }
-    .flow-card.active { background: color-mix(in oklch, var(--accent-soft) 74%, var(--panel)); border-color: color-mix(in oklch, var(--accent) 48%, transparent); opacity: 1; }
+    .flow-card.active { background: color-mix(in oklch, var(--accent-soft) 44%, var(--panel)); border-color: color-mix(in oklch, var(--accent) 30%, transparent); opacity: 1; }
     .flow-step { display: grid; gap: 6px; }
     .step-number { width: 28px; height: 28px; border-radius: 50%; background: var(--neutral-soft); color: var(--neutral-mark); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-    .flow-card.active .step-number { background: var(--accent); color: var(--paper); }
+    .flow-card.active .step-number { background: color-mix(in oklch, var(--accent) 88%, var(--ink)); color: var(--paper); }
     .flow-card h3 { margin: 0; font-size: 0.92rem; color: var(--ink); }
     .flow-card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
     .substep-state { margin-top: 2px; font-size: 0.78rem; color: var(--soft); }
@@ -162,7 +167,8 @@
     .issue-card p { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
     .recommend-reason { margin: 8px 0 12px; padding: 9px 11px; border-radius: var(--radius); background: color-mix(in oklch, var(--paper-2) 78%, var(--panel)); border: 1px solid color-mix(in oklch, var(--line) 44%, transparent); color: var(--soft); font-size: 0.86rem; line-height: 1.5; }
     .source-note { margin-top: 8px; color: var(--soft); font-size: 0.86rem; line-height: 1.45; }
-    .card-note { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; }
+    .card-note { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+    .step-kicker { display: inline-flex; align-items: center; width: max-content; margin-bottom: 8px; color: var(--soft); font-size: 0.76rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
     .featured-card { background: var(--accent-soft); border: 1px solid color-mix(in oklch, var(--accent) 18%, transparent); }
     .result-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
     .result-card.active-output { box-shadow: var(--shadow-md); border-color: var(--accent); }
@@ -173,8 +179,8 @@
     .result-card li { margin-bottom: 8px; }
     .result-card li:last-child { margin-bottom: 0; }
     .strategy-content { padding-bottom: 24px; }
-    .result-stack { display: grid; gap: 18px; }
-    .result-stack .result-card { min-height: auto; gap: 12px; padding: 24px; }
+    .result-stack { display: grid; gap: 16px; }
+    .result-stack .result-card { min-height: auto; gap: 10px; padding: 20px; }
     #step-4-panel { background: color-mix(in oklch, var(--panel) 92%, var(--accent-soft)); border-color: var(--line-strong); }
     #step-4-panel > h2 { font-size: 1.42rem; }
     .result-card.core-output { background: color-mix(in oklch, var(--panel) 86%, var(--accent-soft)); border-color: color-mix(in oklch, var(--accent) 18%, var(--line)); }
@@ -192,15 +198,22 @@
     .copy-feedback { display: inline-flex; align-items: center; min-height: 20px; color: var(--accent); font-size: 0.86rem; }
     .copy-feedback.error { color: var(--danger); }
     .copy-feedback.success { color: var(--success); }
-    .step-context-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 16px 0; }
-    .step-context-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--ink); }
-    .step-context-list { display: grid; gap: 8px; margin-top: 12px; }
-    .step-context-list p { margin: 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
-    .mapping-hint { margin: 14px 0; color: var(--soft); font-size: 0.92rem; }
-    .mapping-field { display: grid; gap: 4px; margin: 0 0 12px; }
+    .step-context-card { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 18px; align-items: center; background: color-mix(in oklch, var(--paper-2) 78%, var(--panel)); border: 1px solid color-mix(in oklch, var(--line) 72%, transparent); border-radius: var(--radius); padding: 12px 14px; margin: 12px 0 16px; }
+    .step-context-card h3 { margin: 0; font-size: 0.92rem; color: var(--ink); white-space: nowrap; }
+    .step-context-card .substep-desc { display: none; }
+    .step-context-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+    .step-context-list p { min-width: 0; margin: 0; padding-left: 10px; border-left: 1px solid color-mix(in oklch, var(--line) 62%, transparent); color: var(--muted); line-height: 1.25; overflow: hidden; }
+    .step-context-list strong { display: block; margin-bottom: 2px; color: var(--soft); font-size: 0.72rem; font-weight: 850; letter-spacing: 0.05em; white-space: nowrap; }
+    .step-context-list span { display: block; min-width: 0; color: var(--ink); font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mapping-hint { margin: 10px 0 12px; color: var(--soft); font-size: 0.88rem; }
+    #mapping-options { grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 12px; }
+    #mapping-options .selectable-card { padding: 14px; }
+    #mapping-options .selectable-card h4 { margin-bottom: 10px; font-size: 0.98rem; }
+    .mapping-field { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0 0 8px; }
+    #mapping-options .mapping-field:first-of-type { display: none; }
     .mapping-field:last-child { margin-bottom: 0; }
-    .mapping-label { color: var(--accent); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
-    .mapping-value { color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+    .mapping-label { color: var(--accent); font-size: 0.74rem; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; }
+    .mapping-value { color: var(--muted); font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
     .strategy-list { display: grid; gap: 14px; padding-left: 20px; list-style: decimal; }
     .strategy-list li { margin: 0; padding: 16px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
     .strategy-list p { margin-top: 6px; }
@@ -220,7 +233,7 @@
       .button-row { grid-template-columns: 1fr; }
       .topbar { flex-direction: column; }
       .progress-sidebar { position: static; top: auto; }
-      .return-button-row { grid-template-columns: 1fr; }
+      #mapping-options { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       body { padding: 14px; background-size: auto, auto; }
@@ -231,7 +244,13 @@
       .options.segmented { flex-direction: column; border-radius: var(--radius); }
       .options.segmented .option-button { border-radius: 6px; }
       .output-header { flex-direction: column; align-items: flex-start; }
-      .return-button-row, .inline-add, .card-actions { grid-template-columns: 1fr; }
+      .return-button-row, .step-action-row { flex-direction: column-reverse; align-items: stretch; }
+      .step-action-row .button.primary { margin-left: 0; }
+      .step-context-card { grid-template-columns: 1fr; }
+      .step-context-list { grid-template-columns: 1fr; }
+      .step-context-list p { padding-left: 0; border-left: 0; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
+      .mapping-field { grid-template-columns: 68px minmax(0, 1fr); }
+      .inline-add, .card-actions { grid-template-columns: 1fr; }
       .selectable-row { gap: 10px; }
       .result-table { min-width: 680px; }
     }
@@ -261,6 +280,7 @@
       <section class="panel step-panel" id="step-1-panel">
         <div class="main-grid">
           <section class="panel summary-panel" id="step-1-summary">
+            <span class="step-kicker">确认项目摘要</span>
             <h2>Step 1：项目摘要与推导设置</h2>
             <p class="card-note">基于项目主题、场地位置、目标人群与场地现状观察，设置 AI 推导风格与输出深度。</p>
           <div class="summary-grid">
@@ -289,6 +309,7 @@
       </section>
 
       <aside class="panel control-panel" id="step-1-settings">
+        <span class="step-kicker">调整推导设置</span>
         <h2>推导设置</h2>
         <div class="group-card" data-step-index="01">
           <div class="control-group">
@@ -329,10 +350,9 @@
 
     <section class="panel step-panel hidden" id="step-2-panel">
       <h2>Step 2：核心判断选择</h2>
-      <p class="card-note">AI 根据项目主题、场地位置、目标人群、场地现状观察与推导设置，提炼候选核心问题与核心矛盾，用户确认后再继续推导。</p>
+      <p class="card-note">确认核心问题、核心矛盾与阶段性设计目标。</p>
       <div class="step-context-card" id="step2-settings-summary">
         <h3>当前推导设置</h3>
-        <p class="substep-desc">以下设置来自 Step 1，将影响本轮候选问题的默认推荐方向。</p>
         <div class="step-context-list">
           <p><strong>推导模式：</strong><span id="step2-summary-mode">学术严谨</span></p>
           <p><strong>推荐重点：</strong><span id="step2-summary-focus">宠物友好、人宠边界、社区共享</span></p>
@@ -341,7 +361,7 @@
       </div>
       <div class="result-section" id="core-issue-section" data-substep="issues">
         <h4>核心问题候选</h4>
-        <p class="substep-desc">AI 已根据项目摘要中的场地现状观察，提炼出以下候选核心问题。你可以选择符合当前项目的问题，也可以补充新的问题。</p>
+        <p class="substep-desc">选择符合当前项目的问题，也可以补充新的问题。</p>
         <div class="section-summary hidden">
           <span class="confirmed-label">已确认</span>
           <p class="confirmed-text"></p>
@@ -412,7 +432,7 @@
 
       <div class="result-section hidden" id="core-contradiction-block" data-substep="conflict">
         <h4>核心矛盾候选</h4>
-        <p class="substep-desc">AI 将已确认的问题进一步归纳为设计矛盾，请选择最能统领后续策略推导的一项。</p>
+        <p class="substep-desc">选择最能统领后续策略推导的一项。</p>
         <div class="section-summary hidden">
           <span class="confirmed-label">已确认</span>
           <p class="confirmed-text"></p>
@@ -457,7 +477,7 @@
 
       <div class="result-section hidden" id="design-goal-block" data-substep="goal">
         <h4>阶段性设计目标</h4>
-        <p class="substep-desc">基于前两步判断，AI 生成一个阶段性设计目标。确认后将进入问题-人群-需求-策略映射。</p>
+        <p class="substep-desc">确认后进入问题-人群-需求-策略映射。</p>
         <div class="selectable-card selected" data-choice="安全有序可共享空间">
           <div class="selectable-row">
             <div class="select-marker">✓</div>
@@ -471,17 +491,16 @@
         </div>
       </div>
       <p class="status-note" id="step2-status">当前：请选择并确认核心问题。</p>
-      <div class="return-button-row">
+      <div class="step-action-row">
         <button class="button secondary small" id="back-to-setup">返回上一步</button>
       </div>
     </section>
 
     <section class="panel step-panel hidden" id="step-3-panel">
       <h2>Step 3：问题 - 人群 - 需求 - 策略映射确认</h2>
-      <p class="card-note">AI 将你在 Step 2 确认的核心问题逐条转化为人群需求与对应策略，请确认哪些映射关系符合当前设计方向。</p>
+      <p class="card-note">确认哪些问题-人群-需求-策略映射符合当前设计方向。</p>
       <div class="step-context-card" id="step3-context-card">
         <h3>上一步确认摘要</h3>
-        <p class="substep-desc">以下内容来自 Step 2 的用户确认结果，将作为本步映射生成依据。</p>
         <div class="step-context-list">
           <p><strong>核心问题：</strong><span id="step3-summary-issues">尚未确认</span></p>
           <p><strong>核心矛盾：</strong><span id="step3-summary-conflict">尚未确认</span></p>
@@ -588,20 +607,17 @@
       </div>
       <p class="status-note hidden" id="unmapped-issues-note"></p>
       <p class="status-note hidden" id="mapping-empty-note">当前确认的问题暂无可用映射，请返回上一步调整核心问题。</p>
-      <div class="button-row button-subgroup">
-        <button class="button primary" id="confirm-mapping">确认映射关系</button>
-      </div>
-      <div class="return-button-row">
+      <div class="step-action-row">
         <button class="button secondary small" id="back-to-judgment">返回上一步</button>
+        <button class="button primary" id="confirm-mapping">确认映射关系</button>
       </div>
     </section>
 
     <section class="panel step-panel hidden" id="step-4-panel">
       <h2>Step 4：策略推导结果包</h2>
-      <p class="card-note">最终输出基于 AI 候选与用户确认结果，形成可用于前期分析、方案推导和汇报表达的结构化策略结果。</p>
+      <p class="card-note">输出可用于前期分析、方案推导和汇报表达的策略结果。</p>
       <div class="step-context-card" id="final-settings-summary">
         <h3>本次推导配置</h3>
-        <p class="substep-desc">以下配置来自 Step 1，用于说明本次结果包的推导取向。</p>
         <div class="step-context-list">
           <p><strong>推导模式：</strong><span id="final-summary-mode">学术严谨</span></p>
           <p><strong>推荐重点：</strong><span id="final-summary-focus">宠物友好、人宠边界、社区共享</span></p>
@@ -617,7 +633,7 @@
       <div class="result-stack">
         <div class="result-card">
           <h3>优先级核心问题清单</h3>
-          <p>以下问题来自用户在 Step 2 中确认后的核心判断，并按对后续设计推导的影响程度排序。</p>
+          <p>按后续策略推导影响程度排序。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-issues">复制问题清单</button>
             <span class="copy-feedback" id="copy-issues-feedback"></span>
@@ -643,7 +659,7 @@
 
         <div class="result-card core-output">
           <h3>问题 - 人群 - 需求 - 策略映射表</h3>
-          <p>将核心问题转化为人群需求与设计策略，帮助用户解释“为什么这样设计”。</p>
+          <p>解释问题如何转化为需求与策略。</p>
           <div class="result-table-wrap">
             <table class="result-table">
               <thead>
@@ -730,7 +746,7 @@
 
         <div class="result-card">
           <h3>可复制汇报段落</h3>
-          <p>将前面的推导结果转化为可直接用于方案汇报的表达。</p>
+          <p>可直接用于方案汇报。</p>
           <p id="report-copy-text">本项目基于用户确认的社区公园核心问题，结合养宠居民、儿童、老人和普通社区居民的使用需求，形成问题 - 人群 - 需求 - 策略的推导关系，并提出人宠分区、环形慢行、宠物设施补充、边界缓冲和共享停留节点植入等设计策略。通过建立清晰的活动边界、完善宠物友好设施和优化慢行节点组织，提升场地安全性、日常使用效率与社区共享体验。</p>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-report">复制汇报段落</button>
@@ -738,7 +754,7 @@
           </div>
         </div>
       </div>
-      <div class="return-button-row">
+      <div class="step-action-row">
         <button class="button secondary small" id="return-adjust">返回上一步</button>
       </div>
       <p class="status-note" id="final-status"></p>
@@ -1602,9 +1618,7 @@
     }
 
     function getObservationDrivenTitle(issue, observationSignals) {
-      const signals = getIssueObservationSignals(issue.title, observationSignals);
-      if (!signals.length) return issue.title;
-      return `${issue.title}（重点关联：${signals[0].label}）`;
+      return issue.title;
     }
 
     function getObservationDrivenDescription(issue, observationSignals) {
@@ -1928,6 +1942,13 @@
 
     function formatFocuses(focuses) {
       return focuses.length ? focuses.join('、') : '未选择推荐重点';
+    }
+
+    function formatCompactSummaryList(items, emptyText, visibleCount = 2) {
+      const values = items.filter(Boolean);
+      if (!values.length) return emptyText;
+      if (values.length <= visibleCount) return values.join('、');
+      return `${values.slice(0, visibleCount).join('、')} 等 ${values.length} 项`;
     }
 
     function updateStep2SettingsSummary() {
@@ -2412,7 +2433,7 @@
       const conflict = document.querySelector('#core-contradiction-options .selectable-card.selected h4');
       const goal = document.querySelector('#design-goal-block .selectable-card.selected p');
 
-      step3SummaryIssues.textContent = issueDisplayTexts.length ? issueDisplayTexts.join('、') : '尚未确认核心问题';
+      step3SummaryIssues.textContent = formatCompactSummaryList(issueDisplayTexts, '尚未确认核心问题', 2);
       step3SummaryConflict.textContent = conflict ? conflict.textContent.trim() : '尚未确认核心矛盾';
       step3SummaryGoal.textContent = goal ? goal.textContent.trim() : '尚未确认设计目标';
       filterStep3MappingsBySelectedIssues(issues);
