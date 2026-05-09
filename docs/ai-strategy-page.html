@@ -1724,35 +1724,97 @@
       });
     }
 
-    const strategyLibrary = {
-      '人宠分区策略': {
-        relatedIssues: '人宠活动边界不清、宠物活动空间不足',
-        action: '划分宠物活动区、儿童活动区、老人休憩区和共享交流区，并通过空间距离控制活动干扰。'
+    const scenarioStrategyLibrary = {
+      petFriendly: {
+        '人宠分区策略': {
+          relatedIssues: '人宠活动边界不清、宠物活动空间不足',
+          action: '划分宠物活动区、儿童活动区、老人休憩区和共享交流区，并通过空间距离控制活动干扰。'
+        },
+        '环形慢行组织策略': {
+          relatedIssues: '慢行系统不连续',
+          action: '组织连续环形慢行路径，串联入口、宠物活动区、休憩节点和共享活动区。'
+        },
+        '宠物设施补充策略': {
+          relatedIssues: '宠物活动空间不足',
+          action: '补充宠物饮水点、拾便设施、等候座椅、宠物活动器械和提示标识。'
+        },
+        '边界缓冲策略': {
+          relatedIssues: '人宠活动边界不清、儿童活动与宠物活动存在安全冲突',
+          action: '通过绿化缓冲、低矮围合、铺装变化和距离退让，降低不同活动之间的干扰。'
+        },
+        '共享停留节点植入策略': {
+          relatedIssues: '停留节点不足',
+          action: '在慢行路径交汇处设置座椅、遮荫、交流空间和小型活动节点，提升社区停留体验。'
+        }
       },
-      '环形慢行组织策略': {
-        relatedIssues: '慢行系统不连续',
-        action: '组织连续环形慢行路径，串联入口、宠物活动区、休憩节点和共享活动区。'
+      elderlyFriendly: {
+        '连续慢行环线策略': {
+          relatedIssues: '慢行系统不连续',
+          action: '组织连续慢行环线，串联入口、休憩点、活动区和邻里交流节点。'
+        },
+        '多层级休憩节点策略': {
+          relatedIssues: '休憩节点不足',
+          action: '在路径转折、入口附近和活动边缘布置多层级座椅与停留点，缩短老人步行后的休息距离。'
+        },
+        '无障碍连续通行策略': {
+          relatedIssues: '无障碍通行不完善',
+          action: '优化无障碍坡道、连续铺装、转角缓冲和清晰导向，提升行动不便人群的安全可达性。'
+        },
+        '康养活动分层策略': {
+          relatedIssues: '活动空间层次不足',
+          action: '划分静态休憩区、轻运动区和邻里交流区，形成适合不同体力状态的康养活动组织。'
+        },
+        '遮阴舒适提升策略': {
+          relatedIssues: '遮阴与停留舒适度不足',
+          action: '补充遮阴廊架、树阵座椅、靠背扶手座椅和视线可达的停留空间，提升长时间停留舒适度。'
+        }
       },
-      '宠物设施补充策略': {
-        relatedIssues: '宠物活动空间不足',
-        action: '补充宠物饮水点、拾便设施、等候座椅、宠物活动器械和提示标识。'
-      },
-      '边界缓冲策略': {
-        relatedIssues: '人宠活动边界不清、儿童活动与宠物活动存在安全冲突',
-        action: '通过绿化缓冲、低矮围合、铺装变化和距离退让，降低不同活动之间的干扰。'
-      },
-      '共享停留节点植入策略': {
-        relatedIssues: '停留节点不足',
-        action: '在慢行路径交汇处设置座椅、遮荫、交流空间和小型活动节点，提升社区停留体验。'
+      childFriendly: {
+        '分龄儿童活动策略': {
+          relatedIssues: '儿童活动空间不足',
+          action: '设置分龄儿童活动区，提供跑跳、攀爬、探索和开放游戏空间。'
+        },
+        '安全边界组织策略': {
+          relatedIssues: '活动安全边界不清',
+          action: '通过低矮围合、绿化缓冲、铺装变化和路径分流明确儿童活动安全边界。'
+        },
+        '陪护停留节点策略': {
+          relatedIssues: '陪护停留节点不足',
+          action: '在儿童活动区边缘设置可视性良好的陪护座椅、遮阴和交流节点。'
+        },
+        '探索性游戏植入策略': {
+          relatedIssues: '探索性游戏体验不足',
+          action: '植入自然材料、微地形、互动装置和探索路径，丰富儿童感知与游戏体验。'
+        },
+        '亲子动线串联策略': {
+          relatedIssues: '亲子动线组织不清',
+          action: '构建亲子慢行环线，串联入口、游戏区、陪护节点和休憩空间。'
+        }
       }
     };
 
-    const issueStrategyMap = {
-      '宠物活动空间不足': ['人宠分区策略', '宠物设施补充策略'],
-      '人宠活动边界不清': ['人宠分区策略', '边界缓冲策略'],
-      '慢行系统不连续': ['环形慢行组织策略'],
-      '停留节点不足': ['共享停留节点植入策略'],
-      '儿童活动与宠物活动存在安全冲突': ['边界缓冲策略']
+    const scenarioIssueStrategyMap = {
+      petFriendly: {
+        '宠物活动空间不足': ['人宠分区策略', '宠物设施补充策略'],
+        '人宠活动边界不清': ['人宠分区策略', '边界缓冲策略'],
+        '慢行系统不连续': ['环形慢行组织策略'],
+        '停留节点不足': ['共享停留节点植入策略'],
+        '儿童活动与宠物活动存在安全冲突': ['边界缓冲策略']
+      },
+      elderlyFriendly: {
+        '慢行系统不连续': ['连续慢行环线策略'],
+        '休憩节点不足': ['多层级休憩节点策略'],
+        '无障碍通行不完善': ['无障碍连续通行策略'],
+        '活动空间层次不足': ['康养活动分层策略'],
+        '遮阴与停留舒适度不足': ['遮阴舒适提升策略']
+      },
+      childFriendly: {
+        '儿童活动空间不足': ['分龄儿童活动策略'],
+        '活动安全边界不清': ['安全边界组织策略'],
+        '陪护停留节点不足': ['陪护停留节点策略'],
+        '探索性游戏体验不足': ['探索性游戏植入策略'],
+        '亲子动线组织不清': ['亲子动线串联策略']
+      }
     };
 
     function createStrategyItem(strategyName, strategy, relatedIssuesText) {
@@ -1775,6 +1837,8 @@
       if (!finalStrategyList) return;
 
       const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
+      const issueStrategyMap = scenarioIssueStrategyMap[currentScenario] || scenarioIssueStrategyMap.petFriendly;
+      const strategyLibrary = scenarioStrategyLibrary[currentScenario] || scenarioStrategyLibrary.petFriendly;
       const strategyNames = [];
       const strategyIssueMap = {};
       selectedIssues.forEach(issue => {
@@ -1801,12 +1865,28 @@
       });
     }
 
-    const designGoalMap = {
-      '人宠活动边界不清': '明确人宠活动边界，降低儿童、老人、养宠居民之间的空间冲突。',
-      '宠物活动空间不足': '补足宠物活动空间与基础服务设施，提升养宠居民的日常使用体验。',
-      '慢行系统不连续': '优化连续慢行路径，串联入口、活动区与停留节点，提升场地可达性。',
-      '停留节点不足': '植入共享停留节点，增强居民休憩、交流与看护体验。',
-      '儿童活动与宠物活动存在安全冲突': '分离儿童活动与宠物活动空间，并通过缓冲边界降低安全风险。'
+    const scenarioDesignGoalMap = {
+      petFriendly: {
+        '人宠活动边界不清': '明确人宠活动边界，降低儿童、老人、养宠居民之间的空间冲突。',
+        '宠物活动空间不足': '补足宠物活动空间与基础服务设施，提升养宠居民的日常使用体验。',
+        '慢行系统不连续': '优化连续慢行路径，串联入口、活动区与停留节点，提升场地可达性。',
+        '停留节点不足': '植入共享停留节点，增强居民休憩、交流与看护体验。',
+        '儿童活动与宠物活动存在安全冲突': '分离儿童活动与宠物活动空间，并通过缓冲边界降低安全风险。'
+      },
+      elderlyFriendly: {
+        '慢行系统不连续': '构建连续慢行系统，提升老人日常散步与安全通行体验。',
+        '休憩节点不足': '补充高频、易到达的休憩节点，支持老人随走随停与邻里交流。',
+        '无障碍通行不完善': '完善无障碍通行系统，提升入口、路径转折与节点衔接的安全可达性。',
+        '活动空间层次不足': '组织安静休憩、轻运动和邻里交流等分层活动空间，适配不同体力状态。',
+        '遮阴与停留舒适度不足': '完善遮阴、座椅和视线照顾设施，提升老人长时间停留的舒适性。'
+      },
+      childFriendly: {
+        '儿童活动空间不足': '补足分龄儿童活动空间，支持日常游戏、探索和跑跳活动。',
+        '活动安全边界不清': '明确儿童活动安全边界，降低通行、成人活动与儿童游戏之间的干扰。',
+        '陪护停留节点不足': '增加可观察、可休息、可交流的陪护节点，提升亲子看护便利性。',
+        '探索性游戏体验不足': '植入自然探索、感知互动和开放游戏场景，提升儿童参与感与成长体验。',
+        '亲子动线组织不清': '构建连续亲子动线，串联入口、游戏区、陪护节点和休憩空间。'
+      }
     };
 
     function updateFinalDesignGoals() {
@@ -1816,6 +1896,7 @@
 
       const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
       const confirmedGoal = document.querySelector('#design-goal-block .selectable-card.selected p')?.textContent.trim();
+      const designGoalMap = scenarioDesignGoalMap[currentScenario] || scenarioDesignGoalMap.petFriendly;
       const goalTexts = [];
 
       selectedIssues.forEach(issue => {
@@ -1883,12 +1964,39 @@
       const goalText = goals.length ? goals.join('；') : '已确认的阶段性设计目标';
       const strategyText = strategies.length ? strategies.join('、') : '相应空间组织';
       const settings = getCurrentSettings();
+      const scenarioReportValues = {
+        petFriendly: {
+          briefCreative: '塑造更友好的人宠共处体验与社区共享活力',
+          briefDefault: '提升场地安全性、秩序性与共享体验',
+          standardCreative: '塑造更清晰的人宠共处边界、更连续的空间体验与更有活力的社区共享场景',
+          standardDefault: '提升场地的安全性、秩序性与社区共享体验',
+          detailedCreative: '使宠物友好、邻里交流与公共秩序在同一场地中形成平衡',
+          detailedDefault: '进一步提升场地安全性、秩序性与社区共享体验'
+        },
+        elderlyFriendly: {
+          briefCreative: '营造安全可达、舒适停留的日常康养活动体验',
+          briefDefault: '提升老人步行安全、停留舒适度与社区康养体验',
+          standardCreative: '营造连续慢行、舒适休憩与邻里交流并重的康养场景',
+          standardDefault: '提升场地的可达性、舒适性与老年友好使用体验',
+          detailedCreative: '使日常散步、休憩停留与康养活动在同一场地中形成稳定支持',
+          detailedDefault: '进一步提升老人安全通行、舒适停留与社区康养活动体验'
+        },
+        childFriendly: {
+          briefCreative: '营造安全可陪护、富有探索感的儿童活动体验',
+          briefDefault: '提升儿童活动安全、陪护便利与社区共享体验',
+          standardCreative: '营造边界清晰、可陪护、可探索的儿童友好活动场景',
+          standardDefault: '提升场地的安全性、看护便利性与儿童友好体验',
+          detailedCreative: '使游戏探索、亲子陪护与社区共享在同一场地中形成协同支持',
+          detailedDefault: '进一步提升儿童活动安全、亲子看护便利与成长体验'
+        }
+      };
+      const reportValues = scenarioReportValues[currentScenario] || scenarioReportValues.petFriendly;
 
       if (settings.depth === '简洁版') {
         if (settings.mode === '创意发散') {
-          reportCopyText.textContent = `本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}塑造更友好的人宠共处体验与社区共享活力。`;
+          reportCopyText.textContent = `本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}${reportValues.briefCreative}。`;
         } else if (settings.mode === '快速出稿') {
-          reportCopyText.textContent = `本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，提升场地安全性、秩序性与共享体验。`;
+          reportCopyText.textContent = `本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，${reportValues.briefDefault}。`;
         } else {
           reportCopyText.textContent = `本项目基于${issueText}，围绕${goalText}，提出${strategyText}，以回应${audienceText}的核心使用需求。`;
         }
@@ -1897,21 +2005,21 @@
 
       if (settings.depth === '详细版') {
         if (settings.mode === '创意发散') {
-          reportCopyText.textContent = `本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，使宠物友好、邻里交流与公共秩序在同一场地中形成平衡。`;
+          reportCopyText.textContent = `本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，${reportValues.detailedCreative}。`;
         } else if (settings.mode === '快速出稿') {
-          reportCopyText.textContent = `本项目确认的核心问题为${issueText}，主要影响${audienceText}。设计围绕${goalText}展开，采用${strategyText}进行回应。整体逻辑是先识别场地问题，再匹配人群需求，最后转化为空间策略，重点提升场地安全性、使用秩序和社区共享体验，便于后续方案深化和汇报表达。`;
+          reportCopyText.textContent = `本项目确认的核心问题为${issueText}，主要影响${audienceText}。设计围绕${goalText}展开，采用${strategyText}进行回应。整体逻辑是先识别场地问题，再匹配人群需求，最后转化为空间策略，重点${reportValues.detailedDefault}，便于后续方案深化和汇报表达。`;
         } else {
-          reportCopyText.textContent = `本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并进一步提升场地安全性、秩序性与社区共享体验。`;
+          reportCopyText.textContent = `本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并${reportValues.detailedDefault}。`;
         }
         return;
       }
 
       if (settings.mode === '创意发散') {
-        reportCopyText.textContent = `本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，塑造更清晰的人宠共处边界、更连续的空间体验与更有活力的社区共享场景。`;
+        reportCopyText.textContent = `本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，${reportValues.standardCreative}。`;
       } else if (settings.mode === '快速出稿') {
-        reportCopyText.textContent = `本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，提升安全性、秩序性与社区共享体验。`;
+        reportCopyText.textContent = `本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，${reportValues.standardDefault}。`;
       } else {
-        reportCopyText.textContent = `本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以提升场地的安全性、秩序性与社区共享体验。`;
+        reportCopyText.textContent = `本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以${reportValues.standardDefault}。`;
       }
     }
 

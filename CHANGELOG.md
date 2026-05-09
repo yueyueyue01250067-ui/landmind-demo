@@ -2,6 +2,12 @@
 
 ## 2026-05-09
 
+- 修复 Step 4 场景化结果包逻辑：
+  - 将 Step 4 策略库与问题-策略映射改为按 `petFriendly / elderlyFriendly / childFriendly` 分组读取。
+  - 为儿童友好补充儿童活动空间、安全边界、陪护停留、探索性游戏、亲子动线相关目标和策略。
+  - 为老年友好补充慢行系统、休憩节点、无障碍、活动空间层次、遮阴舒适度相关目标和策略。
+  - `updateFinalDesignGoals()`、`updateFinalStrategyList()` 和 `updateFinalReportText()` 会按当前场景与 Step 3 已选映射生成结果。
+  - 儿童友好与老年友好汇报文案不再使用人宠共处、宠物设施补充等宠物专属表达。
 - 修复 A2-lite 主题识别与触发逻辑：
   - `detectScenarioFromSummary()` 改为按项目主题、场地现状、目标人群、场地位置分字段加权识别。
   - 项目主题字段命中主题包关键词时优先使用该主题包，避免默认摘要中的宠物/老人/儿童混合词造成误判。
