@@ -242,13 +242,8 @@
             <div class="options" id="focus-options">
               <button class="option-button selected" data-value="宠物友好">宠物友好</button>
               <button class="option-button selected" data-value="人宠边界">人宠边界</button>
+              <button class="option-button" data-value="宠物设施">宠物设施</button>
               <button class="option-button selected" data-value="社区共享">社区共享</button>
-              <button class="option-button" data-value="儿童友好">儿童友好</button>
-              <button class="option-button" data-value="活动安全">活动安全</button>
-              <button class="option-button" data-value="陪护停留">陪护停留</button>
-              <button class="option-button" data-value="慢行组织">慢行组织</button>
-              <button class="option-button" data-value="休憩节点">休憩节点</button>
-              <button class="option-button" data-value="无障碍">无障碍</button>
             </div>
           </div>
         </div>
@@ -782,7 +777,8 @@
       petFriendly: {
         name: '宠物友好社区公园',
         keywords: ['宠物友好', '宠物', '养宠', '遛狗', '人宠'],
-        focuses: ['宠物友好', '人宠边界', '社区共享'],
+        focusOptions: ['宠物友好', '人宠边界', '宠物设施', '社区共享'],
+        recommendedFocuses: ['宠物友好', '人宠边界', '社区共享'],
         recommendReason: 'AI 推荐依据：基于摘要中识别到“宠物、养宠、人宠共处”等关键词，系统推荐“宠物友好、人宠边界、社区共享”作为本轮推导重点。',
         issues: [
           {
@@ -880,7 +876,8 @@
       elderlyFriendly: {
         name: '老年友好社区公园',
         keywords: ['老年友好', '老人', '老年', '适老', '康养', '慢行', '休憩', '无障碍'],
-        focuses: ['慢行组织', '休憩节点', '无障碍'],
+        focusOptions: ['慢行组织', '休憩节点', '无障碍', '遮阴舒适'],
+        recommendedFocuses: ['慢行组织', '休憩节点', '无障碍'],
         recommendReason: 'AI 推荐依据：基于摘要中识别到“老人、慢行、休憩、康养、无障碍”等关键词，系统推荐“慢行组织、休憩节点、无障碍”作为本轮推导重点。',
         issues: [
           {
@@ -982,7 +979,8 @@
       childFriendly: {
         name: '儿童友好社区公园',
         keywords: ['儿童友好', '儿童', '亲子', '游乐', '陪护', '安全', '成长', '游戏'],
-        focuses: ['儿童友好', '活动安全', '陪护停留'],
+        focusOptions: ['儿童友好', '活动安全', '陪护停留', '探索游戏'],
+        recommendedFocuses: ['儿童友好', '活动安全', '陪护停留'],
         recommendReason: 'AI 推荐依据：基于摘要中识别到“儿童、亲子、游乐、安全、陪护”等关键词，系统推荐“儿童友好、活动安全、陪护停留”作为本轮推导重点。',
         issues: [
           {
@@ -1450,12 +1448,81 @@
         .join(' ');
     }
 
+    function extractObservationSignals() {
+      const issueText = getSummaryFieldText('#summary-issue p');
+      const signalRules = [
+        { label: '儿童活动空间不足', keywords: ['儿童活动空间不足', '儿童空间不足', '游戏设施不足'], issues: ['儿童活动空间不足'] },
+        { label: '活动边界不清', keywords: ['活动边界不清', '边界不清', '安全冲突', '冲突'], issues: ['活动安全边界不清', '人宠活动边界不清', '儿童活动与宠物活动存在安全冲突'] },
+        { label: '陪护停留不足', keywords: ['陪护停留不足', '陪护空间不足', '家长停留', '陪护'], issues: ['陪护停留节点不足'] },
+        { label: '探索体验不足', keywords: ['探索体验不足', '探索性不足', '游戏体验不足', '互动性不足'], issues: ['探索性游戏体验不足'] },
+        { label: '慢行不连续', keywords: ['慢行不连续', '慢行系统不连续', '步行不连续', '动线不清', '路径不连续'], issues: ['慢行系统不连续', '亲子动线组织不清'] },
+        { label: '休憩不足', keywords: ['休憩不足', '休憩节点不足', '休息不足', '停留节点不足', '停留空间不足'], issues: ['休憩节点不足', '停留节点不足', '陪护停留节点不足'] },
+        { label: '无障碍不足', keywords: ['无障碍不足', '无障碍不完善', '无障碍连续性不足'], issues: ['无障碍通行不完善'] },
+        { label: '遮阴不足', keywords: ['遮阴不足', '遮阴舒适', '暴晒'], issues: ['遮阴与停留舒适度不足'] },
+        { label: '宠物设施少', keywords: ['宠物设施少', '宠物设施较少', '宠物设施不足'], issues: ['宠物活动空间不足'] },
+        { label: '人宠混行', keywords: ['人宠混行', '人宠共处', '遛狗混杂'], issues: ['人宠活动边界不清', '宠物活动空间不足'] },
+        { label: '入口拥堵', keywords: ['入口拥堵', '入口混乱'], issues: ['慢行系统不连续', '亲子动线组织不清', '无障碍通行不完善'] },
+        { label: '夜间照明不足', keywords: ['夜间照明不足', '照明不足', '夜间不安全'], issues: ['活动安全边界不清', '遮阴与停留舒适度不足'] }
+      ];
+      const matchedLabels = [];
+      const matchedIssueTitles = new Set();
+
+      signalRules.forEach(rule => {
+        const isMatched = rule.keywords.some(keyword => issueText.includes(keyword));
+        if (!isMatched) return;
+        matchedLabels.push(rule.label);
+        rule.issues.forEach(issue => matchedIssueTitles.add(issue));
+      });
+
+      return {
+        labels: matchedLabels,
+        issueTitles: matchedIssueTitles,
+        referenceText: matchedLabels.length ? matchedLabels.join('、') : issueText
+      };
+    }
+
+    function formatObservationReference(prefix = '用户观察') {
+      const signals = extractObservationSignals();
+      const reference = signals.referenceText.trim();
+      return reference ? `${prefix}：${reference}` : '';
+    }
+
     function setFocusSelections(focusList) {
       if (!focusList.length) return;
       const focusSet = new Set(focusList);
       focusOptions.querySelectorAll('.option-button').forEach(button => {
         button.classList.toggle('selected', focusSet.has(button.dataset.value));
       });
+    }
+
+    function renderFocusOptionsForScenario(preset, selectedFocuses = preset.recommendedFocuses) {
+      focusOptions.innerHTML = '';
+      const selectedSet = new Set(selectedFocuses);
+      preset.focusOptions.forEach(focus => {
+        const button = document.createElement('button');
+        button.className = `option-button${selectedSet.has(focus) ? ' selected' : ''}`;
+        button.dataset.value = focus;
+        button.textContent = focus;
+        focusOptions.appendChild(button);
+      });
+    }
+
+    function isFocusOptionsForScenario(preset) {
+      const currentOptions = Array.from(focusOptions.querySelectorAll('.option-button'))
+        .map(button => button.dataset.value);
+      return currentOptions.length === preset.focusOptions.length &&
+        preset.focusOptions.every((focus, index) => currentOptions[index] === focus);
+    }
+
+    function handleFocusSelection(event) {
+      const button = event.target;
+      if (!button.classList.contains('option-button')) return;
+      const selectedButtons = Array.from(focusOptions.querySelectorAll('.option-button.selected'));
+      const isSelected = button.classList.contains('selected');
+      if (isSelected && selectedButtons.length <= 3) {
+        return;
+      }
+      button.classList.toggle('selected');
     }
 
     function countKeywordHits(text, keywords) {
@@ -1505,23 +1572,35 @@
       }
     }
 
-    function updateFocusBySummary() {
+    function updateFocusBySummary(options = {}) {
       const hasDetectedScenario = detectScenarioFromSummary();
       if (!hasDetectedScenario) return false;
 
       const preset = scenarioPresets[currentScenario];
-      setFocusSelections(preset.focuses);
+      if (options.resetFocus || !isFocusOptionsForScenario(preset)) {
+        renderFocusOptionsForScenario(preset, preset.recommendedFocuses);
+      }
       updateScenarioUI();
       return true;
     }
 
     function renderCoreIssueOptions() {
       const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+      const observationSignals = extractObservationSignals();
+      const observationReference = formatObservationReference();
+      const sortedIssues = [...preset.issues].sort((a, b) => {
+        const aMatched = observationSignals.issueTitles.has(a.title) ? 1 : 0;
+        const bMatched = observationSignals.issueTitles.has(b.title) ? 1 : 0;
+        if (aMatched !== bMatched) return bMatched - aMatched;
+        return Number(b.defaultSelected) - Number(a.defaultSelected);
+      });
       coreIssueOptions.innerHTML = '';
 
-      preset.issues.forEach(issue => {
+      sortedIssues.forEach(issue => {
+        const isObservationMatched = observationSignals.issueTitles.has(issue.title);
+        const isSelected = issue.defaultSelected || isObservationMatched;
         const card = document.createElement('div');
-        card.className = `selectable-card${issue.defaultSelected ? ' selected' : ''}`;
+        card.className = `selectable-card${isSelected ? ' selected' : ''}`;
         card.dataset.choice = issue.title;
 
         const row = document.createElement('div');
@@ -1529,7 +1608,7 @@
 
         const marker = document.createElement('div');
         marker.className = 'select-marker';
-        marker.textContent = issue.defaultSelected ? '✓' : '';
+        marker.textContent = isSelected ? '✓' : '';
 
         const content = document.createElement('div');
 
@@ -1541,7 +1620,9 @@
 
         const source = document.createElement('p');
         source.className = 'source-note';
-        source.textContent = issue.source;
+        source.textContent = observationReference
+          ? `${issue.source}；${observationReference}`
+          : issue.source;
 
         content.append(title, desc, source);
         row.append(marker, content);
@@ -1598,6 +1679,7 @@
     function renderMappingOptions() {
       const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
       const mappingOptions = document.getElementById('mapping-options');
+      const observationReference = formatObservationReference('摘要观察');
       mappingOptions.innerHTML = '';
 
       preset.mappings.forEach(mapping => {
@@ -1612,7 +1694,7 @@
           title,
           createMappingField('问题', mapping.issue),
           createMappingField('影响人群', mapping.audience),
-          createMappingField('需求表现', mapping.need),
+          createMappingField('需求表现', observationReference ? `${mapping.need} ${observationReference}。` : mapping.need),
           createMappingField('对应策略', mapping.strategy)
         );
         card.addEventListener('click', () => toggleSelectableCard(card));
@@ -1969,6 +2051,8 @@
       const goalText = goals.length ? goals.join('；') : '已确认的阶段性设计目标';
       const strategyText = strategies.length ? strategies.join('、') : '相应空间组织';
       const settings = getCurrentSettings();
+      const observationReference = formatObservationReference('项目摘要观察');
+      const observationLead = observationReference ? `基于项目摘要中“${observationReference.replace(/^项目摘要观察：/, '')}”的观察，` : '';
       const scenarioReportValues = {
         petFriendly: {
           briefCreative: '塑造更友好的人宠共处体验与社区共享活力',
@@ -1999,32 +2083,32 @@
 
       if (settings.depth === '简洁版') {
         if (settings.mode === '创意发散') {
-          reportCopyText.textContent = `本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}${reportValues.briefCreative}。`;
+          reportCopyText.textContent = `${observationLead}本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}${reportValues.briefCreative}。`;
         } else if (settings.mode === '快速出稿') {
-          reportCopyText.textContent = `本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，${reportValues.briefDefault}。`;
+          reportCopyText.textContent = `${observationLead}本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，${reportValues.briefDefault}。`;
         } else {
-          reportCopyText.textContent = `本项目基于${issueText}，围绕${goalText}，提出${strategyText}，以回应${audienceText}的核心使用需求。`;
+          reportCopyText.textContent = `${observationLead}本项目基于${issueText}，围绕${goalText}，提出${strategyText}，以回应${audienceText}的核心使用需求。`;
         }
         return;
       }
 
       if (settings.depth === '详细版') {
         if (settings.mode === '创意发散') {
-          reportCopyText.textContent = `本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，${reportValues.detailedCreative}。`;
+          reportCopyText.textContent = `${observationLead}本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，${reportValues.detailedCreative}。`;
         } else if (settings.mode === '快速出稿') {
-          reportCopyText.textContent = `本项目确认的核心问题为${issueText}，主要影响${audienceText}。设计围绕${goalText}展开，采用${strategyText}进行回应。整体逻辑是先识别场地问题，再匹配人群需求，最后转化为空间策略，重点${reportValues.detailedDefault}，便于后续方案深化和汇报表达。`;
+          reportCopyText.textContent = `${observationLead}本项目确认的核心问题为${issueText}，主要影响${audienceText}。设计围绕${goalText}展开，采用${strategyText}进行回应。整体逻辑是先识别场地问题，再匹配人群需求，最后转化为空间策略，重点${reportValues.detailedDefault}，便于后续方案深化和汇报表达。`;
         } else {
-          reportCopyText.textContent = `本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并${reportValues.detailedDefault}。`;
+          reportCopyText.textContent = `${observationLead}本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并${reportValues.detailedDefault}。`;
         }
         return;
       }
 
       if (settings.mode === '创意发散') {
-        reportCopyText.textContent = `本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，${reportValues.standardCreative}。`;
+        reportCopyText.textContent = `${observationLead}本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，${reportValues.standardCreative}。`;
       } else if (settings.mode === '快速出稿') {
-        reportCopyText.textContent = `本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，${reportValues.standardDefault}。`;
+        reportCopyText.textContent = `${observationLead}本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，${reportValues.standardDefault}。`;
       } else {
-        reportCopyText.textContent = `本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以${reportValues.standardDefault}。`;
+        reportCopyText.textContent = `${observationLead}本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以${reportValues.standardDefault}。`;
       }
     }
 
@@ -2240,7 +2324,7 @@
     }
 
     modeOptions.addEventListener('click', event => updateSelection(event, false));
-    focusOptions.addEventListener('click', event => updateSelection(event, true));
+    focusOptions.addEventListener('click', handleFocusSelection);
     depthOptions.addEventListener('click', event => updateSelection(event, false));
 
     document.querySelectorAll('.selectable-card').forEach(card => {
@@ -2276,7 +2360,7 @@
       });
       saveSummaryBtn.classList.add('hidden');
       editSummaryBtn.classList.remove('hidden');
-      const hasUpdatedFocus = updateFocusBySummary();
+      const hasUpdatedFocus = updateFocusBySummary({ resetFocus: true });
       const detectedScenarioName = scenarioPresets[currentScenario]?.name || '当前主题';
       summaryStatus.textContent = hasUpdatedFocus
         ? `摘要已更新，当前识别为【${detectedScenarioName}】，系统已同步推荐推导重点。你仍可手动调整后再生成候选。`
