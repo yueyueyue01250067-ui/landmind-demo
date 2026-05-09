@@ -2,6 +2,13 @@
 
 ## 2026-05-09
 
+- 完成 LandMind Demo 视觉与基础可访问性优化：
+  - 使用项目级 `frontend-design`、`impeccable`、`web-design-guidelines` 进行视觉方向、反通用 UI 和交互规范检查。
+  - 将界面从通用浅色圆角卡片调整为景观分析工作台风格，使用纸面网格、植物绿、土色和更克制的结果包层级。
+  - 强化 Step 1 首屏摘要与 AI 推导设置的层级差异，推导设置改为深色控制台区域。
+  - 强化 Step 4 结果包、映射表、策略清单和复制按钮层级，提升作品集截图效果。
+  - 增加跳转主内容链接、清晰 `:focus-visible`、`prefers-reduced-motion`、输入框 `name/autocomplete`。
+  - `selectable-card` 增加 `role="button"`、`tabindex`、`aria-pressed` 和 Enter/Space 键盘操作。
 - 修复 Step 1 推荐推导重点“双数据源”问题：
   - 删除 `#focus-options` 内写死的静态推荐重点按钮，仅保留空容器。
   - 页面初始化时统一通过 `scenarioPresets[currentScenario]` 和 `renderFocusOptionsForScenario()` 渲染默认主题 4 个推荐重点。
