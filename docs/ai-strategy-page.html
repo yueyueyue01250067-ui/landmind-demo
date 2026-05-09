@@ -1143,6 +1143,51 @@
       goalCard.dataset.choice = goalText;
     }
 
+    function getSummaryText() {
+      return [
+        '#summary-topic p',
+        '#summary-location p',
+        '#summary-audience p',
+        '#summary-issue p'
+      ].map(selector => document.querySelector(selector)?.textContent.trim() || '')
+        .filter(Boolean)
+        .join(' ');
+    }
+
+    function setFocusSelections(focusList) {
+      if (!focusList.length) return;
+      const focusSet = new Set(focusList);
+      focusOptions.querySelectorAll('.option-button').forEach(button => {
+        button.classList.toggle('selected', focusSet.has(button.dataset.value));
+      });
+    }
+
+    function updateFocusBySummary() {
+      const summaryText = getSummaryText();
+      const recommendedFocuses = [];
+      const addFocuses = focuses => {
+        focuses.forEach(focus => {
+          if (!recommendedFocuses.includes(focus)) recommendedFocuses.push(focus);
+        });
+      };
+
+      if (/宠物|养宠|遛狗|人宠/.test(summaryText)) {
+        addFocuses(['宠物友好', '人宠边界']);
+      }
+      if (/老人|老年|慢行|散步|步行/.test(summaryText)) {
+        addFocuses(['慢行组织', '社区共享']);
+      }
+      if (/儿童|亲子|安全|冲突/.test(summaryText)) {
+        addFocuses(['人宠边界', '社区共享']);
+      }
+      if (/停留|休憩|交流|节点/.test(summaryText)) {
+        addFocuses(['社区共享', '慢行组织']);
+      }
+
+      setFocusSelections(recommendedFocuses);
+      return recommendedFocuses.length > 0;
+    }
+
     function getCurrentSettings() {
       const mode = document.querySelector('#mode-options .option-button.selected')?.dataset.value || '学术严谨';
       const focuses = Array.from(document.querySelectorAll('#focus-options .option-button.selected'))
@@ -1688,7 +1733,10 @@
       });
       saveSummaryBtn.classList.add('hidden');
       editSummaryBtn.classList.remove('hidden');
-      summaryStatus.textContent = '摘要已更新。当前 Demo 会保留编辑后的展示内容，但候选问题仍基于示例项目规则生成。';
+      const hasUpdatedFocus = updateFocusBySummary();
+      summaryStatus.textContent = hasUpdatedFocus
+        ? '摘要已更新，系统已根据关键词同步推荐推导重点。你仍可手动调整后再生成候选。'
+        : '摘要已更新，当前未识别到新的推荐关键词，已保留原推荐重点。你可手动调整后再生成候选。';
     });
 
 

@@ -2,6 +2,11 @@
 
 ## 2026-05-08
 
+- 完成 A1 轻量联动：
+  - 新增 `getSummaryText()`、`setFocusSelections()` 和 `updateFocusBySummary()`。
+  - Step 1 摘要编辑保存后，会根据关键词同步推荐推导重点。
+  - 推荐推导重点继续复用现有 `applyFocusToDefaultIssues()`，影响 Step 2 默认核心问题。
+  - 无关键词命中时保留用户当前推荐重点，不清空选择。
 - 强化 Step 1 推导设置对最终结果的影响：
   - `updateFinalReportText()` 读取推导模式与输出深度，生成不同语气和长度的汇报段落。
   - “学术严谨 / 创意发散 / 快速出稿”分别对应正式推导、体验活力和快速复制表达。
