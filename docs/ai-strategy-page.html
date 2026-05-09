@@ -239,12 +239,7 @@
             <label>推荐推导重点</label>
             <p class="substep-desc">根据项目主题、目标人群与场地现状，AI 推荐以下推导重点，用户可按需调整。</p>
             <p class="recommend-reason">AI 推荐依据：基于项目主题“社区宠物友好公园设计”、目标人群“养宠居民 / 儿童 / 老人 / 普通社区居民”，以及“人宠混行、宠物设施较少、动线不清、停留节点不足”等场地现状观察，系统优先推荐“宠物友好、人宠边界、社区共享”作为本轮推导重点。</p>
-            <div class="options" id="focus-options">
-              <button class="option-button selected" data-value="宠物友好">宠物友好</button>
-              <button class="option-button selected" data-value="人宠边界">人宠边界</button>
-              <button class="option-button" data-value="宠物设施">宠物设施</button>
-              <button class="option-button selected" data-value="社区共享">社区共享</button>
-            </div>
+            <div class="options" id="focus-options"></div>
           </div>
         </div>
         <div class="group-card">
@@ -2702,6 +2697,9 @@
       setStep2Status('当前：已返回 Step 2，可继续调整设计目标或修改前序判断。');
     });
 
+    const initialPreset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+    renderFocusOptionsForScenario(initialPreset, initialPreset.recommendedFocuses);
+    updateScenarioUI();
     showStep(1);
   </script>
 </body>

@@ -2,6 +2,10 @@
 
 ## 2026-05-09
 
+- 修复 Step 1 推荐推导重点“双数据源”问题：
+  - 删除 `#focus-options` 内写死的静态推荐重点按钮，仅保留空容器。
+  - 页面初始化时统一通过 `scenarioPresets[currentScenario]` 和 `renderFocusOptionsForScenario()` 渲染默认主题 4 个推荐重点。
+  - 推荐重点按钮数据源收敛为 `scenarioPresets.focusOptions / recommendedFocuses`，保存摘要和点击生成继续沿用现有动态渲染逻辑。
 - 增强 Step 2 - Step 4 与项目摘要的连接感：
   - 扩展 `extractObservationSignals()`，将场地现状观察拆分为标准信号、需求转译和非标准补充片段。
   - Step 2 命中摘要信号的候选问题会提升排序、默认选中，并在标题和说明中显示“摘要指向”。
