@@ -244,7 +244,23 @@ Do not judge completion by code presence only.
 
 A function existing does not mean the user path works.
 
+Do not judge user-visible behavior from static HTML alone. Static HTML may be placeholder content that is replaced by initialization or interaction scripts.
+
 Always verify:
 summary edit → save → recommendation changes → generate → Step2 changes → Step3 changes → Step4 changes.
+
+For Step1 recommendation focus review, always trace the full visible-state chain before making a conclusion:
+detectScenarioFromSummary()
+→ updateFocusBySummary()
+→ renderFocusOptionsForScenario()
+→ current focus buttons visible to the user
+
+When reviewing any user-visible UI state, distinguish:
+- code exists
+- initial HTML contains it
+- initialization replaces it
+- user interaction replaces it
+- final user-visible state
+- actual product logic error
 
 If you cannot run the page, perform static event-chain reasoning and explicitly state that the result is based on static code inspection.

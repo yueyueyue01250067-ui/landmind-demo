@@ -8,6 +8,37 @@ Do not only inspect whether code functions exist. Verify visible behavior.
 
 ## Required Checks
 
+## Anti-misjudgment Rule
+
+Do not conclude a visible product issue from static HTML alone.
+
+For every user-visible behavior, check:
+- initial HTML state
+- initialization script execution
+- event listeners
+- DOM update functions
+- final user-visible state after the expected action
+
+If static HTML contains old or broad placeholder content but JavaScript replaces it during initialization or interaction, label it as static placeholder content, not a confirmed product issue.
+
+If the page cannot be run, state that the conclusion is based on static event-chain reasoning and avoid absolute claims about what the user definitely sees.
+
+### Step1 recommendation focus chain
+
+When checking Step1 recommendation focus buttons, verify this exact chain before judging:
+- detectScenarioFromSummary()
+- updateFocusBySummary()
+- renderFocusOptionsForScenario()
+- focusOptions current actual buttons
+- selected buttons after save / generate
+
+Record whether each state is:
+- code presence
+- initial HTML
+- initialized visible state
+- post-save visible state
+- post-generate visible state
+
 ### Step 1: Summary and settings
 
 Check:
