@@ -105,7 +105,7 @@
     .options-grid { display: grid; gap: 14px; }
     .selectable-card { cursor: pointer; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px; transition: border-color .15s ease-out, background-color .15s ease-out, box-shadow .15s ease-out, transform .15s ease-out; overflow-wrap: anywhere; }
     .selectable-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-    .selectable-card.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent); }
+    .selectable-card.selected { border-color: color-mix(in oklch, var(--accent) 64%, var(--line)); background: color-mix(in oklch, var(--accent-soft) 34%, var(--panel)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 12%, transparent); }
     .selectable-card h4 { margin: 0 0 8px; font-size: 1rem; color: var(--ink); }
     .selectable-card p { margin: 0; color: var(--muted); line-height: 1.5; }
     .selectable-row { display: flex; align-items: flex-start; gap: 14px; }
@@ -115,10 +115,11 @@
     .summary-block.editable { background: var(--accent-soft); border: 1px dashed var(--accent); }
     .summary-block.editable p { padding: 12px; border-radius: var(--radius); background: var(--panel); }
     .hidden { display: none !important; }
-    .page-body { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 28px; align-items: start; }
+    .page-body { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 24px; align-items: start; }
     .content-area { display: grid; gap: 24px; }
-    .progress-sidebar { position: sticky; top: 24px; align-self: start; padding: 20px; background: color-mix(in oklch, var(--paper-2) 72%, var(--panel)); border-color: color-mix(in oklch, var(--line) 48%, transparent); }
-    .progress-sidebar .flow-card { margin-bottom: 16px; }
+    .progress-sidebar { position: sticky; top: 24px; align-self: start; padding: 16px; background: color-mix(in oklch, var(--paper-2) 64%, var(--panel)); border-color: color-mix(in oklch, var(--line) 38%, transparent); }
+    .progress-sidebar .flow-card { margin-bottom: 12px; }
+    .progress-sidebar .flow-card p { display: none; }
     .progress-sidebar .status-note { margin-top: 18px; }
     .panel.derivation-panel { display: none; }
     .step2-substep { display: grid; gap: 10px; margin-left: 16px; margin-top: 8px; }
@@ -133,13 +134,13 @@
     .flow-card.sub-step .step-number { width: 24px; height: 24px; font-size: 0.8rem; }
     .flow-card.sub-step h3 { font-size: 0.86rem; }
     .flow-card.sub-step p { font-size: 0.8rem; }
-    .flow-card.sub-step.active { background: var(--accent-soft); border-color: var(--line-strong); opacity: 1; font-weight: 700; }
+    .flow-card.sub-step.active { background: color-mix(in oklch, var(--accent-soft) 36%, var(--panel)); border-color: color-mix(in oklch, var(--accent) 22%, transparent); opacity: 1; font-weight: 700; }
     .flow-card.sub-step.completed { opacity: 1; border-color: var(--line); }
     .flow-card.sub-step.pending { opacity: 0.55; }
     .step2-substeps { display: none; }
     .step2-substeps.visible { display: block; }
     .flow-card:last-child { margin-bottom: 0; }
-    .flow-card.active { background: color-mix(in oklch, var(--accent-soft) 44%, var(--panel)); border-color: color-mix(in oklch, var(--accent) 30%, transparent); opacity: 1; }
+    .flow-card.active { background: color-mix(in oklch, var(--accent-soft) 26%, var(--panel)); border-color: color-mix(in oklch, var(--accent) 22%, transparent); opacity: 1; }
     .flow-step { display: grid; gap: 6px; }
     .step-number { width: 28px; height: 28px; border-radius: 50%; background: var(--neutral-soft); color: var(--neutral-mark); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
     .flow-card.active .step-number { background: color-mix(in oklch, var(--accent) 88%, var(--ink)); color: var(--paper); }
@@ -181,9 +182,9 @@
     .strategy-content { padding-bottom: 24px; }
     .result-stack { display: grid; gap: 16px; }
     .result-stack .result-card { min-height: auto; gap: 10px; padding: 20px; }
-    #step-4-panel { background: color-mix(in oklch, var(--panel) 92%, var(--accent-soft)); border-color: var(--line-strong); }
+    #step-4-panel { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 55%, transparent); }
     #step-4-panel > h2 { font-size: 1.42rem; }
-    .result-card.core-output { background: color-mix(in oklch, var(--panel) 86%, var(--accent-soft)); border-color: color-mix(in oklch, var(--accent) 18%, var(--line)); }
+    .result-card.core-output { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 58%, transparent); }
     .result-table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); }
     .result-table { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--panel); }
     .result-table th, .result-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
@@ -198,12 +199,12 @@
     .copy-feedback { display: inline-flex; align-items: center; min-height: 20px; color: var(--accent); font-size: 0.86rem; }
     .copy-feedback.error { color: var(--danger); }
     .copy-feedback.success { color: var(--success); }
-    .step-context-card { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 18px; align-items: center; background: color-mix(in oklch, var(--paper-2) 78%, var(--panel)); border: 1px solid color-mix(in oklch, var(--line) 72%, transparent); border-radius: var(--radius); padding: 12px 14px; margin: 12px 0 16px; }
+    .step-context-card { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 18px; align-items: center; background: transparent; border: solid color-mix(in oklch, var(--line) 70%, transparent); border-width: 1px 0; border-radius: 0; padding: 9px 0; margin: 8px 0 14px; }
     .step-context-card h3 { margin: 0; font-size: 0.92rem; color: var(--ink); white-space: nowrap; }
     .step-context-card .substep-desc { display: none; }
     .step-context-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
     .step-context-list p { min-width: 0; margin: 0; padding-left: 10px; border-left: 1px solid color-mix(in oklch, var(--line) 62%, transparent); color: var(--muted); line-height: 1.25; overflow: hidden; }
-    .step-context-list strong { display: block; margin-bottom: 2px; color: var(--soft); font-size: 0.72rem; font-weight: 850; letter-spacing: 0.05em; white-space: nowrap; }
+    .step-context-list strong { display: block; margin-bottom: 2px; color: var(--soft); font-size: 0.7rem; font-weight: 850; letter-spacing: 0.05em; white-space: nowrap; }
     .step-context-list span { display: block; min-width: 0; color: var(--ink); font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .mapping-hint { margin: 10px 0 12px; color: var(--soft); font-size: 0.88rem; }
     #mapping-options { grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 12px; }
@@ -214,9 +215,21 @@
     .mapping-field:last-child { margin-bottom: 0; }
     .mapping-label { color: var(--accent); font-size: 0.74rem; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; }
     .mapping-value { color: var(--muted); font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
+    #mapping-options .mapping-field:last-child { margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
+    #mapping-options .mapping-field:last-child .mapping-label { color: var(--ink); }
+    #mapping-options .mapping-field:last-child .mapping-value { color: var(--ink); font-weight: 760; }
     .strategy-list { display: grid; gap: 14px; padding-left: 20px; list-style: decimal; }
     .strategy-list li { margin: 0; padding: 16px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
     .strategy-list p { margin-top: 6px; }
+    .result-overview { display: grid; gap: 12px; margin: 2px 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in oklch, var(--paper-2) 76%, var(--panel)); }
+    .result-overview h3 { margin: 0; font-size: 1.02rem; color: var(--ink); }
+    .result-overview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .result-overview-grid span { min-width: 0; padding: 10px 12px; border-radius: 6px; background: var(--panel); border: 1px solid color-mix(in oklch, var(--line) 58%, transparent); color: var(--muted); font-size: 0.86rem; line-height: 1.38; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .result-card.report-output { order: 1; }
+    .result-card.strategy-output { order: 2; }
+    .result-card.goal-output { order: 3; }
+    .result-card.issue-output { order: 4; }
+    .result-card.mapping-output { order: 5; }
     .derivation-summary-card { min-height: auto; background: var(--paper-2); }
     .derivation-summary-list { display: grid; gap: 10px; }
     .derivation-summary-list p { margin: 0; line-height: 1.55; }
@@ -250,6 +263,7 @@
       .step-context-list { grid-template-columns: 1fr; }
       .step-context-list p { padding-left: 0; border-left: 0; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
       .mapping-field { grid-template-columns: 68px minmax(0, 1fr); }
+      .result-overview-grid { grid-template-columns: 1fr; }
       .inline-add, .card-actions { grid-template-columns: 1fr; }
       .selectable-row { gap: 10px; }
       .result-table { min-width: 680px; }
@@ -624,14 +638,17 @@
           <p><strong>输出深度：</strong><span id="final-summary-depth">标准版</span></p>
         </div>
       </div>
-      <div class="hidden" id="derivation-summary-card">
-        <span id="summary-confirmed-issues">尚未确认核心问题</span>
-        <span id="summary-confirmed-conflict">尚未确认核心矛盾</span>
-        <span id="summary-confirmed-goal">尚未确认设计目标</span>
-        <span id="summary-confirmed-mapping">尚未确认映射关系</span>
+      <div class="result-overview" id="derivation-summary-card">
+        <h3>结果摘要</h3>
+        <div class="result-overview-grid">
+          <span id="summary-confirmed-issues">尚未确认核心问题</span>
+          <span id="summary-confirmed-conflict">尚未确认核心矛盾</span>
+          <span id="summary-confirmed-goal">尚未确认设计目标</span>
+          <span id="summary-confirmed-mapping">尚未确认映射关系</span>
+        </div>
       </div>
       <div class="result-stack">
-        <div class="result-card">
+        <div class="result-card issue-output">
           <h3>优先级核心问题清单</h3>
           <p>按后续策略推导影响程度排序。</p>
           <div class="module-actions">
@@ -657,7 +674,7 @@
           </div>
         </div>
 
-        <div class="result-card core-output">
+        <div class="result-card core-output mapping-output">
           <h3>问题 - 人群 - 需求 - 策略映射表</h3>
           <p>解释问题如何转化为需求与策略。</p>
           <div class="result-table-wrap">
@@ -694,7 +711,7 @@
           </div>
         </div>
 
-        <div class="result-card">
+        <div class="result-card goal-output">
           <h3>设计目标归纳</h3>
           <p id="design-goal-summary">基于 Step 2 确认的阶段性目标与 Step 3 的映射关系，归纳生成可用于方案表达的设计目标。</p>
           <div class="module-actions">
@@ -708,7 +725,7 @@
           </ol>
         </div>
 
-        <div class="result-card core-output">
+        <div class="result-card core-output strategy-output">
           <h3>设计策略清单</h3>
           <p>输出可指导空间设计的策略动作，每条策略包含策略名称、对应问题和空间动作。</p>
           <div class="module-actions">
@@ -744,7 +761,7 @@
           </ol>
         </div>
 
-        <div class="result-card">
+        <div class="result-card report-output">
           <h3>可复制汇报段落</h3>
           <p>可直接用于方案汇报。</p>
           <p id="report-copy-text">本项目基于用户确认的社区公园核心问题，结合养宠居民、儿童、老人和普通社区居民的使用需求，形成问题 - 人群 - 需求 - 策略的推导关系，并提出人宠分区、环形慢行、宠物设施补充、边界缓冲和共享停留节点植入等设计策略。通过建立清晰的活动边界、完善宠物友好设施和优化慢行节点组织，提升场地安全性、日常使用效率与社区共享体验。</p>
@@ -1963,32 +1980,6 @@
       finalSummaryMode.textContent = settings.mode;
       finalSummaryFocus.textContent = formatFocuses(settings.focuses);
       finalSummaryDepth.textContent = settings.depth;
-    }
-
-    function setCoreIssueCardSelected(card, isSelected) {
-      card.classList.toggle('selected', isSelected);
-      card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      const marker = card.querySelector('.select-marker');
-      if (marker) marker.textContent = isSelected ? '✓' : '';
-    }
-
-    function applyFocusToDefaultIssues() {
-      const settings = getCurrentSettings();
-      const focusIssueMap = {
-        '宠物友好': '宠物活动空间不足',
-        '人宠边界': '人宠活动边界不清',
-        '慢行组织': '慢行系统不连续',
-        '社区共享': '停留节点不足'
-      };
-      const defaultIssues = settings.focuses.length
-        ? settings.focuses.map(focus => focusIssueMap[focus]).filter(Boolean)
-        : ['宠物活动空间不足', '人宠活动边界不清'];
-
-      document.querySelectorAll('#core-issue-options .selectable-card').forEach(card => {
-        const isPresetCard = Object.values(focusIssueMap).includes(card.dataset.choice);
-        if (!isPresetCard) return;
-        setCoreIssueCardSelected(card, defaultIssues.includes(card.dataset.choice));
-      });
     }
 
     function updateDerivationSummary() {
