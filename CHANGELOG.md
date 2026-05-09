@@ -1,5 +1,26 @@
 # 变更日志
 
+## 2026-05-09
+
+- 修复 A2-lite 主题识别与触发逻辑：
+  - `detectScenarioFromSummary()` 改为按项目主题、场地现状、目标人群、场地位置分字段加权识别。
+  - 项目主题字段命中主题包关键词时优先使用该主题包，避免默认摘要中的宠物/老人/儿童混合词造成误判。
+  - 并列优先级调整为 `childFriendly > elderlyFriendly > petFriendly`。
+  - 新增 `updateScenarioUI()`，在推荐依据中显示“当前识别主题”。
+  - 点击生成核心判断候选前会再次调用 `updateFocusBySummary()`，确保 Step 2 / Step 3 使用最新主题包。
+- 推进 A2-lite 中等联动第二阶段：
+  - 为 3 个主题包补充 `conflicts`、`goalRules` 和 `mappings`。
+  - 新增 `renderCoreContradictionOptions()`，按当前主题包动态渲染 Step 2 核心矛盾候选。
+  - 改造 `updateStep2DesignGoal()`，按当前主题包的目标规则生成阶段性设计目标。
+  - 新增 `renderMappingOptions()`，按当前主题包动态渲染 Step 3 问题 - 人群 - 需求 - 策略映射卡片。
+  - Step 4 继续复用现有动态结果包逻辑，策略库主题扩展留到后续阶段。
+- 推进 A2-lite 中等联动第一阶段：
+  - 新增 `currentScenario` 与 `scenarioPresets`，受控支持宠物友好、老年友好、儿童友好 3 个主题包。
+  - 新增 `detectScenarioFromSummary()`，根据摘要关键词命中数量识别当前主题包。
+  - `updateFocusBySummary()` 改为基于主题包同步推荐推导重点与推荐依据文案。
+  - 新增 `renderCoreIssueOptions()`，点击生成后按当前主题包动态渲染 Step 2 核心问题候选。
+  - 暂不扩展 Step 3 映射与 Step 4 策略库，非宠物主题缺少预设映射时沿用现有空状态提示。
+
 ## 2026-05-08
 
 - 完成 A1 轻量联动：

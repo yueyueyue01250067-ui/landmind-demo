@@ -772,6 +772,311 @@
       conflict: 'pending',
       goal: 'pending'
     };
+    let currentScenario = 'petFriendly';
+    const scenarioPresets = {
+      petFriendly: {
+        name: '宠物友好社区公园',
+        keywords: ['宠物友好', '宠物', '养宠', '遛狗', '人宠'],
+        focuses: ['宠物友好', '人宠边界', '社区共享'],
+        recommendReason: 'AI 推荐依据：基于摘要中识别到“宠物、养宠、人宠共处”等关键词，系统推荐“宠物友好、人宠边界、社区共享”作为本轮推导重点。',
+        issues: [
+          {
+            title: '宠物活动空间不足',
+            desc: '养宠居民缺少遛狗与训练空间，儿童和老人容易受到宠物活动干扰。',
+            source: '来源观察：宠物设施较少、人宠混行现象',
+            defaultSelected: true
+          },
+          {
+            title: '人宠活动边界不清',
+            desc: '跑动、慢行、遛狗等行为混杂，容易产生安全冲突。',
+            source: '来源观察：人宠混行、动线不清',
+            defaultSelected: true
+          },
+          {
+            title: '儿童活动与宠物活动存在安全冲突',
+            desc: '儿童活动区与宠物活动区交叉，增加管理难度。',
+            source: '来源观察：人宠混行、儿童活动区与宠物活动可能交叉',
+            defaultSelected: false
+          },
+          {
+            title: '慢行系统不连续',
+            desc: '散步、通行、遛狗路径不连续，停留节点不足。',
+            source: '来源观察：场地动线不够清晰、停留节点不足',
+            defaultSelected: false
+          },
+          {
+            title: '停留节点不足',
+            desc: '缺少休憩与交流点，影响场地停留与社区互动。',
+            source: '来源观察：停留节点不足、缺少休憩与交流空间',
+            defaultSelected: false
+          }
+        ],
+        conflicts: [
+          {
+            title: '社区公园需要服务多类人群，但现有空间边界与设施支撑不足。',
+            defaultSelected: true
+          },
+          {
+            title: '养宠活动需求增加，但公共空间尚未形成安全有序的人宠共处关系。',
+            defaultSelected: false
+          },
+          {
+            title: '场地具备社区共享潜力，但路径、节点和功能组织较弱。',
+            defaultSelected: false
+          }
+        ],
+        goalRules: [
+          {
+            issues: ['宠物活动空间不足', '人宠活动边界不清'],
+            goal: '建立宠物活动空间明确、人宠边界清晰、社区使用秩序更安全的共享公园空间。'
+          },
+          {
+            issues: ['儿童活动与宠物活动存在安全冲突'],
+            goal: '分离儿童活动与宠物活动空间，通过缓冲边界和路径分流降低安全风险。'
+          },
+          {
+            issues: [],
+            goal: '建立安全、有序、可共享的人宠友好社区公园空间。'
+          }
+        ],
+        mappings: [
+          {
+            issue: '宠物活动空间不足',
+            audience: '养宠居民、儿童、老人',
+            need: '养宠居民缺少遛狗与训练空间，儿童和老人容易受到宠物活动干扰。',
+            strategy: '设置独立宠物活动区，并通过缓冲边界降低干扰。'
+          },
+          {
+            issue: '人宠活动边界不清',
+            audience: '儿童、老人、养宠居民',
+            need: '跑动、慢行、遛狗等行为混杂，容易产生安全冲突。',
+            strategy: '通过功能分区和路径组织明确活动边界。'
+          },
+          {
+            issue: '儿童活动与宠物活动存在安全冲突',
+            audience: '儿童、儿童陪护者、养宠居民、老人',
+            need: '儿童活动区与宠物活动空间边界不清，跑跳、追逐和遛宠行为容易交叉。',
+            strategy: '将儿童活动区与宠物活动区进行空间分离，并通过绿化缓冲、低矮围合和路径分流降低冲突。'
+          },
+          {
+            issue: '慢行系统不连续',
+            audience: '老人、普通居民、养宠居民',
+            need: '散步、通行、遛狗路径不连续，停留节点不足。',
+            strategy: '组织环形慢行路径，串联入口、活动区与休憩节点。'
+          },
+          {
+            issue: '停留节点不足',
+            audience: '老人、儿童陪护者、普通社区居民、养宠居民',
+            need: '场地缺少可停留、可等候、可交流的节点。',
+            strategy: '在慢行路径交汇处、宠物活动区边缘和主要入口附近植入共享停留节点。'
+          }
+        ]
+      },
+      elderlyFriendly: {
+        name: '老年友好社区公园',
+        keywords: ['老年友好', '老人', '老年', '适老', '康养', '慢行', '休憩', '无障碍'],
+        focuses: ['慢行组织', '社区共享'],
+        recommendReason: 'AI 推荐依据：基于摘要中识别到“老人、慢行、休憩、康养”等关键词，系统推荐“慢行组织、社区共享”作为本轮推导重点。',
+        issues: [
+          {
+            title: '慢行系统不连续',
+            desc: '老人日常散步路径不够连续，通行过程中缺少安全、舒适的步行组织。',
+            source: '来源观察：慢行路径不连续、步行体验不足',
+            defaultSelected: true
+          },
+          {
+            title: '休憩节点不足',
+            desc: '场地缺少高频、易到达的座椅与停留点，影响老人休息和交流。',
+            source: '来源观察：休憩设施不足、停留空间不足',
+            defaultSelected: true
+          },
+          {
+            title: '无障碍通行不完善',
+            desc: '场地入口、路径转折和节点衔接处对行动不便人群不够友好。',
+            source: '来源观察：无障碍连续性不足、路径高差或转折不清',
+            defaultSelected: false
+          },
+          {
+            title: '活动空间层次不足',
+            desc: '缺少安静休憩、轻运动、邻里交流等不同强度的活动空间。',
+            source: '来源观察：活动类型单一、空间层次不足',
+            defaultSelected: false
+          },
+          {
+            title: '遮阴与停留舒适度不足',
+            desc: '部分停留区域缺少遮阴、座椅和视线照顾，影响长时间使用。',
+            source: '来源观察：遮阴不足、停留舒适性不足',
+            defaultSelected: false
+          }
+        ],
+        conflicts: [
+          {
+            title: '老年人日常活动需求增加，但场地慢行、休憩与无障碍支撑不足。',
+            defaultSelected: true
+          },
+          {
+            title: '社区公园具备康养活动潜力，但空间层次和停留舒适度不足。',
+            defaultSelected: false
+          },
+          {
+            title: '多年龄居民共享场地，但老人友好的安全边界和活动组织不清晰。',
+            defaultSelected: false
+          }
+        ],
+        goalRules: [
+          {
+            issues: ['慢行系统不连续', '休憩节点不足'],
+            goal: '构建连续慢行路径与高频休憩节点，提升老人日常步行、停留与交流体验。'
+          },
+          {
+            issues: ['无障碍通行不完善'],
+            goal: '优化入口、路径转折与节点衔接，形成连续、安全、易到达的无障碍通行系统。'
+          },
+          {
+            issues: ['遮阴与停留舒适度不足'],
+            goal: '完善遮阴、座椅与视线照顾设施，提升老人长时间停留的舒适性与安全感。'
+          },
+          {
+            issues: [],
+            goal: '建立安全可达、舒适停留、适合日常康养活动的老年友好社区公园空间。'
+          }
+        ],
+        mappings: [
+          {
+            issue: '慢行系统不连续',
+            audience: '老人、普通社区居民',
+            need: '老人日常散步路径不连续，通行过程中缺少安全、舒适的步行组织。',
+            strategy: '组织连续慢行环线，串联入口、休憩点、活动区和邻里交流节点。'
+          },
+          {
+            issue: '休憩节点不足',
+            audience: '老人、陪同家属、普通社区居民',
+            need: '老人缺少高频、易到达的座椅与停留点，影响休息和交流。',
+            strategy: '在路径转折、入口附近和活动边缘布置多层级休憩节点。'
+          },
+          {
+            issue: '无障碍通行不完善',
+            audience: '老人、行动不便者、陪护者',
+            need: '入口、路径转折和节点衔接处不够连续，影响安全通行。',
+            strategy: '优化无障碍坡道、连续铺装、转角缓冲和清晰导向。'
+          },
+          {
+            issue: '活动空间层次不足',
+            audience: '老人、普通社区居民',
+            need: '缺少安静休憩、轻运动、邻里交流等不同强度的活动空间。',
+            strategy: '划分静态休憩区、轻运动区和邻里交流区，形成分层活动组织。'
+          },
+          {
+            issue: '遮阴与停留舒适度不足',
+            audience: '老人、陪同家属、普通社区居民',
+            need: '部分停留区域缺少遮阴、座椅和视线照顾，影响长时间使用。',
+            strategy: '补充遮阴廊架、树阵座椅、靠背扶手座椅和视线可达的停留空间。'
+          }
+        ]
+      },
+      childFriendly: {
+        name: '儿童友好社区公园',
+        keywords: ['儿童友好', '儿童', '亲子', '游乐', '陪护', '安全', '成长', '游戏'],
+        focuses: ['社区共享', '人宠边界'],
+        recommendReason: 'AI 推荐依据：基于摘要中识别到“儿童、亲子、游乐、安全”等关键词，系统推荐“社区共享、人宠边界”作为本轮推导重点。',
+        issues: [
+          {
+            title: '儿童活动空间不足',
+            desc: '场地缺少适合儿童日常游戏、探索和跑跳活动的专属空间。',
+            source: '来源观察：儿童活动空间不足、游戏设施不足',
+            defaultSelected: true
+          },
+          {
+            title: '活动安全边界不清',
+            desc: '儿童活动与通行、宠物活动或成人活动空间交叉，存在安全干扰。',
+            source: '来源观察：活动边界不清、使用人群混杂',
+            defaultSelected: true
+          },
+          {
+            title: '陪护停留节点不足',
+            desc: '家长和陪护者缺少可观察、可休息、可交流的停留空间。',
+            source: '来源观察：陪护空间不足、停留节点不足',
+            defaultSelected: false
+          },
+          {
+            title: '探索性游戏体验不足',
+            desc: '场地以基础通行为主，缺少自然探索、感知互动和开放游戏体验。',
+            source: '来源观察：游戏体验单一、互动性不足',
+            defaultSelected: false
+          },
+          {
+            title: '亲子动线组织不清',
+            desc: '儿童活动区、入口、休憩点之间缺少清晰连续的亲子活动路径。',
+            source: '来源观察：动线组织不足、节点串联较弱',
+            defaultSelected: false
+          }
+        ],
+        conflicts: [
+          {
+            title: '儿童活动需求增加，但场地缺少安全、连续、可陪护的活动组织。',
+            defaultSelected: true
+          },
+          {
+            title: '亲子活动与社区通行、宠物活动等行为交叉，空间边界不清晰。',
+            defaultSelected: false
+          },
+          {
+            title: '场地具备开放游戏潜力，但探索性、互动性和陪护支持不足。',
+            defaultSelected: false
+          }
+        ],
+        goalRules: [
+          {
+            issues: ['儿童活动空间不足', '活动安全边界不清'],
+            goal: '构建分龄、安全、边界清晰的儿童活动空间，降低儿童活动与通行行为之间的干扰。'
+          },
+          {
+            issues: ['陪护停留节点不足'],
+            goal: '增加可观察、可休息、可交流的陪护节点，提升亲子活动的可达性和看护便利性。'
+          },
+          {
+            issues: ['探索性游戏体验不足'],
+            goal: '植入自然探索、感知互动和开放游戏场景，提升儿童活动的参与感与成长体验。'
+          },
+          {
+            issues: [],
+            goal: '建立安全可陪护、具有探索体验和社区共享价值的儿童友好活动空间。'
+          }
+        ],
+        mappings: [
+          {
+            issue: '儿童活动空间不足',
+            audience: '儿童、亲子家庭、陪护者',
+            need: '场地缺少适合儿童日常游戏、探索和跑跳活动的专属空间。',
+            strategy: '设置分龄儿童活动区，提供跑跳、攀爬、探索和开放游戏空间。'
+          },
+          {
+            issue: '活动安全边界不清',
+            audience: '儿童、陪护者、普通居民',
+            need: '儿童活动与通行、宠物活动或成人活动空间交叉，存在安全干扰。',
+            strategy: '通过低矮围合、绿化缓冲、铺装变化和路径分流明确安全边界。'
+          },
+          {
+            issue: '陪护停留节点不足',
+            audience: '陪护者、儿童、亲子家庭',
+            need: '家长缺少可观察、可休息、可交流的停留空间。',
+            strategy: '在儿童活动区边缘设置可视性良好的陪护座椅、遮阴和交流节点。'
+          },
+          {
+            issue: '探索性游戏体验不足',
+            audience: '儿童、亲子家庭',
+            need: '场地以基础通行为主，缺少自然探索、感知互动和开放游戏体验。',
+            strategy: '植入自然材料、微地形、互动装置和探索路径，丰富儿童体验。'
+          },
+          {
+            issue: '亲子动线组织不清',
+            audience: '儿童、陪护者、亲子家庭',
+            need: '儿童活动区、入口、休憩点之间缺少清晰连续的亲子活动路径。',
+            strategy: '构建亲子慢行环线，串联入口、游戏区、陪护节点和休憩空间。'
+          }
+        ]
+      }
+    };
     const coreIssueOptions = document.getElementById('core-issue-options');
     const coreContradictionBlock = document.getElementById('core-contradiction-block');
     const coreContradictionOptions = document.getElementById('core-contradiction-options');
@@ -821,6 +1126,7 @@
     const finalMappingTableBody = document.getElementById('final-mapping-table-body');
     const finalPriorityIssueList = document.getElementById('final-priority-issue-list');
     const finalStrategyList = document.getElementById('final-strategy-list');
+    const recommendReason = document.querySelector('.recommend-reason');
 
     const modeOptions = document.getElementById('mode-options');
     const focusOptions = document.getElementById('focus-options');
@@ -1086,23 +1392,26 @@
 
     function updateRecommendedCoreContradiction() {
       const selectedIssues = getSelectedCoreIssues();
-      const multiGroupConflict = '社区公园需要服务多类人群，但现有空间边界与设施支撑不足。';
-      const humanPetConflict = '养宠活动需求增加，但公共空间尚未形成安全有序的人宠共处关系。';
-      const pathNodeConflict = '场地具备社区共享潜力，但路径、节点和功能组织较弱。';
-      let recommendedConflict = multiGroupConflict;
+      const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+      let recommendedConflict = preset.conflicts.find(conflict => conflict.defaultSelected)?.title || preset.conflicts[0]?.title || '';
 
-      if (selectedIssues.length >= 3) {
-        recommendedConflict = multiGroupConflict;
-      } else if (
-        hasIssue(selectedIssues, '宠物活动空间不足') ||
-        hasIssue(selectedIssues, '人宠活动边界不清')
-      ) {
-        recommendedConflict = humanPetConflict;
-      } else if (
-        hasIssue(selectedIssues, '慢行系统不连续') ||
-        hasIssue(selectedIssues, '停留节点不足')
-      ) {
-        recommendedConflict = pathNodeConflict;
+      if (currentScenario === 'petFriendly') {
+        const multiGroupConflict = '社区公园需要服务多类人群，但现有空间边界与设施支撑不足。';
+        const humanPetConflict = '养宠活动需求增加，但公共空间尚未形成安全有序的人宠共处关系。';
+        const pathNodeConflict = '场地具备社区共享潜力，但路径、节点和功能组织较弱。';
+        if (selectedIssues.length >= 3) {
+          recommendedConflict = multiGroupConflict;
+        } else if (
+          hasIssue(selectedIssues, '宠物活动空间不足') ||
+          hasIssue(selectedIssues, '人宠活动边界不清')
+        ) {
+          recommendedConflict = humanPetConflict;
+        } else if (
+          hasIssue(selectedIssues, '慢行系统不连续') ||
+          hasIssue(selectedIssues, '停留节点不足')
+        ) {
+          recommendedConflict = pathNodeConflict;
+        }
       }
 
       selectCoreContradictionByText(recommendedConflict);
@@ -1110,34 +1419,16 @@
 
     function updateStep2DesignGoal() {
       const selectedIssues = getSelectedCoreIssues();
-      const selectedConflict = document.querySelector('#core-contradiction-options .selectable-card.selected h4')?.textContent.trim() || '';
       const goalCard = document.querySelector('#design-goal-block .selectable-card.selected');
       const goalTextElement = goalCard?.querySelector('p');
       if (!goalCard || !goalTextElement) return;
 
-      let goalText = '建立安全、有序、可共享的社区活动空间。';
-
-      if (
-        hasIssue(selectedIssues, '宠物活动空间不足') &&
-        hasIssue(selectedIssues, '人宠活动边界不清')
-      ) {
-        goalText = '建立宠物活动空间明确、人宠边界清晰、社区使用秩序更安全的共享公园空间。';
-      } else if (
-        hasIssue(selectedIssues, '慢行系统不连续') &&
-        hasIssue(selectedIssues, '停留节点不足')
-      ) {
-        goalText = '构建连续慢行路径与多层级停留节点，提升社区公园的可达性、停留性与日常交流体验。';
-      } else if (hasIssue(selectedIssues, '儿童活动与宠物活动存在安全冲突')) {
-        goalText = '分离儿童活动与宠物活动空间，通过缓冲边界和路径分流降低安全风险。';
-      } else if (hasIssue(selectedIssues, '宠物活动空间不足')) {
-        goalText = '补足宠物活动空间与基础服务设施，提升养宠居民的日常使用体验。';
-      } else if (hasIssue(selectedIssues, '人宠活动边界不清')) {
-        goalText = '明确人宠活动边界与活动秩序，降低不同人群之间的空间冲突。';
-      } else if (selectedConflict.includes('路径、节点和功能组织较弱')) {
-        goalText = '构建连续慢行路径与多层级停留节点，提升社区公园的可达性、停留性与日常交流体验。';
-      } else if (selectedConflict.includes('人宠共处关系')) {
-        goalText = '建立宠物活动空间明确、人宠边界清晰、社区使用秩序更安全的共享公园空间。';
-      }
+      const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+      const matchedRule = preset.goalRules.find(rule => (
+        rule.issues.length && rule.issues.every(issue => selectedIssues.includes(issue))
+      ));
+      const defaultRule = preset.goalRules.find(rule => !rule.issues.length);
+      const goalText = matchedRule?.goal || defaultRule?.goal || '建立安全、有序、可共享的社区活动空间。';
 
       goalTextElement.textContent = goalText;
       goalCard.dataset.choice = goalText;
@@ -1162,30 +1453,166 @@
       });
     }
 
+    function countKeywordHits(text, keywords) {
+      return keywords.reduce((total, keyword) => (
+        text.includes(keyword) ? total + 1 : total
+      ), 0);
+    }
+
+    function getSummaryFieldText(selector) {
+      return document.querySelector(selector)?.textContent.trim() || '';
+    }
+
+    function detectScenarioFromSummary() {
+      const topicText = getSummaryFieldText('#summary-topic p');
+      const audienceText = getSummaryFieldText('#summary-audience p');
+      const issueText = getSummaryFieldText('#summary-issue p');
+      const locationText = getSummaryFieldText('#summary-location p');
+      const scenarioPriority = ['childFriendly', 'elderlyFriendly', 'petFriendly'];
+      const scenarioScores = scenarioPriority.map(scenarioKey => {
+        const preset = scenarioPresets[scenarioKey];
+        const topicHits = countKeywordHits(topicText, preset.keywords);
+        const score =
+          topicHits * 5 +
+          countKeywordHits(issueText, preset.keywords) * 3 +
+          countKeywordHits(audienceText, preset.keywords) * 2 +
+          countKeywordHits(locationText, preset.keywords);
+        return { scenarioKey, score, topicHits };
+      });
+      const topicMatch = scenarioScores.find(item => item.topicHits > 0);
+      if (topicMatch) {
+        currentScenario = topicMatch.scenarioKey;
+        return true;
+      }
+      const bestMatch = scenarioScores.reduce((best, current) => (
+        current.score > best.score ? current : best
+      ), scenarioScores[0]);
+
+      if (!bestMatch.score) return false;
+      currentScenario = bestMatch.scenarioKey;
+      return true;
+    }
+
+    function updateScenarioUI() {
+      const preset = scenarioPresets[currentScenario];
+      if (recommendReason && preset) {
+        recommendReason.textContent = `当前识别主题：${preset.name}。${preset.recommendReason}`;
+      }
+    }
+
     function updateFocusBySummary() {
-      const summaryText = getSummaryText();
-      const recommendedFocuses = [];
-      const addFocuses = focuses => {
-        focuses.forEach(focus => {
-          if (!recommendedFocuses.includes(focus)) recommendedFocuses.push(focus);
-        });
-      };
+      const hasDetectedScenario = detectScenarioFromSummary();
+      if (!hasDetectedScenario) return false;
 
-      if (/宠物|养宠|遛狗|人宠/.test(summaryText)) {
-        addFocuses(['宠物友好', '人宠边界']);
-      }
-      if (/老人|老年|慢行|散步|步行/.test(summaryText)) {
-        addFocuses(['慢行组织', '社区共享']);
-      }
-      if (/儿童|亲子|安全|冲突/.test(summaryText)) {
-        addFocuses(['人宠边界', '社区共享']);
-      }
-      if (/停留|休憩|交流|节点/.test(summaryText)) {
-        addFocuses(['社区共享', '慢行组织']);
-      }
+      const preset = scenarioPresets[currentScenario];
+      setFocusSelections(preset.focuses);
+      updateScenarioUI();
+      return true;
+    }
 
-      setFocusSelections(recommendedFocuses);
-      return recommendedFocuses.length > 0;
+    function renderCoreIssueOptions() {
+      const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+      coreIssueOptions.innerHTML = '';
+
+      preset.issues.forEach(issue => {
+        const card = document.createElement('div');
+        card.className = `selectable-card${issue.defaultSelected ? ' selected' : ''}`;
+        card.dataset.choice = issue.title;
+
+        const row = document.createElement('div');
+        row.className = 'selectable-row';
+
+        const marker = document.createElement('div');
+        marker.className = 'select-marker';
+        marker.textContent = issue.defaultSelected ? '✓' : '';
+
+        const content = document.createElement('div');
+
+        const title = document.createElement('h4');
+        title.textContent = issue.title;
+
+        const desc = document.createElement('p');
+        desc.textContent = issue.desc;
+
+        const source = document.createElement('p');
+        source.className = 'source-note';
+        source.textContent = issue.source;
+
+        content.append(title, desc, source);
+        row.append(marker, content);
+        card.appendChild(row);
+        card.addEventListener('click', () => toggleSelectableCard(card));
+        coreIssueOptions.appendChild(card);
+      });
+    }
+
+    function renderCoreContradictionOptions() {
+      const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+      coreContradictionOptions.innerHTML = '';
+
+      preset.conflicts.forEach(conflict => {
+        const card = document.createElement('div');
+        card.className = `selectable-card${conflict.defaultSelected ? ' selected' : ''}`;
+        card.dataset.choice = conflict.title;
+
+        const row = document.createElement('div');
+        row.className = 'selectable-row';
+
+        const marker = document.createElement('div');
+        marker.className = 'select-marker';
+        marker.textContent = conflict.defaultSelected ? '✓' : '';
+
+        const content = document.createElement('div');
+        const title = document.createElement('h4');
+        title.textContent = conflict.title;
+
+        content.appendChild(title);
+        row.append(marker, content);
+        card.appendChild(row);
+        card.addEventListener('click', () => toggleSelectableCard(card));
+        coreContradictionOptions.appendChild(card);
+      });
+    }
+
+    function createMappingField(label, value) {
+      const field = document.createElement('div');
+      field.className = 'mapping-field';
+
+      const labelElement = document.createElement('span');
+      labelElement.className = 'mapping-label';
+      labelElement.textContent = label;
+
+      const valueElement = document.createElement('span');
+      valueElement.className = 'mapping-value';
+      valueElement.textContent = value;
+
+      field.append(labelElement, valueElement);
+      return field;
+    }
+
+    function renderMappingOptions() {
+      const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
+      const mappingOptions = document.getElementById('mapping-options');
+      mappingOptions.innerHTML = '';
+
+      preset.mappings.forEach(mapping => {
+        const card = document.createElement('div');
+        card.className = 'selectable-card selected';
+        card.dataset.choice = mapping.issue;
+
+        const title = document.createElement('h4');
+        title.textContent = mapping.issue;
+
+        card.append(
+          title,
+          createMappingField('问题', mapping.issue),
+          createMappingField('影响人群', mapping.audience),
+          createMappingField('需求表现', mapping.need),
+          createMappingField('对应策略', mapping.strategy)
+        );
+        card.addEventListener('click', () => toggleSelectableCard(card));
+        mappingOptions.appendChild(card);
+      });
     }
 
     function getCurrentSettings() {
@@ -1719,9 +2146,12 @@
     });
 
     generateBtn.addEventListener('click', () => {
+      updateFocusBySummary();
       resetStep2Progress();
+      renderCoreIssueOptions();
+      renderCoreContradictionOptions();
+      renderMappingOptions();
       updateStep2SettingsSummary();
-      applyFocusToDefaultIssues();
       showStep(2);
       setStep2Status('当前：已基于项目摘要生成核心判断候选，请选择并确认核心问题。本轮为规则模拟推导，暂不接入真实 AI 重新分析。');
     });
@@ -1734,9 +2164,10 @@
       saveSummaryBtn.classList.add('hidden');
       editSummaryBtn.classList.remove('hidden');
       const hasUpdatedFocus = updateFocusBySummary();
+      const detectedScenarioName = scenarioPresets[currentScenario]?.name || '当前主题';
       summaryStatus.textContent = hasUpdatedFocus
-        ? '摘要已更新，系统已根据关键词同步推荐推导重点。你仍可手动调整后再生成候选。'
-        : '摘要已更新，当前未识别到新的推荐关键词，已保留原推荐重点。你可手动调整后再生成候选。';
+        ? `摘要已更新，当前识别为【${detectedScenarioName}】，系统已同步推荐推导重点。你仍可手动调整后再生成候选。`
+        : '摘要已更新，当前未识别到明确主题，已保留原推荐重点。';
     });
 
 
