@@ -243,7 +243,12 @@
               <button class="option-button selected" data-value="宠物友好">宠物友好</button>
               <button class="option-button selected" data-value="人宠边界">人宠边界</button>
               <button class="option-button selected" data-value="社区共享">社区共享</button>
+              <button class="option-button" data-value="儿童友好">儿童友好</button>
+              <button class="option-button" data-value="活动安全">活动安全</button>
+              <button class="option-button" data-value="陪护停留">陪护停留</button>
               <button class="option-button" data-value="慢行组织">慢行组织</button>
+              <button class="option-button" data-value="休憩节点">休憩节点</button>
+              <button class="option-button" data-value="无障碍">无障碍</button>
             </div>
           </div>
         </div>
@@ -875,8 +880,8 @@
       elderlyFriendly: {
         name: '老年友好社区公园',
         keywords: ['老年友好', '老人', '老年', '适老', '康养', '慢行', '休憩', '无障碍'],
-        focuses: ['慢行组织', '社区共享'],
-        recommendReason: 'AI 推荐依据：基于摘要中识别到“老人、慢行、休憩、康养”等关键词，系统推荐“慢行组织、社区共享”作为本轮推导重点。',
+        focuses: ['慢行组织', '休憩节点', '无障碍'],
+        recommendReason: 'AI 推荐依据：基于摘要中识别到“老人、慢行、休憩、康养、无障碍”等关键词，系统推荐“慢行组织、休憩节点、无障碍”作为本轮推导重点。',
         issues: [
           {
             title: '慢行系统不连续',
@@ -977,8 +982,8 @@
       childFriendly: {
         name: '儿童友好社区公园',
         keywords: ['儿童友好', '儿童', '亲子', '游乐', '陪护', '安全', '成长', '游戏'],
-        focuses: ['社区共享', '人宠边界'],
-        recommendReason: 'AI 推荐依据：基于摘要中识别到“儿童、亲子、游乐、安全”等关键词，系统推荐“社区共享、人宠边界”作为本轮推导重点。',
+        focuses: ['儿童友好', '活动安全', '陪护停留'],
+        recommendReason: 'AI 推荐依据：基于摘要中识别到“儿童、亲子、游乐、安全、陪护”等关键词，系统推荐“儿童友好、活动安全、陪护停留”作为本轮推导重点。',
         issues: [
           {
             title: '儿童活动空间不足',
@@ -2286,7 +2291,7 @@
       });
       editSummaryBtn.classList.add('hidden');
       saveSummaryBtn.classList.remove('hidden');
-      summaryStatus.textContent = '摘要编辑中，可直接修改字段内容。';
+      summaryStatus.textContent = '摘要编辑中，可直接修改字段内容；保存后将重新识别主题并更新推荐重点。';
     });
 
     addCoreIssueBtn.addEventListener('click', () => {
