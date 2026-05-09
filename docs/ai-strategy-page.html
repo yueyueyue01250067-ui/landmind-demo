@@ -1375,8 +1375,14 @@
         .filter(Boolean);
     }
 
+    function getCardChoice(card) {
+      return card?.dataset.choice || card?.querySelector('h4')?.textContent.trim() || '';
+    }
+
     function getSelectedCoreIssues() {
-      return getSelectedTexts('#core-issue-options .selectable-card.selected h4');
+      return Array.from(document.querySelectorAll('#core-issue-options .selectable-card.selected'))
+        .map(card => getCardChoice(card))
+        .filter(Boolean);
     }
 
     function hasIssue(issues, issueName) {
@@ -1451,34 +1457,88 @@
     function extractObservationSignals() {
       const issueText = getSummaryFieldText('#summary-issue p');
       const signalRules = [
-        { label: '儿童活动空间不足', keywords: ['儿童活动空间不足', '儿童空间不足', '游戏设施不足'], issues: ['儿童活动空间不足'] },
-        { label: '活动边界不清', keywords: ['活动边界不清', '边界不清', '安全冲突', '冲突'], issues: ['活动安全边界不清', '人宠活动边界不清', '儿童活动与宠物活动存在安全冲突'] },
-        { label: '陪护停留不足', keywords: ['陪护停留不足', '陪护空间不足', '家长停留', '陪护'], issues: ['陪护停留节点不足'] },
-        { label: '探索体验不足', keywords: ['探索体验不足', '探索性不足', '游戏体验不足', '互动性不足'], issues: ['探索性游戏体验不足'] },
-        { label: '慢行不连续', keywords: ['慢行不连续', '慢行系统不连续', '步行不连续', '动线不清', '路径不连续'], issues: ['慢行系统不连续', '亲子动线组织不清'] },
-        { label: '休憩不足', keywords: ['休憩不足', '休憩节点不足', '休息不足', '停留节点不足', '停留空间不足'], issues: ['休憩节点不足', '停留节点不足', '陪护停留节点不足'] },
-        { label: '无障碍不足', keywords: ['无障碍不足', '无障碍不完善', '无障碍连续性不足'], issues: ['无障碍通行不完善'] },
-        { label: '遮阴不足', keywords: ['遮阴不足', '遮阴舒适', '暴晒'], issues: ['遮阴与停留舒适度不足'] },
-        { label: '宠物设施少', keywords: ['宠物设施少', '宠物设施较少', '宠物设施不足'], issues: ['宠物活动空间不足'] },
-        { label: '人宠混行', keywords: ['人宠混行', '人宠共处', '遛狗混杂'], issues: ['人宠活动边界不清', '宠物活动空间不足'] },
-        { label: '入口拥堵', keywords: ['入口拥堵', '入口混乱'], issues: ['慢行系统不连续', '亲子动线组织不清', '无障碍通行不完善'] },
-        { label: '夜间照明不足', keywords: ['夜间照明不足', '照明不足', '夜间不安全'], issues: ['活动安全边界不清', '遮阴与停留舒适度不足'] }
+        { label: '儿童活动空间不足', keywords: ['儿童活动空间不足', '儿童空间不足', '游戏设施不足'], issues: ['儿童活动空间不足'], demand: '儿童缺少稳定的游戏、跑跳和探索场地' },
+        { label: '活动边界不清', keywords: ['活动边界不清', '边界不清', '安全冲突', '冲突'], issues: ['活动安全边界不清', '人宠活动边界不清', '儿童活动与宠物活动存在安全冲突'], demand: '不同活动需要更清晰的空间边界和缓冲关系' },
+        { label: '陪护停留不足', keywords: ['陪护停留不足', '陪护空间不足', '家长停留', '陪护'], issues: ['陪护停留节点不足'], demand: '陪护者需要可看护、可休息、可交流的停留点' },
+        { label: '探索体验不足', keywords: ['探索体验不足', '探索性不足', '游戏体验不足', '互动性不足'], issues: ['探索性游戏体验不足'], demand: '儿童需要更丰富的自然探索和互动体验' },
+        { label: '慢行不连续', keywords: ['慢行不连续', '慢行系统不连续', '步行不连续', '动线不清', '路径不连续'], issues: ['慢行系统不连续', '亲子动线组织不清'], demand: '日常通行和散步行为需要连续、清楚的路径组织' },
+        { label: '休憩不足', keywords: ['休憩不足', '休憩节点不足', '休息不足', '停留节点不足', '停留空间不足'], issues: ['休憩节点不足', '停留节点不足', '陪护停留节点不足'], demand: '使用者需要更高频、易到达的停留与休息节点' },
+        { label: '无障碍不足', keywords: ['无障碍不足', '无障碍不完善', '无障碍连续性不足'], issues: ['无障碍通行不完善'], demand: '行动不便人群需要连续、安全、易识别的通行条件' },
+        { label: '遮阴不足', keywords: ['遮阴不足', '遮阴舒适', '暴晒'], issues: ['遮阴与停留舒适度不足'], demand: '长时间停留需要遮阴、座椅和更舒适的微环境' },
+        { label: '宠物设施少', keywords: ['宠物设施少', '宠物设施较少', '宠物设施不足'], issues: ['宠物活动空间不足'], demand: '养宠居民需要专门的活动空间和基础服务设施' },
+        { label: '人宠混行', keywords: ['人宠混行', '人宠共处', '遛狗混杂'], issues: ['人宠活动边界不清', '宠物活动空间不足'], demand: '养宠活动与其他公共活动需要分区和秩序组织' },
+        { label: '入口拥堵', keywords: ['入口拥堵', '入口混乱'], issues: ['慢行系统不连续', '亲子动线组织不清', '无障碍通行不完善'], demand: '入口与主路径需要更清晰的分流和集散组织' },
+        { label: '夜间照明不足', keywords: ['夜间照明不足', '照明不足', '夜间不安全'], issues: ['活动安全边界不清', '遮阴与停留舒适度不足'], demand: '夜间使用需要照明、安全感和可识别的活动边界' }
       ];
       const matchedLabels = [];
       const matchedIssueTitles = new Set();
+      const issueSignalMap = {};
 
       signalRules.forEach(rule => {
-        const isMatched = rule.keywords.some(keyword => issueText.includes(keyword));
+        const matchedRuleKeywords = rule.keywords.filter(keyword => issueText.includes(keyword));
+        const isMatched = matchedRuleKeywords.length > 0;
         if (!isMatched) return;
         matchedLabels.push(rule.label);
-        rule.issues.forEach(issue => matchedIssueTitles.add(issue));
+        rule.issues.forEach(issue => {
+          matchedIssueTitles.add(issue);
+          if (!issueSignalMap[issue]) issueSignalMap[issue] = [];
+          issueSignalMap[issue].push({
+            label: rule.label,
+            demand: rule.demand
+          });
+        });
       });
+
+      const observationFragments = issueText
+        .split(/[。；;，,\n]/)
+        .map(fragment => fragment.trim())
+        .filter(fragment => fragment.length >= 4);
+      const supplementalRules = ['积水', '排水', '地面湿滑', '铺装破损', '噪音', '卫生', '异味', '视线遮挡', '管理缺失', '停车', '晾晒', '摊贩'];
+      const explicitSupplementalFragment = observationFragments.find(fragment => (
+        supplementalRules.some(keyword => fragment.includes(keyword))
+      ));
+      const unmatchedFragment = explicitSupplementalFragment || observationFragments.find(fragment => (
+        !signalRules.some(rule => rule.keywords.some(keyword => fragment.includes(keyword)))
+      ));
+      const supplementalIssue = unmatchedFragment
+        ? {
+          title: `基于摘要补充的问题：${unmatchedFragment.length > 18 ? `${unmatchedFragment.slice(0, 18)}...` : unmatchedFragment}`,
+          desc: `摘要中特别提到“${unmatchedFragment}”，说明场地还存在超出当前主题预设的具体使用矛盾，需要在后续映射中单独回应。`,
+          source: `来源观察：${unmatchedFragment}`,
+          fragment: unmatchedFragment,
+          defaultSelected: true
+        }
+        : null;
 
       return {
         labels: matchedLabels,
         issueTitles: matchedIssueTitles,
+        issueSignalMap,
+        supplementalIssue,
         referenceText: matchedLabels.length ? matchedLabels.join('、') : issueText
       };
+    }
+
+    function getIssueObservationSignals(issueTitle, observationSignals) {
+      return observationSignals.issueSignalMap[issueTitle] || [];
+    }
+
+    function getObservationDrivenTitle(issue, observationSignals) {
+      const signals = getIssueObservationSignals(issue.title, observationSignals);
+      if (!signals.length) return issue.title;
+      return `${issue.title}（摘要指向：${signals[0].label}）`;
+    }
+
+    function getObservationDrivenDescription(issue, observationSignals) {
+      const signals = getIssueObservationSignals(issue.title, observationSignals);
+      if (!signals.length) return issue.desc;
+      return `${issue.desc} 摘要中的“${signals.map(signal => signal.label).join('、')}”进一步说明：${signals[0].demand}。`;
+    }
+
+    function getObservationDrivenNeed(mapping, observationSignals) {
+      const signals = getIssueObservationSignals(mapping.issue, observationSignals);
+      if (!signals.length) return mapping.need;
+      return `由摘要中的“${signals.map(signal => signal.label).join('、')}”转译：${signals[0].demand}，因此${mapping.need}`;
     }
 
     function formatObservationReference(prefix = '用户观察') {
@@ -1602,6 +1662,7 @@
         const card = document.createElement('div');
         card.className = `selectable-card${isSelected ? ' selected' : ''}`;
         card.dataset.choice = issue.title;
+        card.dataset.displayTitle = getObservationDrivenTitle(issue, observationSignals);
 
         const row = document.createElement('div');
         row.className = 'selectable-row';
@@ -1613,10 +1674,10 @@
         const content = document.createElement('div');
 
         const title = document.createElement('h4');
-        title.textContent = issue.title;
+        title.textContent = card.dataset.displayTitle;
 
         const desc = document.createElement('p');
-        desc.textContent = issue.desc;
+        desc.textContent = getObservationDrivenDescription(issue, observationSignals);
 
         const source = document.createElement('p');
         source.className = 'source-note';
@@ -1630,6 +1691,37 @@
         card.addEventListener('click', () => toggleSelectableCard(card));
         coreIssueOptions.appendChild(card);
       });
+
+      if (observationSignals.supplementalIssue) {
+        const issue = observationSignals.supplementalIssue;
+        const card = document.createElement('div');
+        card.className = 'selectable-card selected';
+        card.dataset.choice = issue.title;
+        card.dataset.custom = 'summary';
+        card.dataset.observation = issue.fragment;
+
+        const row = document.createElement('div');
+        row.className = 'selectable-row';
+
+        const marker = document.createElement('div');
+        marker.className = 'select-marker';
+        marker.textContent = '✓';
+
+        const content = document.createElement('div');
+        const title = document.createElement('h4');
+        title.textContent = issue.title;
+        const desc = document.createElement('p');
+        desc.textContent = issue.desc;
+        const source = document.createElement('p');
+        source.className = 'source-note';
+        source.textContent = issue.source;
+
+        content.append(title, desc, source);
+        row.append(marker, content);
+        card.appendChild(row);
+        card.addEventListener('click', () => toggleSelectableCard(card));
+        coreIssueOptions.appendChild(card);
+      }
     }
 
     function renderCoreContradictionOptions() {
@@ -1676,30 +1768,74 @@
       return field;
     }
 
+    function getScenarioDefaultAudience() {
+      const audienceText = getSummaryFieldText('#summary-audience p');
+      if (audienceText) return audienceText;
+      const audienceMap = {
+        petFriendly: '养宠居民、儿童、老人、普通社区居民',
+        elderlyFriendly: '老人、陪同家属、普通社区居民',
+        childFriendly: '儿童、亲子家庭、陪护者'
+      };
+      return audienceMap[currentScenario] || '相关使用人群';
+    }
+
+    function getSupplementalStrategy(fragment) {
+      const strategyMap = {
+        petFriendly: `针对“${fragment}”补充弹性缓冲、导向标识和管理节点，使宠物活动与社区公共使用保持有序衔接。`,
+        elderlyFriendly: `针对“${fragment}”补充安全铺装、连续导向、休憩支持和精细化节点处理，降低老人日常使用的不便。`,
+        childFriendly: `针对“${fragment}”补充安全边界、可视看护、活动缓冲和提示设施，减少儿童活动中的潜在干扰。`
+      };
+      return strategyMap[currentScenario] || `针对“${fragment}”补充空间组织、服务设施和管理提示，使摘要中的具体问题转化为可执行设计动作。`;
+    }
+
+    function appendMappingCard(mappingOptions, mapping, options = {}) {
+      const card = document.createElement('div');
+      card.className = 'selectable-card selected';
+      card.dataset.choice = mapping.issue;
+      if (options.custom) {
+        card.dataset.custom = options.custom;
+        card.dataset.observation = options.observation || '';
+      }
+
+      const title = document.createElement('h4');
+      title.textContent = mapping.issue;
+
+      card.append(
+        title,
+        createMappingField('问题', mapping.issue),
+        createMappingField('影响人群', mapping.audience),
+        createMappingField('需求表现', mapping.need),
+        createMappingField('对应策略', mapping.strategy)
+      );
+      card.addEventListener('click', () => toggleSelectableCard(card));
+      mappingOptions.appendChild(card);
+    }
+
     function renderMappingOptions() {
       const preset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
       const mappingOptions = document.getElementById('mapping-options');
-      const observationReference = formatObservationReference('摘要观察');
+      const observationSignals = extractObservationSignals();
       mappingOptions.innerHTML = '';
 
       preset.mappings.forEach(mapping => {
-        const card = document.createElement('div');
-        card.className = 'selectable-card selected';
-        card.dataset.choice = mapping.issue;
-
-        const title = document.createElement('h4');
-        title.textContent = mapping.issue;
-
-        card.append(
-          title,
-          createMappingField('问题', mapping.issue),
-          createMappingField('影响人群', mapping.audience),
-          createMappingField('需求表现', observationReference ? `${mapping.need} ${observationReference}。` : mapping.need),
-          createMappingField('对应策略', mapping.strategy)
-        );
-        card.addEventListener('click', () => toggleSelectableCard(card));
-        mappingOptions.appendChild(card);
+        appendMappingCard(mappingOptions, {
+          ...mapping,
+          need: getObservationDrivenNeed(mapping, observationSignals)
+        });
       });
+
+      if (observationSignals.supplementalIssue) {
+        const fragment = observationSignals.supplementalIssue.fragment;
+        appendMappingCard(mappingOptions, {
+          issue: observationSignals.supplementalIssue.title,
+          audience: getScenarioDefaultAudience(),
+          need: `由摘要中的“${fragment}”转译：该观察反映出当前场地存在未被主题预设完全覆盖的使用痛点，需要结合目标人群进行补充判断。`,
+          strategy: getSupplementalStrategy(fragment)
+        }, {
+          custom: 'summary',
+          observation: fragment
+        });
+      }
     }
 
     function getCurrentSettings() {
@@ -1923,7 +2059,10 @@
     function updateFinalStrategyList() {
       if (!finalStrategyList) return;
 
-      const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
+      const selectedMappingCards = Array.from(document.querySelectorAll('#mapping-options .selectable-card.selected'));
+      const selectedIssues = selectedMappingCards
+        .map(card => getCardChoice(card))
+        .filter(Boolean);
       const issueStrategyMap = scenarioIssueStrategyMap[currentScenario] || scenarioIssueStrategyMap.petFriendly;
       const strategyLibrary = scenarioStrategyLibrary[currentScenario] || scenarioStrategyLibrary.petFriendly;
       const strategyNames = [];
@@ -1938,7 +2077,9 @@
 
       finalStrategyList.innerHTML = '';
 
-      if (!strategyNames.length) {
+      const customStrategyCards = selectedMappingCards.filter(card => card.dataset.custom === 'summary');
+
+      if (!strategyNames.length && !customStrategyCards.length) {
         const item = document.createElement('li');
         item.textContent = '暂无可生成的策略，请返回 Step 3 确认至少一条映射关系。';
         finalStrategyList.appendChild(item);
@@ -1950,6 +2091,16 @@
         const relatedIssuesText = (strategyIssueMap[strategyName] || []).join('、');
         if (strategy) finalStrategyList.appendChild(createStrategyItem(strategyName, strategy, relatedIssuesText));
       });
+
+      customStrategyCards.forEach(card => {
+          const issueName = getMappingFieldValue(card, '问题') || card.querySelector('h4')?.textContent.trim() || '摘要补充问题';
+          const strategyAction = getMappingFieldValue(card, '对应策略');
+          if (!strategyAction) return;
+          finalStrategyList.appendChild(createStrategyItem('摘要问题响应策略', {
+            relatedIssues: issueName,
+            action: strategyAction
+          }, issueName));
+        });
     }
 
     const scenarioDesignGoalMap = {
@@ -1981,14 +2132,23 @@
       const designGoalSummary = document.getElementById('design-goal-summary');
       if (!designGoalList) return;
 
-      const selectedIssues = getSelectedTexts('#mapping-options .selectable-card.selected h4');
+      const selectedMappingCards = Array.from(document.querySelectorAll('#mapping-options .selectable-card.selected'));
+      const selectedIssues = selectedMappingCards
+        .map(card => getCardChoice(card))
+        .filter(Boolean);
       const confirmedGoal = document.querySelector('#design-goal-block .selectable-card.selected p')?.textContent.trim();
       const designGoalMap = scenarioDesignGoalMap[currentScenario] || scenarioDesignGoalMap.petFriendly;
       const goalTexts = [];
 
-      selectedIssues.forEach(issue => {
+      selectedMappingCards.forEach(card => {
+        const issue = getCardChoice(card);
         const goalText = designGoalMap[issue];
         if (goalText && !goalTexts.includes(goalText)) goalTexts.push(goalText);
+        if (!goalText && card.dataset.custom === 'summary') {
+          const observation = card.dataset.observation || getMappingFieldValue(card, '问题');
+          const customGoal = `将摘要中的“${observation}”转化为补充设计目标，作为主题预设策略之外的场地精细化回应。`;
+          if (!goalTexts.includes(customGoal)) goalTexts.push(customGoal);
+        }
       });
 
       if (designGoalSummary) {
@@ -2052,7 +2212,16 @@
       const strategyText = strategies.length ? strategies.join('、') : '相应空间组织';
       const settings = getCurrentSettings();
       const observationReference = formatObservationReference('项目摘要观察');
-      const observationLead = observationReference ? `基于项目摘要中“${observationReference.replace(/^项目摘要观察：/, '')}”的观察，` : '';
+      const observationText = observationReference.replace(/^项目摘要观察：/, '');
+      const observationLead = observationText ? `基于项目摘要中“${observationText}”的观察，` : '';
+      const mappingNeedText = selectedMappingCards
+        .map(card => getMappingFieldValue(card, '需求表现'))
+        .filter(Boolean)
+        .slice(0, 2)
+        .join('；');
+      const chainText = observationText
+        ? `推导链路为：项目摘要观察“${observationText}”先被归纳为“${issueText}”，再在映射环节转译为“${mappingNeedText || audienceText}”的需求表现，最后落到“${strategyText}”等空间策略。`
+        : `推导链路为：先确认“${issueText}”，再匹配${audienceText}的需求，最后转化为“${strategyText}”等空间策略。`;
       const scenarioReportValues = {
         petFriendly: {
           briefCreative: '塑造更友好的人宠共处体验与社区共享活力',
@@ -2083,32 +2252,32 @@
 
       if (settings.depth === '简洁版') {
         if (settings.mode === '创意发散') {
-          reportCopyText.textContent = `${observationLead}本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}${reportValues.briefCreative}。`;
+          reportCopyText.textContent = `${observationLead}本项目聚焦${issueText}，围绕${goalText}，通过${strategyText}${reportValues.briefCreative}。${chainText}`;
         } else if (settings.mode === '快速出稿') {
-          reportCopyText.textContent = `${observationLead}本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，${reportValues.briefDefault}。`;
+          reportCopyText.textContent = `${observationLead}本项目针对${issueText}，以${goalText}为目标，采用${strategyText}，${reportValues.briefDefault}。${chainText}`;
         } else {
-          reportCopyText.textContent = `${observationLead}本项目基于${issueText}，围绕${goalText}，提出${strategyText}，以回应${audienceText}的核心使用需求。`;
+          reportCopyText.textContent = `${observationLead}本项目基于${issueText}，围绕${goalText}，提出${strategyText}，以回应${audienceText}的核心使用需求。${chainText}`;
         }
         return;
       }
 
       if (settings.depth === '详细版') {
         if (settings.mode === '创意发散') {
-          reportCopyText.textContent = `${observationLead}本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，${reportValues.detailedCreative}。`;
+          reportCopyText.textContent = `${observationLead}本项目从${issueText}出发，关注${audienceText}在日常活动中的安全、停留与交往体验。${chainText} 围绕${goalText}，方案通过${strategyText}组织空间关系，将问题识别转化为更清晰的活动边界、更舒适的使用路径和更有活力的社区共享场景，${reportValues.detailedCreative}。`;
         } else if (settings.mode === '快速出稿') {
-          reportCopyText.textContent = `${observationLead}本项目确认的核心问题为${issueText}，主要影响${audienceText}。设计围绕${goalText}展开，采用${strategyText}进行回应。整体逻辑是先识别场地问题，再匹配人群需求，最后转化为空间策略，重点${reportValues.detailedDefault}，便于后续方案深化和汇报表达。`;
+          reportCopyText.textContent = `${observationLead}本项目确认的核心问题为${issueText}，主要影响${audienceText}。${chainText} 设计围绕${goalText}展开，采用${strategyText}进行回应，重点${reportValues.detailedDefault}，便于后续方案深化和汇报表达。`;
         } else {
-          reportCopyText.textContent = `${observationLead}本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并${reportValues.detailedDefault}。`;
+          reportCopyText.textContent = `${observationLead}本项目基于${issueText}的核心问题识别，结合${audienceText}的使用需求，建立问题-人群-需求-策略的推导链路。${chainText} 围绕${goalText}，方案提出${strategyText}等设计策略，将场地矛盾转化为空间组织、边界控制与服务设施配置，解释从问题判断到设计动作的形成过程，并${reportValues.detailedDefault}。`;
         }
         return;
       }
 
       if (settings.mode === '创意发散') {
-        reportCopyText.textContent = `${observationLead}本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，${reportValues.standardCreative}。`;
+        reportCopyText.textContent = `${observationLead}本项目围绕${issueText}，结合${audienceText}的日常使用需求，形成问题-人群-需求-策略的推导关系。${chainText} 围绕${goalText}，提出${strategyText}等设计策略，${reportValues.standardCreative}。`;
       } else if (settings.mode === '快速出稿') {
-        reportCopyText.textContent = `${observationLead}本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，${reportValues.standardDefault}。`;
+        reportCopyText.textContent = `${observationLead}本项目针对${issueText}，结合${audienceText}需求，形成问题-人群-需求-策略的推导关系。${chainText} 围绕${goalText}，采用${strategyText}等策略，直接回应场地使用矛盾，${reportValues.standardDefault}。`;
       } else {
-        reportCopyText.textContent = `${observationLead}本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。围绕${goalText}，提出${strategyText}等设计策略，以${reportValues.standardDefault}。`;
+        reportCopyText.textContent = `${observationLead}本项目基于${issueText}等核心问题，结合${audienceText}的使用需求，形成问题-人群-需求-策略的推导关系。${chainText} 围绕${goalText}，提出${strategyText}等设计策略，以${reportValues.standardDefault}。`;
       }
     }
 
@@ -2164,11 +2333,17 @@
     }
 
     function updateStep3Context() {
-      const issues = getSelectedTexts('#core-issue-options .selectable-card.selected h4');
+      const issueCards = Array.from(document.querySelectorAll('#core-issue-options .selectable-card.selected'));
+      const issueDisplayTexts = issueCards
+        .map(card => card.querySelector('h4')?.textContent.trim())
+        .filter(Boolean);
+      const issues = issueCards
+        .map(card => getCardChoice(card))
+        .filter(Boolean);
       const conflict = document.querySelector('#core-contradiction-options .selectable-card.selected h4');
       const goal = document.querySelector('#design-goal-block .selectable-card.selected p');
 
-      step3SummaryIssues.textContent = issues.length ? issues.join('、') : '尚未确认核心问题';
+      step3SummaryIssues.textContent = issueDisplayTexts.length ? issueDisplayTexts.join('、') : '尚未确认核心问题';
       step3SummaryConflict.textContent = conflict ? conflict.textContent.trim() : '尚未确认核心矛盾';
       step3SummaryGoal.textContent = goal ? goal.textContent.trim() : '尚未确认设计目标';
       filterStep3MappingsBySelectedIssues(issues);
@@ -2185,13 +2360,15 @@
       let visibleCount = 0;
 
       document.querySelectorAll('#mapping-options .selectable-card').forEach(card => {
-        const shouldShow = selectedIssueSet.has(card.dataset.choice);
+        const shouldShow = selectedIssueSet.has(getCardChoice(card));
         card.classList.toggle('hidden', !shouldShow);
         if (shouldShow) {
           visibleCount += 1;
+          card.style.order = selectedIssues.indexOf(getCardChoice(card));
           card.classList.add('selected');
         } else {
           card.classList.remove('selected');
+          card.style.order = '';
         }
       });
 
