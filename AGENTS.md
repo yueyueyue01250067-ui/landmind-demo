@@ -1,123 +1,94 @@
-# 角色与协作说明
+# LandMind Project Instructions
 
-## 项目经理 / 产品经理
+## Project Role
 
-- 定义 MVP 范围和目标用户
-- 协调设计、AI、文档输出的逻辑链路
-- 确保项目内容贴近作品集展示需求
+LandMind is an AI early-stage landscape design analysis and strategy derivation assistant for landscape design students.
 
-## AI 产品规划师
+Current product direction:
+- AI candidate generation
+- user selection and confirmation
+- step-by-step strategy derivation
+- report-ready copy output
 
-- 设计 AI 候选生成、用户确认和分步推导工作流
-- 确定核心问题、核心矛盾、设计目标、映射关系和汇报文案的输入输出结构
-- 组织 Codex 友好的提示模板
+Current MVP flow:
+1. Step 1: 项目摘要与推导设置
+2. Step 2: 核心问题 / 核心矛盾 / 阶段性设计目标
+3. Step 3: 问题 - 人群 - 需求 - 策略映射确认
+4. Step 4: 策略推导结果包
 
-## UX / 文案设计师
+The project should support portfolio demonstration and AI product manager interview explanation.
 
-- 负责页面结构、信息呈现与用户流程
-- 编写候选说明、确认摘要、策略结果和汇报文案
-- 保持内容简洁、专业、适合作品集呈现
+## Current Highest Priority
 
-## Codex 协作助手
+Prioritize:
+1. AI 产品经理 / AI 产品助理 / AIGC 产品经理 job-search assets
+2. LandMind interactive demo quality
+3. Portfolio-ready screenshots and story
+4. Interview explanation clarity
 
-- 执行 AI 任务提示、文档清理、方案生成
-- 将需求转化为可重复的 prompt 模板
-- 支持项目文档的迭代与格式统一
+Do not overbuild. Reduce unnecessary work.
 
-## 评审与展示角色
+## MVP Boundaries
 
-- 设计作品集表达方式、项目亮点与复盘总结
-- 提炼对 AI 产品经理能力的阐述点
-- 规划项目在简历 / Portfolio 页面中的呈现结构
+Do not add unless the user explicitly asks:
+- real AI API
+- backend
+- database
+- login
+- CAD / GIS
+- image generation
+- analysis drawing generation
+- chart / drawing brief generation
+- multi-user collaboration
+- complex deployment architecture
 
-## 项目名称
+If a request risks expanding beyond MVP, first point it out and suggest a smaller MVP-safe alternative.
 
-LandMind｜AI 景观设计前期分析与策略推导助手
+## Work Mode Rules
 
-## 一句话定位
+When modifying code:
+- Prefer small, controlled changes.
+- Preserve the current 4-step flow unless the user explicitly asks to redesign it.
+- Do not rewrite the whole page unless necessary.
+- Do not introduce new dependencies unless clearly justified.
+- Keep product logic and visual optimization separated by stage.
+- When the user asks for review, do not modify code unless explicitly asked.
+- When the user asks for Codex instructions, output copyable instructions.
 
-LandMind 是面向景观设计学生的 AI 前期分析与策略推导助手，帮助用户把场地问题、人群需求和设计方向转化为清晰的设计策略与可复制的汇报文案。
+## Review Rules
 
-## 当前阶段目标
+When reviewing the demo:
+- Do not judge completion only by whether functions exist.
+- Verify user-visible behavior.
+- Check the full path:
+  summary edit → save → recommendation changes → generate → Step2 changes → Step3 changes → Step4 changes.
+- If you cannot run the page, perform static event-chain reasoning and clearly say so.
 
-当前阶段目标不是开发完整商业产品，而是完成一个适合 AI 产品经理求职展示的 MVP 静态 Demo。
+## Default Files
 
-## 当前最高优先级
+Primary demo page:
+- ai-strategy-page.html
 
-1. 优先完成可展示、可截图、可放入作品集的静态 Demo。
-2. 优先体现 AI 产品逻辑，而不是复杂工程实现。
-3. 优先完成“AI 候选生成 + 用户选择确认 + 分步策略推导 + 可复制汇报文案输出”的核心体验。
-4. 代码保持简单、清晰、可维护。
-5. 不要过度工程化。
+If this file is not found, search for files containing:
+- LandMind
+- AI 策略生成
+- Step 1
+- Step 2
+- Step 3
+- Step 4
+- 策略推导结果包
 
-## 当前核心功能
+## Output Style
 
-设计推导引擎。
+For review tasks, use this structure:
+1. 验收结论：通过 / 半通过 / 未通过
+2. 用户已发现问题核对
+3. 额外发现问题
+4. 下一步优化方向
+5. 可复制给 Codex 的优化指令
 
-该功能负责将用户输入的场地信息、人群需求和现状问题，转化为：
-
-1. 核心问题候选
-2. 用户确认的核心问题
-3. 核心矛盾候选
-4. 设计目标
-5. 问题 - 人群 - 策略映射
-6. 设计策略
-7. 空间动作
-8. 预期效果
-9. 可复制汇报文案
-
-核心链路：
-
-项目摘要与推导设置 → 核心判断选择 → 问题 - 人群 - 策略映射确认 → 策略结果与汇报文案
-
-## MVP 边界
-
-本阶段暂不开发：
-
-1. 分析图自动生成
-2. 图面制作 Brief
-3. 草图参考
-4. 登录注册
-5. 数据库
-6. 后端服务
-7. 真实 AI API
-8. CAD / GIS / 场地图片自动识别
-9. 完整总平面生成
-10. 植物配置详细方案
-11. AI 效果图生成
-12. 多人协作
-13. 教师评审
-14. 支付功能
-15. 复杂分析图下载
-
-## Demo 开发原则
-
-1. 可以使用静态假数据。
-2. 可以做简单前端状态变化。
-3. 可以做按钮点击后的文本状态提示。
-4. 不需要真实保存数据。
-5. 不需要真实调用 AI。
-6. 页面必须适合作品集截图。
-7. 页面必须能支撑面试讲述。
-8. 每次完成任务后，需要更新 `PROJECT_STATUS.md`、`TASKS.md` 和 `CHANGELOG.md`。
-
-## 代码修改要求
-
-1. 先阅读当前项目结构，再决定修改路径。
-2. 不要随意重构整个项目。
-3. 不要删除已有页面，除非明确要求。
-4. 优先复用已有组件和样式。
-5. 如需新增组件，请保持命名清晰。
-6. 不要引入大型新依赖。
-7. 不要新增无关功能。
-8. 修改完成后说明改了哪些文件。
-
-## 验收标准
-
-每次任务完成后，请输出：
-
-1. 已完成内容
-2. 修改文件列表
-3. 如何本地运行和查看
-4. 是否存在风险
-5. 下一步建议
+For implementation tasks, use this structure:
+1. What changed
+2. Files modified
+3. How to test
+4. Remaining risks
