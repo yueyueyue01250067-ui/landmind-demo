@@ -50,9 +50,9 @@
     .brand-block { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 0; border: 0; border-radius: 0; background: transparent; text-align: right; }
     .brand-name { font-size: 1rem; font-weight: 920; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; }
     .brand-subtitle { font-size: 0.88rem; color: var(--muted); }
-    .page-title { max-width: 720px; }
+    .page-title { max-width: 760px; }
     .page-title h1 { margin: 0; font-size: 2.75rem; line-height: 0.98; letter-spacing: 0; text-wrap: balance; }
-    .page-title p { margin: 16px 0 0; max-width: 68ch; color: var(--muted); font-size: 1rem; text-wrap: pretty; }
+    .page-title p { margin: 16px 0 0; max-width: none; color: var(--muted); font-size: 1rem; white-space: nowrap; text-wrap: normal; }
     .main-grid { display: flex; gap: 28px; align-items: stretch; }
     .panel { background: color-mix(in oklch, var(--panel) 98%, var(--accent-soft)); border-radius: var(--radius); padding: 22px; border: 1px solid color-mix(in oklch, var(--line) 58%, transparent); box-shadow: none; flex: 1; display: flex; flex-direction: column; min-width: 0; }
     #step-1-panel { background: transparent; border-color: transparent; padding: 0; box-shadow: none; }
@@ -185,11 +185,12 @@
     .result-stack .result-card { min-height: auto; gap: 8px; padding: 14px 16px; box-shadow: none; border-color: color-mix(in oklch, var(--line) 60%, transparent); background: color-mix(in oklch, var(--paper-2) 28%, var(--panel)); }
     .result-stack .result-card > p { font-size: 0.9rem; }
     .result-hero { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; margin: 0 0 10px; }
-    .result-hero .report-output { border-color: color-mix(in oklch, var(--line-strong) 62%, transparent); box-shadow: var(--shadow-sm); padding: 26px; }
-    .report-output #report-copy-text { color: var(--ink); font-size: 1.06rem; line-height: 1.72; max-width: 82ch; }
+    .result-hero .report-output { border-color: color-mix(in oklch, var(--line-strong) 62%, transparent); box-shadow: var(--shadow-sm); padding: 24px; }
+    .report-output #report-copy-text { color: var(--ink); font-size: 1.05rem; line-height: 1.68; max-width: 96ch; width: 100%; text-indent: 2em; }
+    .report-output #report-copy-text.is-empty { text-indent: 0; color: var(--soft); }
     .evidence-strip { display: block; margin-top: 2px; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 42%, transparent); }
     .evidence-strip span { color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
-    .core-strategy-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
+    .core-strategy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
     .result-card.strategy-output { padding: 14px 16px; gap: 8px; background: color-mix(in oklch, var(--paper-2) 34%, var(--panel)); border-color: color-mix(in oklch, var(--line) 62%, transparent); box-shadow: none; }
     .result-card.core-output.strategy-output { background: color-mix(in oklch, var(--paper-2) 34%, var(--panel)); border-color: color-mix(in oklch, var(--line) 62%, transparent); box-shadow: none; }
     .result-card.strategy-output h3 { font-size: 1rem; color: var(--ink); }
@@ -221,8 +222,11 @@
     .support-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--ink); }
     .support-details > summary::-webkit-details-marker { display: none; }
     .support-details > summary h3 { margin: 0; }
-    .support-details > summary::after { content: '收起'; color: var(--soft); font-size: 0.78rem; font-weight: 760; }
-    .support-details:not([open]) > summary::after { content: '展开'; }
+    .summary-copy { display: grid; gap: 2px; min-width: 0; }
+    .summary-copy p { margin: 0; color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
+    .support-details > summary::after { content: '收起内容 ▲'; flex: 0 0 auto; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent); background: color-mix(in oklch, var(--accent-soft) 42%, var(--panel)); color: var(--accent); font-size: 0.76rem; font-weight: 820; }
+    .support-details:not([open]) > summary::after { content: '展开查看 ▼'; background: var(--panel); border-color: color-mix(in oklch, var(--accent) 36%, transparent); color: var(--accent); }
+    .support-details > summary:hover::after { background: var(--accent-soft); border-color: color-mix(in oklch, var(--accent) 48%, transparent); }
     .support-details > :not(summary) { margin-top: 12px; }
     .module-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
     .copy-feedback { display: inline-flex; align-items: center; min-height: 20px; color: var(--accent); font-size: 0.86rem; }
@@ -284,6 +288,7 @@
     @media (max-width: 720px) {
       body { padding: 14px; background-size: auto, auto; }
       .page-title h1 { font-size: 2rem; }
+      .page-title p { white-space: normal; }
       .panel { padding: 18px; }
       .control-panel .group-card { padding: 16px 0 16px 44px; }
       .options { grid-template-columns: 1fr; }
@@ -299,7 +304,7 @@
       #step-4-panel { padding: 16px; }
       #step-4-panel > h2 { font-size: 1.22rem; }
       .result-hero { gap: 10px; }
-      .report-output #report-copy-text { font-size: 0.98rem; line-height: 1.66; }
+      .report-output #report-copy-text { font-size: 0.98rem; line-height: 1.66; text-indent: 0; }
       .support-details { padding: 12px 14px; }
       .support-details:not([open]) { background: transparent; }
       .support-details:not([open]) > :not(summary) { display: none; }
@@ -320,7 +325,7 @@
     <header class="topbar">
       <div class="page-title">
         <h1>AI 策略生成</h1>
-        <p>将场地现状观察、人群需求与设计方向转化为清晰的核心问题、策略映射和可复制的汇报表达。</p>
+        <p>AI 生成候选判断，用户逐步确认，并输出可用于汇报的策略结果包。</p>
       </div>
       <div class="brand-block">
         <div class="brand-name">LandMind</div>
@@ -707,7 +712,12 @@
 
       <div class="result-stack">
         <details class="result-card rationale-output support-details" open>
-          <summary><h3>推导依据</h3></summary>
+          <summary>
+            <div class="summary-copy">
+              <h3>推导依据</h3>
+              <p>包含已确认的核心问题与设计目标</p>
+            </div>
+          </summary>
           <div class="rationale-grid">
             <div class="rationale-group">
               <h4>核心问题</h4>
@@ -734,8 +744,8 @@
               </div>
             </div>
             <div class="rationale-group">
-              <h4>阶段目标</h4>
-              <p id="design-goal-summary">阶段性设计目标</p>
+              <h4>设计目标</h4>
+              <p id="design-goal-summary">设计目标</p>
               <ol id="design-goal-list">
                 <li>建立清晰的人宠活动边界，降低不同人群之间的空间冲突。</li>
                 <li>补足宠物友好设施，提升养宠居民的日常使用体验。</li>
@@ -750,7 +760,12 @@
         </details>
 
         <details class="result-card core-output mapping-output support-details">
-          <summary><h3>策略映射表</h3></summary>
+          <summary>
+            <div class="summary-copy">
+              <h3>策略映射表</h3>
+              <p>包含已确认的问题、人群、需求与策略关系</p>
+            </div>
+          </summary>
           <div class="result-table-wrap">
             <table class="result-table">
               <thead>
@@ -786,7 +801,12 @@
         </details>
 
         <details class="result-card core-output full-strategy-output support-details">
-          <summary><h3>完整策略清单</h3></summary>
+          <summary>
+            <div class="summary-copy">
+              <h3>完整策略清单</h3>
+              <p>包含可展开查看的完整空间策略</p>
+            </div>
+          </summary>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-strategies">复制策略清单</button>
             <span class="copy-feedback" id="copy-strategies-feedback" aria-live="polite"></span>
@@ -1666,8 +1686,8 @@
       ));
       const supplementalIssue = unmatchedFragment
         ? {
-          title: `场地细节问题：${unmatchedFragment.length > 18 ? `${unmatchedFragment.slice(0, 18)}...` : unmatchedFragment}`,
-          desc: `现场观察显示“${unmatchedFragment}”会影响空间使用，需要在后续策略中形成明确回应。`,
+          title: '局部空间使用干扰',
+          desc: `与“${unmatchedFragment.length > 22 ? `${unmatchedFragment.slice(0, 22)}...` : unmatchedFragment}”相关的场地细节，会影响局部空间的使用秩序与舒适度。`,
           source: `来源观察：${unmatchedFragment}`,
           fragment: unmatchedFragment,
           defaultSelected: true
@@ -1943,11 +1963,11 @@
 
     function getSupplementalStrategy(fragment) {
       const strategyMap = {
-        petFriendly: `针对“${fragment}”补充弹性缓冲、导向标识和管理节点，使宠物活动与社区公共使用保持有序衔接。`,
-        elderlyFriendly: `针对“${fragment}”补充安全铺装、连续导向、休憩支持和精细化节点处理，降低老人日常使用的不便。`,
-        childFriendly: `针对“${fragment}”补充安全边界、可视看护、活动缓冲和提示设施，减少儿童活动中的潜在干扰。`
+        petFriendly: `结合“${fragment}”相关的局部干扰，设置弹性缓冲、导向标识和管理节点，使宠物活动与社区公共使用保持有序衔接。`,
+        elderlyFriendly: `结合“${fragment}”相关的局部问题，完善安全铺装、连续导向、休憩支持和精细化节点处理，降低老人日常使用的不便。`,
+        childFriendly: `结合“${fragment}”相关的局部干扰，完善安全边界、可视看护、活动缓冲和提示设施，减少儿童活动中的潜在风险。`
       };
-      return strategyMap[currentScenario] || `针对“${fragment}”补充空间组织、服务设施和管理提示，使摘要中的具体问题转化为可执行设计动作。`;
+      return strategyMap[currentScenario] || `结合“${fragment}”相关的局部问题，完善空间组织、服务设施和管理提示，形成可落地的设计回应。`;
     }
 
     function appendMappingCard(mappingOptions, mapping, options = {}) {
@@ -2051,7 +2071,7 @@
       if (summaryEvidenceLine) {
         const issueText = issues.length ? `${issues.length} 个核心问题` : '核心问题待确认';
         const mappingText = mappings.length ? `${mappings.length} 条映射关系` : '映射关系待确认';
-        const goalText = goal ? '1 个阶段目标' : '阶段目标待确认';
+        const goalText = goal ? '1 个设计目标' : '设计目标待确认';
         summaryEvidenceLine.textContent = `依据：已确认 ${issueText}、${mappingText}、${goalText}`;
       }
     }
@@ -2216,7 +2236,7 @@
         '宠物设施补充策略': '补充饮水、拾便、等候和活动设施，让养宠居民的日常使用更完整。',
         '边界缓冲策略': '利用绿化、低矮围合和铺装变化形成缓冲，减少儿童活动与遛宠行为交叉。',
         '共享停留节点植入策略': '在主要活动边缘补充座椅、遮阴和管理提示，提升停留与看护体验。',
-        '场地细节回应策略': '针对现场使用干扰，补充可落地的空间组织和管理回应。'
+        '场地细节回应策略': '结合现场使用干扰，完善空间组织和管理节点。'
       },
       elderlyFriendly: {
         '连续慢行环线策略': '构建连续慢行环线，串联入口、休憩点和活动节点，降低老人步行中断感。',
@@ -2224,7 +2244,7 @@
         '无障碍连续通行策略': '优化坡道、铺装和转角衔接，让行动不便人群到达更稳定。',
         '康养活动分层策略': '组织安静休憩、轻运动和邻里交流空间，适配不同体力状态。',
         '遮阴舒适提升策略': '补充遮阴、靠背扶手座椅和可观察的停留点，提升长时间停留舒适度。',
-        '场地细节回应策略': '针对局部空间问题，补充适老化的通行、休憩和节点支持。'
+        '场地细节回应策略': '结合局部空间问题，完善适老化通行、休憩和节点支持。'
       },
       childFriendly: {
         '分龄儿童活动策略': '设置分龄活动空间，让跑跳、攀爬和探索活动各有合适位置。',
@@ -2232,7 +2252,7 @@
         '陪护停留节点策略': '在儿童活动边缘布置可视性好的陪护座椅，方便看护和交流。',
         '探索性游戏植入策略': '植入自然材料、微地形和互动路径，提升儿童探索与感知体验。',
         '亲子动线串联策略': '构建连续亲子动线，串联入口、游戏区、陪护节点和休憩空间。',
-        '场地细节回应策略': '针对现场使用干扰，补充儿童活动中的安全、看护和提示支持。'
+        '场地细节回应策略': '结合现场使用干扰，完善儿童活动中的安全、看护和提示支持。'
       }
     };
 
@@ -2258,7 +2278,7 @@
       coreStrategySummaryList.innerHTML = '';
       const visibleSummaries = summaryTexts.slice(0, 3);
       if (!visibleSummaries.length) {
-        coreStrategySummaryList.appendChild(createCoreStrategySummaryItem('确认映射后，这里会显示本轮最关键的空间回应。'));
+        coreStrategySummaryList.appendChild(createCoreStrategySummaryItem('确认映射后，这里会显示最关键的空间回应。'));
         return;
       }
       visibleSummaries.forEach(text => {
@@ -2359,13 +2379,13 @@
         if (goalText && !goalTexts.includes(goalText)) goalTexts.push(goalText);
         if (!goalText && card.dataset.custom === 'summary') {
           const observation = card.dataset.observation || getMappingFieldValue(card, '问题');
-          const customGoal = `针对“${observation}”形成精细化空间目标，提升场地使用的完整性与舒适度。`;
+          const customGoal = `围绕“${observation}”形成精细化空间目标，提升场地使用的完整性与舒适度。`;
           if (!goalTexts.includes(customGoal)) goalTexts.push(customGoal);
         }
       });
 
       if (designGoalSummary) {
-        designGoalSummary.textContent = confirmedGoal || '阶段性设计目标';
+        designGoalSummary.textContent = confirmedGoal || '设计目标';
       }
 
       designGoalList.innerHTML = '';
@@ -2406,11 +2426,12 @@
           conflict: '人宠混行、宠物活动空间不足和停留节点较弱',
           response: '划分宠物活动空间，梳理儿童活动与共享慢行空间的关系，并补充连续路径和停留节点',
           experience: '安全有序、可停留也可共享的社区公园',
-          conciseIntro: '场地的关键不是单纯增加宠物设施，而是先把人宠混行的秩序理顺。',
-          standardIntro: '这处社区公园同时承载遛宠、儿童活动、老人慢行和邻里交流，当前矛盾集中在',
-          detailIntro: '这处社区公园的使用场景比较复合，养宠居民、儿童、老人和普通居民会在同一套路径与节点中交会。',
-          close: '边界处理不做成生硬隔离，而是通过绿化、低矮围合、铺装变化和停留点形成缓冲，让遛宠、看护、散步和社区交流可以同时发生，但彼此少打扰。',
-          detailClose: '宠物活动区承担集中活动和等候需求，儿童活动区与共享慢行保持适当距离，入口、路径交汇和活动边缘补充座椅、遮阴与提示。这样场地的共享秩序更多来自空间关系本身，而不是依赖后期强管理。'
+          conciseLead: '场地更新以清晰的人宠共处秩序为核心。',
+          standardLead: '这处社区公园同时承载遛宠、儿童活动、老人慢行和邻里交流，空间矛盾主要集中在',
+          detailLead: '这处社区公园的使用场景较为复合，养宠居民、儿童、老人和普通居民会在同一套路径与节点中交会。',
+          actionLead: '空间组织上',
+          close: '边界处理不做生硬隔离，而是通过绿化、低矮围合、铺装变化和停留点形成柔性缓冲，使遛宠、看护、散步和社区交流在同一场地中保持清晰秩序。',
+          detailClose: '宠物活动区承担集中活动和等候需求，儿童活动区与共享慢行保持适当距离，入口、路径交汇和活动边缘补充座椅、遮阴与提示。场地的共享秩序由空间关系自然支撑，减少不同活动之间的日常干扰。'
         },
         childFriendly: {
           field: '社区公园中的儿童与亲子活动场景',
@@ -2418,11 +2439,12 @@
           conflict: '儿童活动空间不足、安全边界不清和陪护停留支持不足',
           response: '组织分龄活动空间，明确儿童活动边界，并在活动边缘补充可视化陪护停留点',
           experience: '安全可陪护、富有探索感并兼顾社区共享的儿童友好空间',
-          conciseIntro: '儿童友好不只是放置游乐设施，而是让活动、看护和通行各自有清楚位置。',
-          standardIntro: '这处社区公园的儿童活动需求明确，但活动空间、安全边界和陪护停留还没有形成连续组织，主要问题落在',
-          detailIntro: '这处社区公园需要支持儿童跑跳、探索游戏、亲子看护和社区通行并存，空间组织不能只停留在单点设施补充。',
-          close: '活动区边缘安排可观察的陪护停留点，安全边界通过低矮围合、绿化缓冲和路径分流来表达。儿童可以更自由地游戏和探索，家长也能在不打断活动的情况下完成看护。',
-          detailClose: '空间上先确定儿童活动核心区，再把跑跳、攀爬、自然探索和开放游戏分层布置。陪护座椅、遮阴和交流点放在视线可达的位置，亲子动线从入口、游戏区到休憩点保持连续，减少儿童活动与通行、宠物活动之间的交叉。'
+          conciseLead: '儿童友好空间的关键在于同时组织活动、看护与通行关系。',
+          standardLead: '这处社区公园具备明确的儿童活动需求，但活动空间、安全边界和陪护停留尚未形成连续组织，主要问题集中在',
+          detailLead: '这处社区公园需要支持儿童跑跳、探索游戏、亲子看护和社区通行并存，空间组织应从活动连续性和安全可视性出发。',
+          actionLead: '空间组织上',
+          close: '活动区边缘设置可观察的陪护停留点，安全边界通过低矮围合、绿化缓冲和路径分流形成。儿童获得更完整的游戏与探索空间，陪护者也能保持稳定的看护视线。',
+          detailClose: '空间上先确定儿童活动核心区，再将跑跳、攀爬、自然探索和开放游戏分层布置。陪护座椅、遮阴和交流点位于视线可达的位置，亲子动线从入口、游戏区到休憩点保持连续，降低儿童活动与通行、宠物活动之间的交叉。'
         },
         elderlyFriendly: {
           field: '社区公园中的日常康养和邻里活动场景',
@@ -2430,11 +2452,12 @@
           conflict: '慢行不连续、休憩节点不足和无障碍衔接不够完整',
           response: '构建连续慢行环线，补充高频休憩节点，并完善入口、转角和活动边缘的无障碍衔接',
           experience: '安全可达、舒适停留并支持日常交流的老年友好空间',
-          conciseIntro: '老年友好的重点在于让日常散步更连续，休息更容易，到达更稳定。',
-          standardIntro: '这处社区公园主要承载老人散步、休息、轻运动和邻里交流，现状问题集中在',
-          detailIntro: '这处社区公园需要服务老人日常康养，也要兼顾陪同家属和普通居民的邻里活动。',
-          close: '空间以连续慢行环线串联入口、休憩点和活动节点，在路径转折与活动边缘补充高频座椅、遮阴和无障碍衔接。老人不需要绕行或长距离寻找座位，日常交流和轻运动也更容易发生。',
-          detailClose: '节点距离控制在老人可感知、可到达的范围内，座椅强调靠背扶手、遮阴和视线照顾；无障碍坡道、连续铺装和转角缓冲保证行动不便人群也能稳定使用。整体体验从“能到达”进一步走向“愿意停留”。'
+          conciseLead: '老年友好空间的重点在于提升慢行连续性、休憩可达性与停留舒适度。',
+          standardLead: '这处社区公园主要承载老人散步、休息、轻运动和邻里交流，现状问题主要集中在',
+          detailLead: '这处社区公园需要服务老人日常康养，同时兼顾陪同家属和普通居民的邻里活动。',
+          actionLead: '空间组织上',
+          close: '空间以连续慢行环线串联入口、休憩点和活动节点，在路径转折与活动边缘布置高频座椅、遮阴和无障碍衔接。老人能够更稳定地到达、休息和交流，日常康养活动也更容易展开。',
+          detailClose: '节点距离控制在老人可感知、可到达的范围内，座椅强调靠背扶手、遮阴和视线照顾；无障碍坡道、连续铺装和转角缓冲保证行动不便人群也能稳定使用。整体体验由通行可达延伸到舒适停留。'
         }
       };
       return blueprints[currentScenario] || blueprints.petFriendly;
@@ -2487,9 +2510,11 @@
         .filter(Boolean);
 
       if (!selectedIssues.length) {
+        reportCopyText.classList.add('is-empty');
         reportCopyText.textContent = '请返回 Step 3 确认映射关系后生成汇报段落。';
         return;
       }
+      reportCopyText.classList.remove('is-empty');
 
       const audienceList = selectedMappingCards
         .flatMap(card => getUniqueListFromText(getMappingFieldValue(card, '影响人群')))
@@ -2510,16 +2535,16 @@
       const placeIntro = locationText ? `${locationText}的${topicText}` : topicText;
 
       if (settings.depth === '简洁版') {
-        reportCopyText.textContent = `${blueprint.conciseIntro} 针对${reportIssues}，方案以${reportResponse}为主要空间动作，让${placeIntro}从单一功能补足转向更清晰的日常使用秩序。`;
+        reportCopyText.textContent = `${blueprint.conciseLead} ${placeIntro}的主要问题集中在${reportIssues}，空间更新将${reportResponse}纳入整体组织，使场地形成更清晰、稳定的日常使用秩序。`;
         return;
       }
 
       if (settings.depth === '详细版') {
-        reportCopyText.textContent = `${blueprint.detailIntro} ${reportIssues}会直接影响${reportAudience}的到达、停留和活动秩序。方案以${reportResponse}为主线，把空间动作落实到活动边界、路径关系和停留节点上。${blueprint.detailClose} 设计目标指向${reportGoal}。`;
+        reportCopyText.textContent = `${blueprint.detailLead} ${reportIssues}影响${reportAudience}的到达、停留和活动秩序。${blueprint.actionLead}，${reportResponse}，并将相关优化落实到活动边界、路径关系和停留节点上。${blueprint.detailClose} 设计目标为${reportGoal}。`;
         return;
       }
 
-      reportCopyText.textContent = `${blueprint.standardIntro}${reportIssues}。方案以${reportResponse}为主要抓手，同步整理路径、边界和停留节点。${blueprint.close}`;
+      reportCopyText.textContent = `${blueprint.standardLead}${reportIssues}。${blueprint.actionLead}，${reportResponse}，同步梳理路径、边界和停留节点。${blueprint.close}`;
     }
 
     function updateFinalOutput() {
@@ -2620,7 +2645,7 @@
       }
       if (unmappedIssuesNote) {
         unmappedIssuesNote.textContent = unmappedIssues.length
-          ? `以下用户补充问题暂无预设映射，可先返回 Step 2 调整，或在后续版本中支持自定义映射：${unmappedIssues.join('、')}`
+        ? `以下场地细节问题暂无预设映射，可先返回 Step 2 调整，或在后续版本中支持自定义映射：${unmappedIssues.join('、')}`
           : '';
         unmappedIssuesNote.classList.toggle('hidden', !unmappedIssues.length);
       }
