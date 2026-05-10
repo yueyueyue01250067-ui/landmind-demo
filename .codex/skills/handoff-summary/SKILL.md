@@ -185,6 +185,12 @@ description: Generate a structured LandMind Codex handoff summary when the user 
 复述完成后，等待我给你具体修改任务。不要主动修改代码。
 ```
 
+并且必须在摘要最后补充以下固定文字：
+
+```text
+请先阅读以上交接摘要，不要立刻改代码。先复述你理解的当前项目状态、最高优先级和本轮应该避免的失控方向。确认后再等我给你具体修改任务。
+```
+
 ---
 
 ## 使用提醒

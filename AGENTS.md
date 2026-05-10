@@ -92,3 +92,7 @@ For implementation tasks, use this structure:
 2. Files modified
 3. How to test
 4. Remaining risks
+
+## 上下文换窗规则
+
+当用户提到“生成交接摘要”“上下文快满”“换新窗口”“handoff summary”时，优先调用 handoff-summary Skill，生成可直接复制到新 Codex 窗口的项目交接摘要。该操作只生成文档，不修改代码。
