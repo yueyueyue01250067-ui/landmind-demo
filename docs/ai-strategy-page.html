@@ -57,6 +57,21 @@
     .main-grid { display: flex; gap: 28px; align-items: stretch; }
     .panel { background: color-mix(in oklch, var(--panel) 98%, var(--accent-soft)); border-radius: var(--radius); padding: 20px; border: 1px solid color-mix(in oklch, var(--line) 58%, transparent); box-shadow: none; flex: 1; display: flex; flex-direction: column; min-width: 0; }
     #step-1-panel { background: transparent; border-color: transparent; padding: 0; box-shadow: none; }
+    .step-intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+    .step-intro h2 { margin: 0; font-family: var(--font-display); font-size: 1.18rem; line-height: 1.25; font-weight: 850; color: var(--ink); letter-spacing: 0; text-wrap: balance; }
+    .step-intro p { margin: 0; max-width: 620px; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+    #step-1-panel .panel { padding: 16px 18px; }
+    #step-1-panel .card-note { margin-bottom: 10px; }
+    #step-1-panel .summary-block { padding: 7px 0; }
+    #step-1-panel .control-panel .group-card { padding: 10px 0 10px 42px; }
+    #step-1-panel .control-panel .group-card::before { top: 13px; }
+    #step-1-panel .control-group label { margin-bottom: 8px; font-size: 0.92rem; }
+    #step-1-panel .substep-desc { margin: 3px 0 8px; font-size: 0.84rem; line-height: 1.4; }
+    #step-1-panel .recommend-reason { margin: 6px 0 8px; padding: 7px 9px; font-size: 0.82rem; line-height: 1.38; }
+    #step-1-panel .option-button { min-height: 34px; padding: 7px 12px; font-size: 0.9rem; }
+    #step-1-panel .options.segmented .option-button { padding: 7px 12px; }
+    #step-1-panel .button-row.buttons-main { margin-top: 8px; padding-top: 10px; }
+    #step-1-panel .button.primary { min-height: 40px; padding: 12px 16px; }
     .control-panel { flex: 1.5; }
     .summary-panel { flex: 1; }
     .derivation-flow-panel { flex: 1; }
@@ -207,18 +222,13 @@
     .result-stack { display: grid; gap: 12px; }
     .result-stack .result-card { min-height: auto; gap: 8px; padding: 14px 16px; box-shadow: none; border-color: color-mix(in oklch, var(--line) 60%, transparent); background: color-mix(in oklch, var(--paper-2) 28%, var(--panel)); }
     .result-stack .result-card > p { font-size: 0.9rem; }
-    .result-hero { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; margin: 0 0 10px; }
-    .result-hero .report-output { border-color: color-mix(in oklch, var(--line-strong) 62%, transparent); box-shadow: var(--shadow-sm); padding: 24px; }
-    .report-output #report-copy-text { color: var(--ink); font-size: 1.05rem; line-height: 1.68; max-width: 88ch; width: 100%; text-indent: 0; }
+    .result-hero { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; margin: 0 0 12px; }
+    .result-hero .report-output { width: 100%; border-color: color-mix(in oklch, var(--line-strong) 62%, transparent); box-shadow: var(--shadow-sm); padding: 22px; }
+    .report-subtitle { margin: -2px 0 8px; color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
+    .report-output #report-copy-text { color: var(--ink); font-size: 1.05rem; line-height: 1.68; max-width: none; width: 100%; text-indent: 0; }
     .report-output #report-copy-text.is-empty { text-indent: 0; color: var(--soft); }
     .evidence-strip { display: block; margin-top: 2px; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 42%, transparent); }
     .evidence-strip span { color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
-    .core-strategy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
-    .result-card.strategy-output { padding: 14px 16px; gap: 8px; background: color-mix(in oklch, var(--paper-2) 34%, var(--panel)); border-color: color-mix(in oklch, var(--line) 62%, transparent); box-shadow: none; }
-    .result-card.core-output.strategy-output { background: color-mix(in oklch, var(--paper-2) 34%, var(--panel)); border-color: color-mix(in oklch, var(--line) 62%, transparent); box-shadow: none; }
-    .result-card.strategy-output h3 { font-size: 1rem; color: var(--ink); }
-    .core-strategy-list li { padding: 0 0 0 12px; border-radius: 0; border: 0; border-left: 1px solid color-mix(in oklch, var(--line) 50%, transparent); background: transparent; color: var(--muted); font-size: 0.88rem; line-height: 1.48; }
-    .core-strategy-list li:first-child { border-left: 0; padding-left: 0; }
     .full-strategy-output .strategy-list { gap: 8px; padding-left: 18px; }
     .full-strategy-output .strategy-list li { padding: 10px 12px; background: color-mix(in oklch, var(--panel) 72%, var(--paper-2)); border-color: color-mix(in oklch, var(--line) 60%, transparent); }
     .full-strategy-output .strategy-list p { font-size: 0.88rem; line-height: 1.42; }
@@ -236,13 +246,14 @@
     .priority-issue-card::before { content: counter(priority-issue); width: 21px; height: 21px; border-radius: 50%; background: var(--neutral-soft); color: var(--neutral-mark); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 820; }
     .priority-badge { display: none; }
     .priority-title { margin: 0; font-size: 0.9rem; color: var(--ink); font-weight: 760; }
+    .priority-issue-card .priority-title { font-size: 0.9rem; font-weight: 760; }
     .priority-desc { grid-column: 2; margin: -2px 0 0; color: var(--muted); font-size: 0.83rem; line-height: 1.44; }
-    .rationale-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .rationale-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
     .rationale-group { display: grid; gap: 7px; }
-    .rationale-group h4 { margin: 0; font-size: 0.86rem; color: var(--ink); font-weight: 780; }
-    #design-goal-summary { color: var(--soft); font-size: 0.83rem; line-height: 1.4; }
-    #design-goal-list { padding-left: 18px; }
-    #design-goal-list li { color: var(--muted); font-size: 0.84rem; line-height: 1.48; margin-bottom: 6px; }
+    .rationale-group > h4 { margin: 0; font-size: 0.86rem; color: var(--ink); font-weight: 780; }
+    #design-goal-summary { color: var(--ink); font-size: 0.9rem; line-height: 1.5; font-weight: 760; }
+    #design-goal-list { padding-left: 20px; }
+    #design-goal-list li { color: var(--ink); font-size: 0.94rem; line-height: 1.58; margin-bottom: 8px; }
     .support-details { display: block; }
     .support-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--ink); }
     .support-details > summary::-webkit-details-marker { display: none; }
@@ -297,7 +308,7 @@
     .highlight-card { background: var(--accent-soft); border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent); box-shadow: var(--shadow-md); }
     .diagram-preview { min-height: 172px; border-radius: var(--radius); background: var(--paper-2); padding: 12px; display: flex; align-items: center; justify-content: center; }
     .diagram-preview svg { width: 100%; height: 140px; }
-    .diagram-preview text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .diagram-preview text { font-family: var(--font-body); }
     .diagram-note { margin: 0; color: var(--soft); font-size: 0.92rem; }
     .footer { margin-top: 30px; padding: 20px 24px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); font-size: 0.97rem; }
     @media (max-width: 1180px) {
@@ -313,9 +324,6 @@
       body[data-current-step="4"] .page-body { grid-template-columns: 1fr; }
       #mapping-options { grid-template-columns: 1fr; }
       .result-hero, .rationale-grid { grid-template-columns: 1fr; }
-      .core-strategy-list { grid-template-columns: 1fr; gap: 0; }
-      .core-strategy-list li { padding: 8px 0; border-left: 0; border-top: 1px solid color-mix(in oklch, var(--line) 42%, transparent); }
-      .core-strategy-list li:first-child { border-top: 0; padding-top: 0; }
     }
     @media (max-width: 720px) {
       body { padding: 14px; background-size: auto, auto; }
@@ -369,11 +377,15 @@
     <div class="page-body">
       <main class="content-area" id="main-content">
       <section class="panel step-panel" id="step-1-panel">
+        <header class="step-intro">
+          <h2>Step 1：项目摘要与推导设置</h2>
+          <p>先确认系统读取的场地信息，再调整本轮 AI 推导方式。</p>
+        </header>
         <div class="main-grid">
           <section class="panel summary-panel" id="step-1-summary">
-            <span class="step-kicker">确认项目摘要</span>
-            <h2>Step 1：项目摘要与推导设置</h2>
-            <p class="card-note">基于项目主题、场地位置、目标人群与场地现状观察，设置 AI 推导风格与输出深度。</p>
+            <span class="step-kicker">已预填场地信息</span>
+            <h2>项目摘要</h2>
+            <p class="card-note">这些信息来自用户预填或系统读取，可编辑后重新识别项目主题与默认推导重点。</p>
           <div class="summary-grid">
           <div class="summary-block" id="summary-topic">
             <h3>项目主题</h3>
@@ -402,6 +414,7 @@
       <aside class="panel control-panel" id="step-1-settings">
         <span class="step-kicker">调整推导设置</span>
         <h2>推导设置</h2>
+        <p class="card-note">设置本轮 AI 推导风格、关注方向与结果详略。</p>
         <div class="group-card" data-step-index="01">
           <div class="control-group">
             <label>推导模式</label>
@@ -706,6 +719,7 @@
       <div class="result-hero">
         <div class="result-card report-output">
           <h3>可复制汇报段落</h3>
+          <p class="report-subtitle">基于已确认的场地问题、人群需求与策略映射生成，可直接用于汇报表达。</p>
           <p id="report-copy-text">这处社区公园需要同时容纳遛宠、儿童活动、老人慢行和邻里交流。方案先把宠物活动、儿童活动和共享慢行分开组织，再用边界缓冲、连续路径和停留节点减少干扰，让日常使用更安全，也更适合社区共享。</p>
           <div class="evidence-strip" id="derivation-summary-card" aria-label="本次结果依据">
             <span id="summary-evidence-line">依据：待确认核心问题与映射关系</span>
@@ -718,15 +732,6 @@
             <button class="button tertiary small" id="copy-report">复制汇报段落</button>
             <span class="copy-feedback" id="copy-report-feedback" aria-live="polite"></span>
           </div>
-        </div>
-
-        <div class="result-card core-output strategy-output">
-          <h3>核心策略摘要</h3>
-          <ul class="core-strategy-list" id="core-strategy-summary-list">
-            <li>明确宠物活动区、儿童活动区与共享慢行空间的关系，降低人宠混行干扰。</li>
-            <li>组织连续慢行路径，串联入口、活动区和停留节点，让日常到达更顺畅。</li>
-            <li>在主要活动边缘补充座椅、遮阴和管理提示，提升停留与看护体验。</li>
-          </ul>
         </div>
       </div>
       <div class="step-context-card" id="final-settings-summary">
@@ -1312,7 +1317,6 @@
     const finalMappingTableBody = document.getElementById('final-mapping-table-body');
     const finalPriorityIssueList = document.getElementById('final-priority-issue-list');
     const finalStrategyList = document.getElementById('final-strategy-list');
-    const coreStrategySummaryList = document.getElementById('core-strategy-summary-list');
     const recommendReason = document.querySelector('.recommend-reason');
 
     const modeOptions = document.getElementById('mode-options');
@@ -1336,7 +1340,7 @@
       }
     }
 
-    function showStep(step) {
+    function showStep(step, shouldScroll = true) {
       currentStep = step;
       document.body.dataset.currentStep = String(step);
       const stepLabels = {
@@ -1361,7 +1365,7 @@
       const activePanel = document.getElementById(`step-${step}-panel`);
       if (activePanel) {
         activePanel.classList.remove('hidden');
-        activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (shouldScroll) activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       if (progressStatus) {
         progressStatus.textContent = stepLabels[step] || '';
@@ -2284,32 +2288,6 @@
       return item;
     }
 
-    const scenarioStrategySummaryMap = {
-      petFriendly: {
-        '人宠分区策略': '明确宠物活动区、儿童活动区与共享慢行空间的关系，降低人宠混行干扰。',
-        '环形慢行组织策略': '组织连续慢行路径，串联入口、活动区和停留节点，让日常到达更顺畅。',
-        '宠物设施补充策略': '补充饮水、拾便、等候和活动设施，让养宠居民的日常使用更完整。',
-        '边界缓冲策略': '利用绿化、低矮围合和铺装变化形成缓冲，减少儿童活动与遛宠行为交叉。',
-        '共享停留节点植入策略': '在主要活动边缘补充座椅、遮阴和管理提示，提升停留与看护体验。',
-        '场地细节回应策略': '结合现场使用干扰，完善空间组织和管理节点。'
-      },
-      elderlyFriendly: {
-        '连续慢行环线策略': '构建连续慢行环线，串联入口、休憩点和活动节点，降低老人步行中断感。',
-        '多层级休憩节点策略': '在路径转折和活动边缘布置高频座椅，让老人可以随走随停。',
-        '无障碍连续通行策略': '优化坡道、铺装和转角衔接，让行动不便人群到达更稳定。',
-        '康养活动分层策略': '组织安静休憩、轻运动和邻里交流空间，适配不同体力状态。',
-        '遮阴舒适提升策略': '补充遮阴、靠背扶手座椅和可观察的停留点，提升长时间停留舒适度。',
-        '场地细节回应策略': '结合局部空间问题，完善适老化通行、休憩和节点支持。'
-      },
-      childFriendly: {
-        '分龄儿童活动策略': '设置分龄活动空间，让跑跳、攀爬和探索活动各有合适位置。',
-        '安全边界组织策略': '用低矮围合、绿化缓冲和路径分流明确儿童活动边界，减少干扰。',
-        '陪护停留节点策略': '在儿童活动边缘布置可视性好的陪护座椅，方便看护和交流。',
-        '探索性游戏植入策略': '植入自然材料、微地形和互动路径，提升儿童探索与感知体验。',
-        '亲子动线串联策略': '构建连续亲子动线，串联入口、游戏区、陪护节点和休憩空间。',
-        '场地细节回应策略': '结合现场使用干扰，完善儿童活动中的安全、看护和提示支持。'
-      }
-    };
     const focusIssuePriorityMap = {
       petFriendly: {
         '宠物友好': ['宠物活动空间不足', '人宠活动边界不清'],
@@ -2330,36 +2308,6 @@
         '探索游戏': ['探索性游戏体验不足', '亲子动线组织不清']
       }
     };
-
-    function createCoreStrategySummaryItem(text) {
-      const item = document.createElement('li');
-      item.textContent = text;
-      return item;
-    }
-
-    function updateCoreStrategySummary(strategyNames, customStrategyCards) {
-      if (!coreStrategySummaryList) return;
-
-      const summaryMap = scenarioStrategySummaryMap[currentScenario] || scenarioStrategySummaryMap.petFriendly;
-      const summaryTexts = strategyNames
-        .map(strategyName => summaryMap[strategyName])
-        .filter(Boolean);
-
-      customStrategyCards.forEach(() => {
-        const customText = summaryMap['场地细节回应策略'];
-        if (customText && !summaryTexts.includes(customText)) summaryTexts.push(customText);
-      });
-
-      coreStrategySummaryList.innerHTML = '';
-      const visibleSummaries = summaryTexts.slice(0, 3);
-      if (!visibleSummaries.length) {
-        coreStrategySummaryList.appendChild(createCoreStrategySummaryItem('确认映射后，这里会显示最关键的空间回应。'));
-        return;
-      }
-      visibleSummaries.forEach(text => {
-        coreStrategySummaryList.appendChild(createCoreStrategySummaryItem(text));
-      });
-    }
 
     function updateFinalStrategyList() {
       if (!finalStrategyList) return;
@@ -2388,7 +2336,6 @@
         const item = document.createElement('li');
         item.textContent = '暂无可生成的策略，请返回 Step 3 确认至少一条映射关系。';
         finalStrategyList.appendChild(item);
-        updateCoreStrategySummary([], []);
         return;
       }
 
@@ -2407,8 +2354,6 @@
             action: strategyAction
           }, issueName));
         });
-
-      updateCoreStrategySummary(strategyNames, customStrategyCards);
     }
 
     const scenarioDesignGoalMap = {
@@ -3064,7 +3009,7 @@
     const initialPreset = scenarioPresets[currentScenario] || scenarioPresets.petFriendly;
     renderFocusOptionsForScenario(initialPreset, initialPreset.recommendedFocuses);
     updateScenarioUI();
-    showStep(1);
+    showStep(1, false);
   </script>
 </body>
 </html>
