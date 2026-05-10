@@ -50,7 +50,7 @@
     .brand-block { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 0; border: 0; border-radius: 0; background: transparent; text-align: right; }
     .brand-name { font-size: 1rem; font-weight: 920; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; }
     .brand-subtitle { font-size: 0.88rem; color: var(--muted); }
-    .page-title { max-width: 760px; }
+    .page-title { flex: 1 1 auto; min-width: 0; max-width: 760px; }
     .page-title h1 { margin: 0; font-size: 2.75rem; line-height: 0.98; letter-spacing: 0; text-wrap: balance; }
     .page-title p { margin: 16px 0 0; max-width: none; color: var(--muted); font-size: 1rem; white-space: nowrap; text-wrap: normal; }
     .main-grid { display: flex; gap: 28px; align-items: stretch; }
@@ -59,7 +59,8 @@
     .control-panel { flex: 1.5; }
     .summary-panel { flex: 1; }
     .derivation-flow-panel { flex: 1; }
-    .panel h2 { margin: 0 0 10px; font-size: 1.18rem; color: var(--ink); letter-spacing: 0; text-wrap: balance; }
+    .panel h2 { margin: 0 0 10px; font-size: 1.18rem; line-height: 1.25; font-weight: 850; color: var(--ink); letter-spacing: 0; text-wrap: balance; }
+    .step-panel > h2 { margin: 0 0 10px; font-size: 1.18rem; line-height: 1.25; font-weight: 850; }
     .panel p, .panel li, .panel span { color: var(--muted); }
     .summary-grid { display: grid; gap: 12px; }
     .summary-block { background: transparent; border-radius: 0; padding: 12px 0; border: 0; border-top: 1px solid color-mix(in oklch, var(--line) 36%, transparent); }
@@ -158,12 +159,21 @@
     .output-grid { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(240px, 1fr)); align-items: stretch; }
     .result-card { background: var(--panel); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 16px; transition: transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease-out; min-height: 0; }
     .issue-card h4 { margin: 0 0 10px; font-size: 1rem; color: var(--ink); }
-    .section-summary { background: var(--neutral-soft); border: 1px solid color-mix(in oklch, var(--neutral-mark) 12%, transparent); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px; }
-    .confirmed-label { display: inline-flex; align-items: center; width: max-content; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.74rem; font-weight: 800; margin-bottom: 8px; }
-    .section-summary p { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); }
-    .modify-btn { min-height: 32px; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; color: var(--soft); cursor: pointer; }
+    .result-section { display: block; }
+    #step-2-panel .result-section + .result-section:not(.hidden) { margin-top: 24px; padding-top: 18px; border-top: 1px solid color-mix(in oklch, var(--line) 48%, transparent); }
+    #step-2-panel .result-section > h4 { margin: 0 0 3px; color: var(--ink); font-size: 0.98rem; line-height: 1.25; font-weight: 840; letter-spacing: 0.025em; }
+    #step-2-panel .result-section > .substep-desc { margin: 0 0 12px; color: var(--soft); font-size: 0.88rem; line-height: 1.45; }
+    #step-2-panel .selectable-card h4 { font-size: 0.95rem; line-height: 1.42; font-weight: 760; }
+    .section-summary { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px; align-items: center; background: color-mix(in oklch, var(--paper-2) 54%, var(--panel)); border: solid color-mix(in oklch, var(--line) 62%, transparent); border-width: 1px 0; border-radius: 0; padding: 9px 0; margin: 12px 0 18px; }
+    .confirmed-label { display: inline-flex; align-items: center; width: max-content; padding: 3px 8px; border-radius: 999px; background: color-mix(in oklch, var(--accent-soft) 58%, var(--panel)); color: var(--accent); font-size: 0.72rem; font-weight: 820; margin: 0; white-space: nowrap; }
+    .section-summary p { min-width: 0; margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .modify-btn { min-height: 30px; background: transparent; border: 1px solid color-mix(in oklch, var(--line) 48%, transparent); border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; color: var(--soft); cursor: pointer; }
     .modify-btn:hover { background: var(--accent-soft); color: var(--accent); }
     .substep-desc { margin: 4px 0 14px; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+    #core-contradiction-options .selectable-card { padding: 15px 16px; }
+    #core-contradiction-options .selectable-card h4 { margin: 0; font-size: 0.92rem; line-height: 1.54; font-weight: 620; color: var(--ink); }
+    #design-goal-block > .selectable-card { padding: 15px 16px; }
+    #design-goal-block > .selectable-card p { color: var(--ink); font-size: 0.95rem; line-height: 1.55; font-weight: 620; }
     .inline-add { display: grid; grid-template-columns: minmax(0, 1fr) max-content max-content; gap: 10px; align-items: center; margin-top: 14px; padding: 12px; border-radius: var(--radius); background: var(--paper-2); border: 1px dashed var(--line-strong); }
     .inline-add input { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; color: var(--ink); font: inherit; background: var(--panel); }
     .issue-card p { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
@@ -186,11 +196,11 @@
     .result-stack .result-card > p { font-size: 0.9rem; }
     .result-hero { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; margin: 0 0 10px; }
     .result-hero .report-output { border-color: color-mix(in oklch, var(--line-strong) 62%, transparent); box-shadow: var(--shadow-sm); padding: 24px; }
-    .report-output #report-copy-text { color: var(--ink); font-size: 1.05rem; line-height: 1.68; max-width: 96ch; width: 100%; text-indent: 2em; }
+    .report-output #report-copy-text { color: var(--ink); font-size: 1.05rem; line-height: 1.68; max-width: 88ch; width: 100%; text-indent: 0; }
     .report-output #report-copy-text.is-empty { text-indent: 0; color: var(--soft); }
     .evidence-strip { display: block; margin-top: 2px; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 42%, transparent); }
     .evidence-strip span { color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
-    .core-strategy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
+    .core-strategy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
     .result-card.strategy-output { padding: 14px 16px; gap: 8px; background: color-mix(in oklch, var(--paper-2) 34%, var(--panel)); border-color: color-mix(in oklch, var(--line) 62%, transparent); box-shadow: none; }
     .result-card.core-output.strategy-output { background: color-mix(in oklch, var(--paper-2) 34%, var(--panel)); border-color: color-mix(in oklch, var(--line) 62%, transparent); box-shadow: none; }
     .result-card.strategy-output h3 { font-size: 1rem; color: var(--ink); }
@@ -202,7 +212,6 @@
     .strategy-meta { display: block; margin-top: 4px; color: var(--soft); font-size: 0.8rem; line-height: 1.35; }
     .strategy-action { margin-top: 5px; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
     #step-4-panel { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 55%, transparent); }
-    #step-4-panel > h2 { font-size: 1.42rem; }
     .result-card.core-output { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 58%, transparent); }
     .result-table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius); border: 1px solid color-mix(in oklch, var(--line) 66%, transparent); }
     .result-table { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--panel); }
@@ -210,23 +219,26 @@
     .result-table th { background: color-mix(in oklch, var(--neutral-soft) 72%, var(--panel)); color: var(--neutral-mark); font-size: 0.78rem; letter-spacing: 0.03em; }
     .result-table tr:last-child td { border-bottom: 0; }
     .priority-issue-list { display: grid; gap: 0; counter-reset: priority-issue; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
-    .priority-issue-card { counter-increment: priority-issue; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 10px; padding: 10px 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 48%, transparent); background: transparent; }
-    .priority-issue-card::before { content: counter(priority-issue); width: 24px; height: 24px; border-radius: 50%; background: var(--neutral-soft); color: var(--neutral-mark); display: inline-flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 850; }
+    .priority-issue-card { counter-increment: priority-issue; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px 9px; padding: 8px 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 44%, transparent); background: transparent; }
+    .priority-issue-card::before { content: counter(priority-issue); width: 21px; height: 21px; border-radius: 50%; background: var(--neutral-soft); color: var(--neutral-mark); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 820; }
     .priority-badge { display: none; }
-    .priority-title { margin: 0; font-size: 0.94rem; color: var(--ink); font-weight: 820; }
-    .priority-desc { grid-column: 2; margin: -2px 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.48; }
+    .priority-title { margin: 0; font-size: 0.9rem; color: var(--ink); font-weight: 760; }
+    .priority-desc { grid-column: 2; margin: -2px 0 0; color: var(--muted); font-size: 0.83rem; line-height: 1.44; }
     .rationale-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
-    .rationale-group { display: grid; gap: 8px; }
-    .rationale-group h4 { margin: 0; font-size: 0.9rem; color: var(--ink); }
+    .rationale-group { display: grid; gap: 7px; }
+    .rationale-group h4 { margin: 0; font-size: 0.86rem; color: var(--ink); font-weight: 780; }
+    #design-goal-summary { color: var(--soft); font-size: 0.83rem; line-height: 1.4; }
+    #design-goal-list { padding-left: 18px; }
+    #design-goal-list li { color: var(--muted); font-size: 0.84rem; line-height: 1.48; margin-bottom: 6px; }
     .support-details { display: block; }
     .support-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--ink); }
     .support-details > summary::-webkit-details-marker { display: none; }
     .support-details > summary h3 { margin: 0; }
     .summary-copy { display: grid; gap: 2px; min-width: 0; }
     .summary-copy p { margin: 0; color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
-    .support-details > summary::after { content: '收起内容 ▲'; flex: 0 0 auto; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 5px 10px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent); background: color-mix(in oklch, var(--accent-soft) 42%, var(--panel)); color: var(--accent); font-size: 0.76rem; font-weight: 820; }
-    .support-details:not([open]) > summary::after { content: '展开查看 ▼'; background: var(--panel); border-color: color-mix(in oklch, var(--accent) 36%, transparent); color: var(--accent); }
-    .support-details > summary:hover::after { background: var(--accent-soft); border-color: color-mix(in oklch, var(--accent) 48%, transparent); }
+    .support-details > summary::after { content: '收起'; flex: 0 0 auto; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 5px 11px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--accent) 20%, transparent); background: color-mix(in oklch, var(--accent-soft) 30%, var(--panel)); color: var(--accent); font-size: 0.76rem; font-weight: 800; }
+    .support-details:not([open]) > summary::after { content: '展开查看'; background: var(--panel); border-color: color-mix(in oklch, var(--accent) 34%, transparent); color: var(--accent); }
+    .support-details > summary:hover::after { background: color-mix(in oklch, var(--accent-soft) 72%, var(--panel)); border-color: color-mix(in oklch, var(--accent) 42%, transparent); }
     .support-details > :not(summary) { margin-top: 12px; }
     .module-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
     .copy-feedback { display: inline-flex; align-items: center; min-height: 20px; color: var(--accent); font-size: 0.86rem; }
@@ -243,7 +255,7 @@
     .step-context-list p { min-width: 0; margin: 0; padding-left: 10px; border-left: 1px solid color-mix(in oklch, var(--line) 62%, transparent); color: var(--muted); line-height: 1.25; overflow: hidden; }
     .step-context-list strong { display: block; margin-bottom: 2px; color: var(--soft); font-size: 0.7rem; font-weight: 850; letter-spacing: 0.05em; white-space: nowrap; }
     .step-context-list span { display: block; min-width: 0; color: var(--ink); font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .mapping-hint { margin: 10px 0 12px; color: var(--soft); font-size: 0.88rem; }
+    .mapping-hint { margin: 10px 0 12px; padding: 10px 12px; border-radius: var(--radius); border: 1px solid color-mix(in oklch, var(--line) 58%, transparent); background: color-mix(in oklch, var(--paper-2) 58%, var(--panel)); color: var(--muted); font-size: 0.93rem; font-weight: 650; line-height: 1.45; }
     #mapping-options { grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 12px; }
     #mapping-options .selectable-card { padding: 14px; }
     #mapping-options .selectable-card h4 { margin-bottom: 10px; font-size: 0.98rem; }
@@ -277,6 +289,8 @@
       .output-grid { grid-template-columns: 1fr; }
       .button-row { grid-template-columns: 1fr; }
       .topbar { flex-direction: column; }
+      .page-title { max-width: 100%; }
+      .page-title p { white-space: normal; }
       .progress-sidebar { position: static; top: auto; }
       body[data-current-step="4"] .page-body { grid-template-columns: 1fr; }
       #mapping-options { grid-template-columns: 1fr; }
@@ -288,7 +302,6 @@
     @media (max-width: 720px) {
       body { padding: 14px; background-size: auto, auto; }
       .page-title h1 { font-size: 2rem; }
-      .page-title p { white-space: normal; }
       .panel { padding: 18px; }
       .control-panel .group-card { padding: 16px 0 16px 44px; }
       .options { grid-template-columns: 1fr; }
@@ -300,9 +313,10 @@
       .step-context-card { grid-template-columns: 1fr; }
       .step-context-list { grid-template-columns: 1fr; }
       .step-context-list p { padding-left: 0; border-left: 0; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
+      .section-summary { grid-template-columns: max-content minmax(0, 1fr); gap: 8px 10px; }
+      .section-summary .modify-btn { grid-column: 2; justify-self: start; }
       .mapping-field { grid-template-columns: 68px minmax(0, 1fr); }
       #step-4-panel { padding: 16px; }
-      #step-4-panel > h2 { font-size: 1.22rem; }
       .result-hero { gap: 10px; }
       .report-output #report-copy-text { font-size: 0.98rem; line-height: 1.66; text-indent: 0; }
       .support-details { padding: 12px 14px; }
@@ -381,8 +395,8 @@
         </div>
         <div class="group-card" data-step-index="02">
           <div class="control-group">
-            <label>推荐推导重点</label>
-            <p class="substep-desc">围绕当前项目，选择本轮优先展开的分析方向。</p>
+            <label>推导重点</label>
+            <p class="substep-desc">默认推荐 3 个，可按项目方向保留 1-4 个。</p>
             <p class="recommend-reason">已识别为宠物友好社区公园，建议优先关注宠物活动、人宠边界与社区共享。</p>
             <div class="options" id="focus-options"></div>
           </div>
@@ -413,7 +427,7 @@
         <h3>本轮设置</h3>
         <div class="step-context-list">
           <p><strong>推导模式：</strong><span id="step2-summary-mode">学术严谨</span></p>
-          <p><strong>推荐重点：</strong><span id="step2-summary-focus">宠物友好、人宠边界、社区共享</span></p>
+          <p><strong>推导重点：</strong><span id="step2-summary-focus">宠物友好、人宠边界、社区共享</span></p>
           <p><strong>输出深度：</strong><span id="step2-summary-depth">标准版</span></p>
         </div>
       </div>
@@ -490,7 +504,7 @@
 
       <div class="result-section hidden" id="core-contradiction-block" data-substep="conflict">
         <h4>核心矛盾候选</h4>
-        <p class="substep-desc">选择最能统领后续策略推导的一项。</p>
+        <p class="substep-desc">选择最能统领后续设计判断的一项。</p>
         <div class="section-summary hidden">
           <span class="confirmed-label">已确认</span>
           <p class="confirmed-text"></p>
@@ -677,7 +691,6 @@
       <div class="result-hero">
         <div class="result-card report-output">
           <h3>可复制汇报段落</h3>
-          <p>可直接用于方案汇报。</p>
           <p id="report-copy-text">这处社区公园需要同时容纳遛宠、儿童活动、老人慢行和邻里交流。方案先把宠物活动、儿童活动和共享慢行分开组织，再用边界缓冲、连续路径和停留节点减少干扰，让日常使用更安全，也更适合社区共享。</p>
           <div class="evidence-strip" id="derivation-summary-card" aria-label="本次结果依据">
             <span id="summary-evidence-line">依据：待确认核心问题与映射关系</span>
@@ -702,10 +715,10 @@
         </div>
       </div>
       <div class="step-context-card" id="final-settings-summary">
-        <h3>结果依据</h3>
+        <h3>本次设置</h3>
         <div class="step-context-list">
           <p><strong>推导模式：</strong><span id="final-summary-mode">学术严谨</span></p>
-          <p><strong>推荐重点：</strong><span id="final-summary-focus">宠物友好、人宠边界、社区共享</span></p>
+          <p><strong>推导重点：</strong><span id="final-summary-focus">宠物友好、人宠边界、社区共享</span></p>
           <p><strong>输出深度：</strong><span id="final-summary-depth">标准版</span></p>
         </div>
       </div>
@@ -1761,10 +1774,15 @@
       if (!button.classList.contains('option-button')) return;
       const selectedButtons = Array.from(focusOptions.querySelectorAll('.option-button.selected'));
       const isSelected = button.classList.contains('selected');
-      if (isSelected && selectedButtons.length <= 3) {
+      if (isSelected && selectedButtons.length <= 1) {
+        if (summaryStatus) summaryStatus.textContent = '请至少保留 1 个推导重点。';
         return;
       }
       button.classList.toggle('selected');
+      if (summaryStatus) {
+        const currentCount = focusOptions.querySelectorAll('.option-button.selected').length;
+        summaryStatus.textContent = `已选择 ${currentCount} 个推导重点，可保留 1-4 个后生成候选。`;
+      }
     }
 
     function countKeywordHits(text, keywords) {
@@ -2031,7 +2049,7 @@
     }
 
     function formatFocuses(focuses) {
-      return focuses.length ? focuses.join('、') : '未选择推荐重点';
+      return focuses.length ? focuses.join('、') : '未选择推导重点';
     }
 
     function formatCompactSummaryList(items, emptyText, visibleCount = 2) {
@@ -2079,7 +2097,7 @@
     function getCoreIssueDescription(card) {
       const description = Array.from(card.querySelectorAll('p'))
         .find(paragraph => !paragraph.classList.contains('source-note'));
-      return description?.textContent.trim() || '用户补充的关键问题，将作为后续策略推导的重要依据。';
+      return description?.textContent.trim() || '该问题将作为空间策略响应的补充依据。';
     }
 
     function updateFinalIssueList() {
@@ -2808,8 +2826,8 @@
       const hasUpdatedFocus = updateFocusBySummary({ resetFocus: true });
       const detectedScenarioName = scenarioPresets[currentScenario]?.name || '当前主题';
       summaryStatus.textContent = hasUpdatedFocus
-        ? `摘要已更新，当前识别为【${detectedScenarioName}】，系统已同步推荐推导重点。你仍可手动调整后再生成候选。`
-        : '摘要已更新，当前未识别到明确主题，已保留原推荐重点。';
+        ? `摘要已更新，当前识别为【${detectedScenarioName}】，系统已同步默认推导重点。你仍可手动保留 1-4 个后再生成候选。`
+        : '摘要已更新，当前未识别到明确主题，已保留原推导重点。';
     });
 
 
@@ -2826,7 +2844,7 @@
       });
       editSummaryBtn.classList.add('hidden');
       saveSummaryBtn.classList.remove('hidden');
-      summaryStatus.textContent = '摘要编辑中，可直接修改字段内容；保存后将重新识别主题并更新推荐重点。';
+      summaryStatus.textContent = '摘要编辑中，可直接修改字段内容；保存后将重新识别主题并更新推导重点。';
     });
 
     addCoreIssueBtn.addEventListener('click', () => {
