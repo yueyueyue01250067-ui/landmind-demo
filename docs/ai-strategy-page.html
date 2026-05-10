@@ -121,13 +121,8 @@
     .progress-sidebar .flow-card { margin-bottom: 12px; }
     .progress-sidebar .flow-card p { display: none; }
     .progress-sidebar .status-note { margin-top: 18px; }
-    body[data-current-step="4"] .page-body { grid-template-columns: minmax(0,1fr) 150px; gap: 14px; }
-    body[data-current-step="4"] .progress-sidebar { padding: 12px; opacity: 0.62; }
-    body[data-current-step="4"] .progress-sidebar h2,
-    body[data-current-step="4"] .progress-sidebar .status-note { display: none; }
-    body[data-current-step="4"] .progress-sidebar .flow-card { padding: 8px; margin-bottom: 8px; }
-    body[data-current-step="4"] .progress-sidebar .flow-card:not(.active) h3 { display: none; }
-    body[data-current-step="4"] .progress-sidebar .flow-card.sub-step { display: none; }
+    body[data-current-step="4"] .page-body { grid-template-columns: minmax(0,1fr); gap: 0; }
+    body[data-current-step="4"] .progress-sidebar { display: none; }
     .panel.derivation-panel { display: none; }
     .step2-substep { display: grid; gap: 10px; margin-left: 16px; margin-top: 8px; }
     .substep-indicator { font-size: 0.82rem; padding: 6px 10px; border-radius: 999px; background: var(--paper-2); color: var(--muted); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
@@ -188,36 +183,44 @@
     .result-card li:last-child { margin-bottom: 0; }
     .strategy-content { padding-bottom: 24px; }
     .result-stack { display: grid; gap: 12px; }
-    .result-stack .result-card { min-height: auto; gap: 8px; padding: 16px; }
+    .result-stack .result-card { min-height: auto; gap: 8px; padding: 16px; box-shadow: none; border-color: color-mix(in oklch, var(--line) 60%, transparent); background: color-mix(in oklch, var(--paper-2) 28%, var(--panel)); }
     .result-stack .result-card > p { font-size: 0.9rem; }
-    .result-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr); gap: 14px; align-items: start; margin: 0 0 14px; }
+    .result-hero { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr); gap: 14px; align-items: start; margin: 0 0 14px; }
     .result-hero .report-output { border-color: color-mix(in oklch, var(--line-strong) 62%, transparent); box-shadow: var(--shadow-sm); }
-    .report-output #report-copy-text { color: var(--ink); font-size: 1.02rem; line-height: 1.68; max-width: 86ch; }
-    .evidence-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px; padding-top: 10px; border-top: 1px solid color-mix(in oklch, var(--line) 58%, transparent); }
-    .evidence-strip span { min-width: 0; color: var(--soft); font-size: 0.78rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .report-output #report-copy-text { color: var(--ink); font-size: 1.04rem; line-height: 1.72; max-width: 88ch; }
+    .evidence-strip { display: block; margin-top: 2px; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 42%, transparent); }
+    .evidence-strip span { color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
     .core-strategy-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
     .core-strategy-list li { padding: 11px 12px; border-radius: 6px; border: 1px solid color-mix(in oklch, var(--line) 62%, transparent); background: color-mix(in oklch, var(--paper-2) 56%, var(--panel)); color: var(--ink); font-size: 0.92rem; line-height: 1.48; }
-    .full-strategy-output .strategy-list { gap: 8px; }
-    .full-strategy-output .strategy-list li { padding: 12px; background: color-mix(in oklch, var(--paper-2) 42%, var(--panel)); }
+    .full-strategy-output .strategy-list { gap: 8px; padding-left: 18px; }
+    .full-strategy-output .strategy-list li { padding: 10px 12px; background: color-mix(in oklch, var(--panel) 72%, var(--paper-2)); border-color: color-mix(in oklch, var(--line) 60%, transparent); }
     .full-strategy-output .strategy-list p { font-size: 0.88rem; line-height: 1.42; }
     .strategy-meta { display: block; margin-top: 4px; color: var(--soft); font-size: 0.8rem; line-height: 1.35; }
     .strategy-action { margin-top: 5px; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
     #step-4-panel { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 55%, transparent); }
     #step-4-panel > h2 { font-size: 1.42rem; }
     .result-card.core-output { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 58%, transparent); }
-    .result-table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+    .result-table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius); border: 1px solid color-mix(in oklch, var(--line) 66%, transparent); }
     .result-table { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--panel); }
-    .result-table th, .result-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
-    .result-table th { background: var(--ink); color: var(--paper); font-size: 0.88rem; letter-spacing: 0.03em; }
+    .result-table th, .result-table td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in oklch, var(--line) 64%, transparent); color: var(--muted); overflow-wrap: anywhere; font-size: 0.88rem; line-height: 1.45; }
+    .result-table th { background: color-mix(in oklch, var(--neutral-soft) 72%, var(--panel)); color: var(--neutral-mark); font-size: 0.78rem; letter-spacing: 0.03em; }
     .result-table tr:last-child td { border-bottom: 0; }
-    .priority-issue-list { display: grid; gap: 8px; }
-    .priority-issue-card { display: grid; gap: 6px; padding: 12px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
-    .priority-badge { display: inline-flex; align-items: center; width: max-content; padding: 4px 10px; border-radius: 999px; background: var(--neutral-soft); color: var(--neutral-mark); font-size: 0.78rem; font-weight: 800; }
-    .priority-title { margin: 0; font-size: 1rem; color: var(--ink); font-weight: 850; }
-    .priority-desc { margin: 0; color: var(--muted); line-height: 1.55; }
+    .priority-issue-list { display: grid; gap: 0; counter-reset: priority-issue; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
+    .priority-issue-card { counter-increment: priority-issue; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px 10px; padding: 10px 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 48%, transparent); background: transparent; }
+    .priority-issue-card::before { content: counter(priority-issue); width: 24px; height: 24px; border-radius: 50%; background: var(--neutral-soft); color: var(--neutral-mark); display: inline-flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 850; }
+    .priority-badge { display: none; }
+    .priority-title { margin: 0; font-size: 0.94rem; color: var(--ink); font-weight: 820; }
+    .priority-desc { grid-column: 2; margin: -2px 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.48; }
     .rationale-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 14px; align-items: start; }
     .rationale-group { display: grid; gap: 8px; }
-    .rationale-group h4 { margin: 0; font-size: 0.92rem; color: var(--ink); }
+    .rationale-group h4 { margin: 0; font-size: 0.9rem; color: var(--ink); }
+    .support-details { display: block; }
+    .support-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--ink); }
+    .support-details > summary::-webkit-details-marker { display: none; }
+    .support-details > summary h3 { margin: 0; }
+    .support-details > summary::after { content: '收起'; color: var(--soft); font-size: 0.78rem; font-weight: 760; }
+    .support-details:not([open]) > summary::after { content: '展开'; }
+    .support-details > :not(summary) { margin-top: 12px; }
     .module-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
     .copy-feedback { display: inline-flex; align-items: center; min-height: 20px; color: var(--accent); font-size: 0.86rem; }
     .copy-feedback.error { color: var(--danger); }
@@ -283,7 +286,13 @@
       .step-context-list { grid-template-columns: 1fr; }
       .step-context-list p { padding-left: 0; border-left: 0; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 54%, transparent); }
       .mapping-field { grid-template-columns: 68px minmax(0, 1fr); }
-      .evidence-strip { grid-template-columns: 1fr; }
+      #step-4-panel { padding: 16px; }
+      #step-4-panel > h2 { font-size: 1.22rem; }
+      .result-hero { gap: 10px; }
+      .report-output #report-copy-text { font-size: 0.98rem; line-height: 1.66; }
+      .support-details { padding: 12px 14px; }
+      .support-details:not([open]) { background: transparent; }
+      .support-details:not([open]) > :not(summary) { display: none; }
       .inline-add, .card-actions { grid-template-columns: 1fr; }
       .selectable-row { gap: 10px; }
       .result-table { min-width: 680px; }
@@ -662,12 +671,13 @@
         <div class="result-card report-output">
           <h3>可复制汇报段落</h3>
           <p>可直接用于方案汇报。</p>
-          <p id="report-copy-text">本项目面向社区公园中的养宠居民、儿童、老人和日常活动人群，重点回应人宠混行、宠物活动空间不足和慢行停留体验较弱的问题。设计通过划分宠物活动空间、梳理儿童与共享慢行空间的关系，并补充连续路径和停留节点，让场地在日常使用中更安全、更有秩序，也更适合社区共享。</p>
+          <p id="report-copy-text">这处社区公园需要同时容纳遛宠、儿童活动、老人慢行和邻里交流。方案先把宠物活动、儿童活动和共享慢行分开组织，再用边界缓冲、连续路径和停留节点减少干扰，让日常使用更安全，也更适合社区共享。</p>
           <div class="evidence-strip" id="derivation-summary-card" aria-label="本次结果依据">
-            <span id="summary-confirmed-issues">尚未确认核心问题</span>
-            <span id="summary-confirmed-conflict">尚未确认核心矛盾</span>
-            <span id="summary-confirmed-goal">尚未确认设计目标</span>
-            <span id="summary-confirmed-mapping">尚未确认映射关系</span>
+            <span id="summary-evidence-line">依据：待确认核心问题与映射关系</span>
+            <span id="summary-confirmed-issues" hidden>尚未确认核心问题</span>
+            <span id="summary-confirmed-conflict" hidden>尚未确认核心矛盾</span>
+            <span id="summary-confirmed-goal" hidden>尚未确认设计目标</span>
+            <span id="summary-confirmed-mapping" hidden>尚未确认映射关系</span>
           </div>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-report">复制汇报段落</button>
@@ -686,26 +696,26 @@
       </div>
 
       <div class="result-stack">
-        <div class="result-card rationale-output">
-          <h3>推导依据</h3>
+        <details class="result-card rationale-output support-details" open>
+          <summary><h3>推导依据</h3></summary>
           <div class="rationale-grid">
             <div class="rationale-group">
               <h4>核心问题</h4>
               <div class="priority-issue-list" id="final-priority-issue-list">
                 <div class="priority-issue-card">
                   <span class="priority-badge">优先级 1</span>
-                  <h4 class="priority-title">问题名称：人宠活动边界不清</h4>
-                  <p class="priority-desc">影响说明：不同人群和宠物活动交叉，容易造成安全冲突与使用干扰。</p>
+                  <h4 class="priority-title">人宠活动边界不清</h4>
+                  <p class="priority-desc">不同人群和宠物活动交叉，容易造成安全冲突与使用干扰。</p>
                 </div>
                 <div class="priority-issue-card">
                   <span class="priority-badge">优先级 2</span>
-                  <h4 class="priority-title">问题名称：宠物活动空间不足</h4>
-                  <p class="priority-desc">影响说明：宠物活动需求缺少明确空间承载，容易加剧人宠混行与设施不足问题。</p>
+                  <h4 class="priority-title">宠物活动空间不足</h4>
+                  <p class="priority-desc">宠物活动需求缺少明确空间承载，容易加剧人宠混行与设施不足问题。</p>
                 </div>
                 <div class="priority-issue-card">
                   <span class="priority-badge">优先级 3</span>
-                  <h4 class="priority-title">问题名称：慢行系统不连续</h4>
-                  <p class="priority-desc">影响说明：日常通行、散步和遛宠路径缺乏连续组织，影响可达性与停留体验。</p>
+                  <h4 class="priority-title">慢行系统不连续</h4>
+                  <p class="priority-desc">日常通行、散步和遛宠路径缺乏连续组织，影响可达性与停留体验。</p>
                 </div>
               </div>
               <div class="module-actions">
@@ -727,11 +737,10 @@
               </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="result-card core-output mapping-output">
-          <h3>问题 - 人群 - 需求 - 策略映射表</h3>
-          <p>解释问题如何转化为需求与策略。</p>
+        <details class="result-card core-output mapping-output support-details" open>
+          <summary><h3>问题 - 人群 - 需求 - 策略映射表</h3></summary>
           <div class="result-table-wrap">
             <table class="result-table">
               <thead>
@@ -764,10 +773,10 @@
               </tbody>
             </table>
           </div>
-        </div>
+        </details>
 
-        <div class="result-card core-output full-strategy-output">
-          <h3>完整策略清单</h3>
+        <details class="result-card core-output full-strategy-output support-details" open>
+          <summary><h3>完整策略清单</h3></summary>
           <div class="module-actions">
             <button class="button tertiary small" id="copy-strategies">复制策略清单</button>
             <span class="copy-feedback" id="copy-strategies-feedback" aria-live="polite"></span>
@@ -789,7 +798,7 @@
               <p class="strategy-action">补充宠物饮水点、拾便设施、等候座椅、宠物活动器械和提示标识。</p>
             </li>
           </ol>
-        </div>
+        </details>
 
       </div>
       <div class="step-action-row">
@@ -1230,6 +1239,7 @@
     const finalSummaryMode = document.getElementById('final-summary-mode');
     const finalSummaryFocus = document.getElementById('final-summary-focus');
     const finalSummaryDepth = document.getElementById('final-summary-depth');
+    const summaryEvidenceLine = document.getElementById('summary-evidence-line');
     const summaryConfirmedIssues = document.getElementById('summary-confirmed-issues');
     const summaryConfirmedConflict = document.getElementById('summary-confirmed-conflict');
     const summaryConfirmedGoal = document.getElementById('summary-confirmed-goal');
@@ -1297,6 +1307,15 @@
       if (progressStatus) {
         progressStatus.textContent = stepLabels[step] || '';
       }
+      if (step === 4) updateStep4SupportDisclosure();
+    }
+
+    function updateStep4SupportDisclosure() {
+      const shouldCollapse = window.matchMedia('(max-width: 720px)').matches;
+      document.querySelectorAll('#step-4-panel .support-details').forEach(section => {
+        if (shouldCollapse) section.removeAttribute('open');
+        else section.setAttribute('open', '');
+      });
     }
 
     function setStep2Status(message) {
@@ -2017,6 +2036,13 @@
       summaryConfirmedMapping.textContent = mappings.length
         ? `已确认 ${mappings.length} 条映射：${mappings.join('、')}`
         : '尚未确认映射关系';
+
+      if (summaryEvidenceLine) {
+        const issueText = issues.length ? `${issues.length} 个核心问题` : '核心问题待确认';
+        const mappingText = mappings.length ? `${mappings.length} 条映射关系` : '映射关系待确认';
+        const goalText = goal ? '1 个阶段目标' : '阶段目标待确认';
+        summaryEvidenceLine.textContent = `依据：已确认 ${issueText}、${mappingText}、${goalText}`;
+      }
     }
 
     function getCoreIssueDescription(card) {
@@ -2034,7 +2060,7 @@
       if (!selectedIssueCards.length) {
         const emptyCard = document.createElement('div');
         emptyCard.className = 'priority-issue-card';
-        emptyCard.innerHTML = '<span class="priority-badge">未确认</span><h4 class="priority-title">问题名称：尚未确认核心问题</h4><p class="priority-desc">影响说明：请返回 Step 2 选择或补充核心问题。</p>';
+        emptyCard.innerHTML = '<span class="priority-badge">未确认</span><h4 class="priority-title">尚未确认核心问题</h4><p class="priority-desc">请返回 Step 2 选择或补充核心问题。</p>';
         finalPriorityIssueList.appendChild(emptyCard);
         return;
       }
@@ -2050,11 +2076,11 @@
 
         const title = document.createElement('h4');
         title.className = 'priority-title';
-        title.textContent = `问题名称：${issueName}`;
+        title.textContent = issueName;
 
         const desc = document.createElement('p');
         desc.className = 'priority-desc';
-        desc.textContent = `影响说明：${getCoreIssueDescription(card)}`;
+        desc.textContent = getCoreIssueDescription(card);
 
         issueCard.append(badge, title, desc);
         finalPriorityIssueList.appendChild(issueCard);
@@ -2370,21 +2396,33 @@
           people: '养宠居民、儿童、老人及普通居民',
           conflict: '人宠混行、宠物活动空间不足和停留节点较弱',
           response: '划分宠物活动空间，梳理儿童活动与共享慢行空间的关系，并补充连续路径和停留节点',
-          experience: '安全有序、可停留也可共享的社区公园'
+          experience: '安全有序、可停留也可共享的社区公园',
+          concise: '场地的关键不只是增加宠物设施，而是先把人宠混行的秩序理顺。方案把宠物活动、儿童活动和共享慢行分开组织，在边界处留出缓冲和停留点，让遛宠、看护、散步和邻里交流可以同时发生，但互相少打扰。',
+          standardLead: '这处社区公园需要容纳养宠、儿童活动、老人散步和日常交流，矛盾集中在人宠混行、宠物活动空间不足和停留节点较弱。',
+          standardClose: '方案先明确宠物活动区与共享慢行的关系，再用绿化缓冲、路径分流和边缘停留节点处理活动交叉。这样既回应养宠居民的日常使用，也让儿童看护、老人慢行和社区共享保持清晰秩序。',
+          detailClose: '在空间组织上，宠物活动区承担集中活动和等候需求，儿童活动区与慢行系统保持适当距离，边界通过绿化、低矮围合和铺装变化形成缓冲。入口、路径交汇和活动边缘补充座椅、遮阴与提示，让社区共享不依赖强管理，而是通过清晰的空间关系自然成立。'
         },
         childFriendly: {
           field: '社区公园中的儿童与亲子活动场景',
           people: '儿童、亲子家庭和陪护者',
           conflict: '儿童活动空间不足、安全边界不清和陪护停留支持不足',
           response: '组织分龄活动空间，明确儿童活动边界，并在活动边缘补充可视化陪护停留点',
-          experience: '安全可陪护、富有探索感并兼顾社区共享的儿童友好空间'
+          experience: '安全可陪护、富有探索感并兼顾社区共享的儿童友好空间',
+          concise: '儿童友好不只是在场地里放游乐设施，而是让活动、看护和通行各自有清楚位置。方案组织儿童活动空间和亲子动线，用安全边界控制干扰，并把陪护停留放在可观察的位置，让游戏、探索和日常看护更顺手。',
+          standardLead: '这处社区公园的儿童活动需求较明确，但活动空间、安全边界和陪护停留还没有形成连续组织。',
+          standardClose: '方案把分龄活动、探索游戏和亲子动线一起考虑，在活动边缘设置可观察的陪护停留点，并通过缓冲、围合和路径分流减少干扰。儿童可以更自由地跑跳和探索，家长也能在不打断活动的情况下完成看护。',
+          detailClose: '空间上先确定儿童活动核心区，再把跑跳、攀爬、自然探索和开放游戏分层布置。活动边缘设置低矮围合、绿化缓冲和铺装提示，减少与通行和宠物活动的交叉；陪护座椅、遮阴和交流点布置在视线可达的位置，使亲子动线从入口、游戏区到休憩点保持连续。'
         },
         elderlyFriendly: {
           field: '社区公园中的日常康养和邻里活动场景',
           people: '老人、陪同家属和普通社区居民',
           conflict: '慢行不连续、休憩节点不足和无障碍衔接不够完整',
           response: '构建连续慢行环线，补充高频休憩节点，并完善入口、转角和活动边缘的无障碍衔接',
-          experience: '安全可达、舒适停留并支持日常交流的老年友好空间'
+          experience: '安全可达、舒适停留并支持日常交流的老年友好空间',
+          concise: '老年友好的重点在于让日常散步更连续，休息更容易，到达更稳定。方案把慢行路径、休憩节点、无障碍衔接和遮阴舒适度一起处理，让老人可以安全到达、随走随停，也能在邻里交流和轻运动之间自然切换。',
+          standardLead: '这处社区公园主要承载老人散步、休息、轻运动和邻里交流，问题集中在慢行连续性、休憩密度和无障碍衔接。',
+          standardClose: '方案以连续慢行环线组织日常活动，在路径转折、入口和活动边缘补充高频休憩点，同时完善坡道、铺装、遮阴和座椅细节。老人不需要绕行或长距离寻找座位，日常康养和社区交流也更容易发生。',
+          detailClose: '空间上以慢行连续为主线，串联入口、休憩点、轻运动区和邻里交流节点。节点布置控制在老人可感知、可到达的距离内，座椅强调靠背扶手、遮阴和视线照顾；无障碍坡道、连续铺装和转角缓冲则保证行动不便人群也能稳定使用。'
         }
       };
       return blueprints[currentScenario] || blueprints.petFriendly;
@@ -2460,16 +2498,16 @@
       const placeIntro = locationText ? `${locationText}的${topicText}` : topicText;
 
       if (settings.depth === '简洁版') {
-        reportCopyText.textContent = `${topicText}主要服务${reportAudience}，重点回应${reportIssues}。设计通过${reportResponse}，形成${blueprint.experience}。`;
+        reportCopyText.textContent = `${topicText}这轮先处理${reportIssues}。${blueprint.concise || `方案通过${reportResponse}，让场地形成${blueprint.experience}。`} 具体落到空间上，是${reportResponse}。`;
         return;
       }
 
       if (settings.depth === '详细版') {
-        reportCopyText.textContent = `本项目以${placeIntro}为对象，面向${reportAudience}在${blueprint.field}中的日常使用需求。场地当前主要问题集中在${reportIssues}，这些问题会影响到达、停留、看护和活动秩序。设计不只是补充单一设施，而是通过${reportResponse}，重新梳理活动边界、路径关系和停留节点。围绕${reportGoal}，方案希望让场地形成${blueprint.experience}。`;
+        reportCopyText.textContent = `${placeIntro}的使用人群包括${reportAudience}。从当前判断看，场地最需要处理的是${reportIssues}，这些问题会影响到达、停留、看护和活动秩序。方案不把策略停留在单一设施补充上，而是通过${reportResponse}，重新组织活动边界、路径关系和停留节点。${blueprint.detailClose || `围绕${reportGoal}，场地将逐步形成${blueprint.experience}。`}`;
         return;
       }
 
-      reportCopyText.textContent = `本项目面向${reportAudience}在${blueprint.field}中的使用需求，重点回应${reportIssues}。设计通过${reportResponse}，梳理活动边界、路径关系和停留节点，减少日常使用中的干扰，最终形成${blueprint.experience}。`;
+      reportCopyText.textContent = `${blueprint.standardLead || `${topicText}需要回应${reportAudience}在${blueprint.field}中的日常需求。`} 本轮策略围绕${reportIssues}展开，采用${reportResponse}。${blueprint.standardClose || `这些动作共同梳理活动边界、路径关系和停留节点，让场地形成${blueprint.experience}。`}`;
     }
 
     function updateFinalOutput() {
@@ -2645,7 +2683,7 @@
 
     function copyIssueList() {
       const issueLines = Array.from(document.querySelectorAll('.priority-issue-card .priority-title'))
-        .map(title => title.textContent.trim().replace(/^问题名称：/, ''))
+        .map(title => title.textContent.trim())
         .filter(text => text && !text.includes('尚未确认核心问题'))
         .filter(Boolean)
         .map((text, index) => `${index + 1}. ${text}`);
@@ -2882,6 +2920,10 @@
       clearCopyFeedback();
       showStep(3);
       finalStatus.textContent = '已返回 Step 3，可继续调整映射关系。';
+    });
+
+    window.addEventListener('resize', () => {
+      if (currentStep === 4) updateStep4SupportDisclosure();
     });
 
     backToSetupBtn.addEventListener('click', () => {
