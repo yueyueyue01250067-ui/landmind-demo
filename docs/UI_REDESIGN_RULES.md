@@ -54,7 +54,7 @@ Project summary → Core judgment → Problem-user-strategy mapping → Strategy
 
 Chinese expression:
 
-项目摘要与推导设置 → 核心判断选择 → 问题 - 人群 - 策略映射确认 → 策略结果与汇报文案
+项目摘要与推导设置 → 核心判断选择 → 问题 - 人群 - 需求 - 策略映射确认 → 策略结果与汇报文案
 
 ## MVP Scope
 

@@ -116,7 +116,7 @@
     .button.tertiary { background: transparent; color: var(--accent); border: 1px solid color-mix(in oklch, var(--accent) 32%, transparent); opacity: 0.98; }
     .button.tertiary:hover { background: var(--accent-soft); }
     .button.small { font-size: 0.92rem; padding: 12px 16px; opacity: 0.92; }
-    .button:focus-visible, .option-button:focus-visible, .selectable-card:focus-visible, .modify-btn:focus-visible, input:focus-visible, [contenteditable="true"]:focus-visible { outline: 3px solid oklch(74% 0.11 122); outline-offset: 3px; box-shadow: 0 0 0 6px oklch(80% 0.09 122 / 0.22); }
+    .button:focus-visible, .option-button:focus-visible, .selectable-card:focus-visible, .modify-btn:focus-visible, input:focus-visible, [contenteditable="true"]:focus-visible, .support-details > summary:focus-visible { outline: 3px solid oklch(74% 0.11 122); outline-offset: 3px; box-shadow: 0 0 0 6px oklch(80% 0.09 122 / 0.22); }
     .step-panel { display: none; }
     .step-panel:not(.hidden) { display: block; }
     .options-grid { display: grid; gap: 14px; }
@@ -257,6 +257,7 @@
     .support-details { display: block; }
     .support-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--ink); }
     .support-details > summary::-webkit-details-marker { display: none; }
+    .support-details > summary:focus-visible { border-radius: 8px; }
     .support-details > summary h3 { margin: 0; }
     .summary-copy { display: grid; gap: 2px; min-width: 0; }
     .summary-copy p { margin: 0; color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
@@ -365,7 +366,7 @@
   <div class="page">
     <header class="topbar">
       <div class="page-title">
-        <h1>AI 策略生成</h1>
+        <h1>LandMind AI 策略生成</h1>
         <p>AI 生成候选判断，用户逐步确认，并输出可用于汇报的策略结果包。</p>
       </div>
       <div class="brand-block">
@@ -406,7 +407,7 @@
         </div>
         <div class="button-row button-subgroup">
           <button class="button tertiary small" id="edit-summary">编辑摘要</button>
-          <button class="button secondary small hidden" id="save-summary">保存摘要</button>
+          <button class="button secondary small hidden" id="save-summary">应用摘要修改</button>
           <span class="status-note" id="summary-status" aria-live="polite">当前为只读摘要，点击“编辑摘要”进入编辑提示模式。</span>
         </div>
       </section>
@@ -419,9 +420,9 @@
           <div class="control-group">
             <label>推导模式</label>
             <div class="options" id="mode-options">
-              <button class="option-button selected" data-value="学术严谨">学术严谨</button>
-              <button class="option-button" data-value="创意发散">创意发散</button>
-              <button class="option-button" data-value="快速出稿">快速出稿</button>
+              <button class="option-button selected" data-value="学术严谨" aria-pressed="true">学术严谨</button>
+              <button class="option-button" data-value="创意发散" aria-pressed="false">创意发散</button>
+              <button class="option-button" data-value="快速出稿" aria-pressed="false">快速出稿</button>
             </div>
           </div>
         </div>
@@ -438,9 +439,9 @@
           <div class="control-group">
             <label>输出深度</label>
             <div class="options segmented" id="depth-options">
-              <button class="option-button" data-value="简洁版">简洁版</button>
-              <button class="option-button selected" data-value="标准版">标准版</button>
-              <button class="option-button" data-value="详细版">详细版</button>
+              <button class="option-button" data-value="简洁版" aria-pressed="false">简洁版</button>
+              <button class="option-button selected" data-value="标准版" aria-pressed="true">标准版</button>
+              <button class="option-button" data-value="详细版" aria-pressed="false">详细版</button>
             </div>
           </div>
         </div>
@@ -577,7 +578,7 @@
 
       <div class="result-section hidden" id="design-goal-block" data-substep="goal">
         <h4><span class="section-step-code">03</span>阶段性设计目标</h4>
-        <p class="substep-desc">确认后进入问题-人群-需求-策略映射。</p>
+        <p class="substep-desc">确认后进入问题 - 人群 - 需求 - 策略映射。</p>
         <div class="selectable-card selected" data-choice="安全有序可共享空间">
           <div class="selectable-row">
             <div class="select-marker">✓</div>
@@ -598,7 +599,7 @@
 
     <section class="panel step-panel hidden" id="step-3-panel">
       <h2>Step 3：问题 - 人群 - 需求 - 策略映射确认</h2>
-      <p class="card-note">确认哪些问题-人群-需求-策略映射符合当前设计方向。</p>
+      <p class="card-note">确认哪些问题 - 人群 - 需求 - 策略映射符合当前设计方向。</p>
       <div class="step-context-card" id="step3-context-card">
         <h3>已确认判断</h3>
         <div class="step-context-list">
@@ -803,10 +804,10 @@
             <table class="result-table">
               <thead>
                 <tr>
-                  <th>问题</th>
-                  <th>影响人群</th>
-                  <th>需求表现</th>
-                  <th>对应策略</th>
+                  <th scope="col">问题</th>
+                  <th scope="col">影响人群</th>
+                  <th scope="col">需求表现</th>
+                  <th scope="col">对应策略</th>
                 </tr>
               </thead>
               <tbody id="final-mapping-table-body">
@@ -1328,6 +1329,12 @@
     const step2Status = document.getElementById('step2-status');
     const stepPanels = document.querySelectorAll('.step-panel');
 
+    function syncOptionPressed(container = document) {
+      container.querySelectorAll('.option-button').forEach(button => {
+        button.setAttribute('aria-pressed', button.classList.contains('selected') ? 'true' : 'false');
+      });
+    }
+
     function updateSelection(event, allowMultiple = false) {
       const btn = event.target;
       if (!btn.classList.contains('option-button')) return;
@@ -1338,6 +1345,7 @@
       } else {
         btn.classList.toggle('selected');
       }
+      syncOptionPressed(group);
     }
 
     function showStep(step, shouldScroll = true) {
@@ -1775,6 +1783,7 @@
       focusOptions.querySelectorAll('.option-button').forEach(button => {
         button.classList.toggle('selected', focusSet.has(button.dataset.value));
       });
+      syncOptionPressed(focusOptions);
     }
 
     function renderFocusOptionsForScenario(preset, selectedFocuses = preset.recommendedFocuses) {
@@ -1784,6 +1793,7 @@
         const button = document.createElement('button');
         button.className = `option-button${selectedSet.has(focus) ? ' selected' : ''}`;
         button.dataset.value = focus;
+        button.setAttribute('aria-pressed', selectedSet.has(focus) ? 'true' : 'false');
         button.textContent = focus;
         focusOptions.appendChild(button);
       });
@@ -1806,6 +1816,7 @@
         return;
       }
       button.classList.toggle('selected');
+      syncOptionPressed(focusOptions);
       if (focusStatus) {
         const currentCount = focusOptions.querySelectorAll('.option-button.selected').length;
         focusStatus.textContent = `已选择 ${currentCount} 个推导重点。`;
@@ -2829,8 +2840,8 @@
       const hasUpdatedFocus = updateFocusBySummary({ resetFocus: true });
       const detectedScenarioName = scenarioPresets[currentScenario]?.name || '当前主题';
       summaryStatus.textContent = hasUpdatedFocus
-        ? `摘要已更新，当前识别为【${detectedScenarioName}】，系统已同步默认推导重点。你仍可手动保留 1-4 个后再生成候选。`
-        : '摘要已更新，当前未识别到明确主题，已保留原推导重点。';
+        ? `摘要修改已应用，当前识别为【${detectedScenarioName}】，系统已同步默认推导重点。你仍可手动保留 1-4 个后再生成候选。`
+        : '摘要修改已应用，当前未识别到明确主题，已保留原推导重点。';
     });
 
 
@@ -2847,7 +2858,7 @@
       });
       editSummaryBtn.classList.add('hidden');
       saveSummaryBtn.classList.remove('hidden');
-      summaryStatus.textContent = '摘要编辑中，可直接修改字段内容；保存后将重新识别主题并更新推导重点。';
+      summaryStatus.textContent = '摘要编辑中，可直接修改字段内容；应用修改后将重新识别主题并更新推导重点。';
     });
 
     addCoreIssueBtn.addEventListener('click', () => {
