@@ -140,10 +140,7 @@
     .progress-sidebar .flow-card p { display: none; }
     .progress-sidebar .status-note { margin-top: 18px; }
     body[data-current-step="4"] .page-body { grid-template-columns: minmax(0,1fr) 260px; gap: 24px; }
-    .panel.derivation-panel { display: none; }
     .step2-substep { display: grid; gap: 10px; margin-left: 16px; margin-top: 8px; }
-    .substep-indicator { font-size: 0.82rem; padding: 6px 10px; border-radius: 999px; background: var(--paper-2); color: var(--muted); cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out; }
-    .substep-indicator.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
     .return-button-row,
     .step-action-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; border-top: 1px solid color-mix(in oklch, var(--line) 62%, transparent); padding-top: 16px; }
     .step-action-row .button.primary { margin-left: auto; }
@@ -174,7 +171,6 @@
     .output-header h2 { margin: 0; font-size: 1.45rem; color: var(--ink); }
     .output-header p { margin: 8px 0 0; color: var(--muted); max-width: 680px; }
     .output-note { font-size: 0.95rem; color: var(--soft); }
-    .output-grid { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(240px, 1fr)); align-items: stretch; }
     .result-card { background: var(--panel); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 16px; transition: transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease-out; min-height: 0; }
     .issue-card h4 { margin: 0 0 10px; font-size: 1rem; color: var(--ink); }
     .result-section { display: block; }
@@ -307,15 +303,9 @@
     .derivation-summary-list { display: grid; gap: 10px; }
     .derivation-summary-list p { margin: 0; line-height: 1.55; }
     .highlight-card { background: var(--accent-soft); border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent); box-shadow: var(--shadow-md); }
-    .diagram-preview { min-height: 172px; border-radius: var(--radius); background: var(--paper-2); padding: 12px; display: flex; align-items: center; justify-content: center; }
-    .diagram-preview svg { width: 100%; height: 140px; }
-    .diagram-preview text { font-family: var(--font-body); }
-    .diagram-note { margin: 0; color: var(--soft); font-size: 0.92rem; }
-    .footer { margin-top: 30px; padding: 20px 24px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); font-size: 0.97rem; }
     @media (max-width: 1180px) {
       .page-body { grid-template-columns: 1fr; }
       .main-grid { flex-direction: column; }
-      .output-grid { grid-template-columns: 1fr; }
       .button-row { grid-template-columns: 1fr; }
       .topbar { flex-direction: column; align-items: flex-start; }
       .brand-block { text-align: left; }
@@ -406,8 +396,8 @@
           </div>
         </div>
         <div class="button-row button-subgroup">
-          <button class="button tertiary small" id="edit-summary">编辑摘要</button>
-          <button class="button secondary small hidden" id="save-summary">应用摘要修改</button>
+          <button type="button" class="button tertiary small" id="edit-summary">编辑摘要</button>
+          <button type="button" class="button secondary small hidden" id="save-summary">应用摘要修改</button>
           <span class="status-note" id="summary-status" aria-live="polite">当前为只读摘要，点击“编辑摘要”进入编辑提示模式。</span>
         </div>
       </section>
@@ -420,9 +410,9 @@
           <div class="control-group">
             <label>推导模式</label>
             <div class="options" id="mode-options">
-              <button class="option-button selected" data-value="学术严谨" aria-pressed="true">学术严谨</button>
-              <button class="option-button" data-value="创意发散" aria-pressed="false">创意发散</button>
-              <button class="option-button" data-value="快速出稿" aria-pressed="false">快速出稿</button>
+              <button type="button" class="option-button selected" data-value="学术严谨" aria-pressed="true">学术严谨</button>
+              <button type="button" class="option-button" data-value="创意发散" aria-pressed="false">创意发散</button>
+              <button type="button" class="option-button" data-value="快速出稿" aria-pressed="false">快速出稿</button>
             </div>
           </div>
         </div>
@@ -439,15 +429,15 @@
           <div class="control-group">
             <label>输出深度</label>
             <div class="options segmented" id="depth-options">
-              <button class="option-button" data-value="简洁版" aria-pressed="false">简洁版</button>
-              <button class="option-button selected" data-value="标准版" aria-pressed="true">标准版</button>
-              <button class="option-button" data-value="详细版" aria-pressed="false">详细版</button>
+              <button type="button" class="option-button" data-value="简洁版" aria-pressed="false">简洁版</button>
+              <button type="button" class="option-button selected" data-value="标准版" aria-pressed="true">标准版</button>
+              <button type="button" class="option-button" data-value="详细版" aria-pressed="false">详细版</button>
             </div>
           </div>
         </div>
 
         <div class="button-row buttons-main">
-          <button class="button primary" id="generate-strategy">生成核心判断候选</button>
+          <button type="button" class="button primary" id="generate-strategy">生成核心判断候选</button>
         </div>
 
       </aside>
@@ -471,7 +461,7 @@
         <div class="section-summary hidden">
           <span class="confirmed-label">已确认</span>
           <p class="confirmed-text"></p>
-          <button class="modify-btn">修改</button>
+          <button type="button" class="modify-btn">修改</button>
         </div>
         <div class="options-grid" id="core-issue-options">
           <div class="selectable-card selected" data-choice="宠物活动空间不足">
@@ -522,12 +512,12 @@
         </div>
         <div class="inline-add hidden" id="core-issue-add-form">
           <input type="text" id="core-issue-input" name="coreIssue" autocomplete="off" placeholder="输入新的核心问题" />
-          <button class="button primary small" id="confirm-add-core-issue">确认添加</button>
-          <button class="button secondary small" id="cancel-add-core-issue">取消</button>
+          <button type="button" class="button primary small" id="confirm-add-core-issue">确认添加</button>
+          <button type="button" class="button secondary small" id="cancel-add-core-issue">取消</button>
         </div>
         <div class="button-row button-subgroup">
-          <button class="button tertiary small" id="add-core-issue">新增核心问题</button>
-          <button class="button primary small" id="confirm-core-issues">确认核心问题</button>
+          <button type="button" class="button tertiary small" id="add-core-issue">新增核心问题</button>
+          <button type="button" class="button primary small" id="confirm-core-issues">确认核心问题</button>
         </div>
       </div>
 
@@ -537,7 +527,7 @@
         <div class="section-summary hidden">
           <span class="confirmed-label">已确认</span>
           <p class="confirmed-text"></p>
-          <button class="modify-btn">修改</button>
+          <button type="button" class="modify-btn">修改</button>
         </div>
         <div class="options-grid" id="core-contradiction-options">
           <div class="selectable-card selected" data-choice="多类人群需求与空间支撑不足">
@@ -567,12 +557,12 @@
         </div>
         <div class="inline-add hidden" id="core-contradiction-add-form">
           <input type="text" id="core-contradiction-input" name="coreContradiction" autocomplete="off" placeholder="输入新的核心矛盾" />
-          <button class="button primary small" id="confirm-add-core-contradiction">确认添加</button>
-          <button class="button secondary small" id="cancel-add-core-contradiction">取消</button>
+          <button type="button" class="button primary small" id="confirm-add-core-contradiction">确认添加</button>
+          <button type="button" class="button secondary small" id="cancel-add-core-contradiction">取消</button>
         </div>
         <div class="button-row button-subgroup">
-          <button class="button tertiary small" id="add-core-contradiction">新增核心矛盾</button>
-          <button class="button primary small" id="confirm-core-contradiction">确认核心矛盾</button>
+          <button type="button" class="button tertiary small" id="add-core-contradiction">新增核心矛盾</button>
+          <button type="button" class="button primary small" id="confirm-core-contradiction">确认核心矛盾</button>
         </div>
       </div>
 
@@ -588,12 +578,12 @@
           </div>
         </div>
         <div class="button-row button-subgroup">
-          <button class="button primary small" id="confirm-design-goal">确认设计目标</button>
+          <button type="button" class="button primary small" id="confirm-design-goal">确认设计目标</button>
         </div>
       </div>
       <p class="status-note" id="step2-status" aria-live="polite">当前：请选择并确认核心问题。</p>
       <div class="step-action-row">
-        <button class="button secondary small" id="back-to-setup">返回上一步</button>
+        <button type="button" class="button secondary small" id="back-to-setup">返回上一步</button>
       </div>
     </section>
 
@@ -707,10 +697,10 @@
         </div>
       </div>
       <p class="status-note hidden" id="unmapped-issues-note"></p>
-      <p class="status-note hidden" id="mapping-empty-note">当前确认的问题暂无可用映射，请返回上一步调整核心问题。</p>
+      <p class="status-note hidden" id="mapping-empty-note">请至少保留一条映射关系，结果包需要基于已确认的策略回应生成。</p>
       <div class="step-action-row">
-        <button class="button secondary small" id="back-to-judgment">返回上一步</button>
-        <button class="button primary" id="confirm-mapping">确认映射关系</button>
+        <button type="button" class="button secondary small" id="back-to-judgment">返回上一步</button>
+        <button type="button" class="button primary" id="confirm-mapping">确认映射关系</button>
       </div>
     </section>
 
@@ -730,7 +720,7 @@
             <span id="summary-confirmed-mapping" hidden>尚未确认映射关系</span>
           </div>
           <div class="module-actions">
-            <button class="button tertiary small" id="copy-report">复制汇报段落</button>
+            <button type="button" class="button tertiary small" id="copy-report">复制汇报段落</button>
             <span class="copy-feedback" id="copy-report-feedback" aria-live="polite"></span>
           </div>
         </div>
@@ -773,7 +763,7 @@
                 </div>
               </div>
               <div class="module-actions">
-                <button class="button tertiary small" id="copy-issues">复制问题清单</button>
+                <button type="button" class="button tertiary small" id="copy-issues">复制问题清单</button>
                 <span class="copy-feedback" id="copy-issues-feedback" aria-live="polite"></span>
               </div>
             </div>
@@ -786,7 +776,7 @@
                 <li>优化慢行路径与停留节点，提高社区公园的可达性和停留舒适度。</li>
               </ol>
               <div class="module-actions">
-                <button class="button tertiary small" id="copy-goals">复制设计目标</button>
+                <button type="button" class="button tertiary small" id="copy-goals">复制设计目标</button>
                 <span class="copy-feedback" id="copy-goals-feedback" aria-live="polite"></span>
               </div>
             </div>
@@ -842,7 +832,7 @@
             </div>
           </summary>
           <div class="module-actions">
-            <button class="button tertiary small" id="copy-strategies">复制策略清单</button>
+            <button type="button" class="button tertiary small" id="copy-strategies">复制策略清单</button>
             <span class="copy-feedback" id="copy-strategies-feedback" aria-live="polite"></span>
           </div>
           <ol class="strategy-list" id="final-strategy-list">
@@ -866,7 +856,7 @@
 
       </div>
       <div class="step-action-row">
-        <button class="button secondary small" id="return-adjust">返回上一步</button>
+        <button type="button" class="button secondary small" id="return-adjust">返回上一步</button>
       </div>
       <p class="status-note" id="final-status" aria-live="polite"></p>
     </section>
@@ -1355,11 +1345,14 @@
         1: '当前：正在设置推导方向',
         2: '当前：正在确认核心判断',
         3: '当前：正在确认映射关系',
-        4: '当前：正在生成汇报结果'
+        4: '当前：已生成策略结果包'
       };
       mainFlowCards.forEach(card => {
         const cardStep = parseInt(card.dataset.step, 10);
-        card.classList.toggle('active', cardStep === step);
+        const isActive = cardStep === step;
+        card.classList.toggle('active', isActive);
+        if (isActive) card.setAttribute('aria-current', 'step');
+        else card.removeAttribute('aria-current');
       });
       if (step2SubstepsContainer) {
         if (step === 2) {
@@ -1583,6 +1576,7 @@
 
     function addCoreIssue(text) {
       const card = createSelectableCard(text, '用户补充的核心问题，将与 AI 候选一起参与后续推导。');
+      card.dataset.custom = 'manual';
       coreIssueOptions.appendChild(card);
       hideInlineAddForms();
       setStep2Status('当前：已添加新的核心问题，并默认选中。');
@@ -1791,6 +1785,7 @@
       const selectedSet = new Set(selectedFocuses);
       preset.focusOptions.forEach(focus => {
         const button = document.createElement('button');
+        button.type = 'button';
         button.className = `option-button${selectedSet.has(focus) ? ' selected' : ''}`;
         button.dataset.value = focus;
         button.setAttribute('aria-pressed', selectedSet.has(focus) ? 'true' : 'false');
@@ -2040,6 +2035,16 @@
       return strategyMap[currentScenario] || `结合“${fragment}”相关的局部问题，完善空间组织、服务设施和管理提示，形成可落地的设计回应。`;
     }
 
+    function getGenericMappingForIssue(issue) {
+      const cleanIssue = issue || '补充核心问题';
+      return {
+        issue: cleanIssue,
+        audience: getScenarioDefaultAudience(),
+        need: `该问题会影响目标人群的到达、停留或活动体验，需要在后续空间组织中被明确回应。`,
+        strategy: `围绕“${cleanIssue}”补充针对性的空间组织、服务设施和管理提示，确保新增问题能够进入策略推导与汇报表达。`
+      };
+    }
+
     function appendMappingCard(mappingOptions, mapping, options = {}) {
       const card = document.createElement('div');
       card.className = 'selectable-card selected';
@@ -2144,6 +2149,26 @@
         const goalText = goal ? '1 个设计目标' : '设计目标待确认';
         summaryEvidenceLine.textContent = `依据：已确认 ${issueText}、${mappingText}、${goalText}`;
       }
+    }
+
+    function ensureGenericMappingsForSelectedIssues(selectedIssues = []) {
+      const mappingOptions = document.getElementById('mapping-options');
+      if (!mappingOptions) return;
+
+      const existingIssueSet = new Set(
+        Array.from(mappingOptions.querySelectorAll('.selectable-card'))
+          .map(card => getCardChoice(card))
+          .filter(Boolean)
+      );
+
+      selectedIssues.forEach(issue => {
+        if (!issue || existingIssueSet.has(issue)) return;
+        appendMappingCard(mappingOptions, getGenericMappingForIssue(issue), {
+          custom: 'manual',
+          observation: issue
+        });
+        existingIssueSet.add(issue);
+      });
     }
 
     function getCoreIssueDescription(card) {
@@ -2341,7 +2366,7 @@
 
       finalStrategyList.innerHTML = '';
 
-      const customStrategyCards = selectedMappingCards.filter(card => card.dataset.custom === 'summary');
+      const customStrategyCards = selectedMappingCards.filter(card => card.dataset.custom);
 
       if (!strategyNames.length && !customStrategyCards.length) {
         const item = document.createElement('li');
@@ -2357,14 +2382,14 @@
       });
 
       customStrategyCards.forEach(card => {
-          const issueName = getMappingFieldValue(card, '问题') || card.querySelector('h4')?.textContent.trim() || '场地细节问题';
-          const strategyAction = getMappingFieldValue(card, '对应策略');
-          if (!strategyAction) return;
-          finalStrategyList.appendChild(createStrategyItem('场地细节回应策略', {
-            relatedIssues: issueName,
-            action: strategyAction
-          }, issueName));
-        });
+        const issueName = getMappingFieldValue(card, '问题') || card.querySelector('h4')?.textContent.trim() || '补充核心问题';
+        const strategyAction = getMappingFieldValue(card, '对应策略');
+        if (!strategyAction) return;
+        finalStrategyList.appendChild(createStrategyItem('补充问题回应策略', {
+          relatedIssues: issueName,
+          action: strategyAction
+        }, issueName));
+      });
     }
 
     const scenarioDesignGoalMap = {
@@ -2408,9 +2433,9 @@
         const issue = getCardChoice(card);
         const goalText = designGoalMap[issue];
         if (goalText && !goalTexts.includes(goalText)) goalTexts.push(goalText);
-        if (!goalText && card.dataset.custom === 'summary') {
+        if (!goalText && card.dataset.custom) {
           const observation = card.dataset.observation || getMappingFieldValue(card, '问题');
-          const customGoal = `围绕“${observation}”形成精细化空间目标，提升场地使用的完整性与舒适度。`;
+          const customGoal = `围绕“${observation}”形成补充设计目标，确保新增问题在空间组织、服务设施和使用体验中得到回应。`;
           if (!goalTexts.includes(customGoal)) goalTexts.push(customGoal);
         }
       });
@@ -2526,9 +2551,16 @@
       return `${values.slice(0, -1).join('，')}，并${values[values.length - 1]}`;
     }
 
-    function getScenarioResponseText(selectedIssues, blueprint) {
+    function getScenarioResponseText(selectedIssues, blueprint, selectedMappingCards = []) {
       const responseMap = scenarioResponseByIssue[currentScenario] || scenarioResponseByIssue.petFriendly;
-      const responses = selectedIssues.map(issue => responseMap[issue]).filter(Boolean);
+      const responses = selectedMappingCards
+        .map(card => {
+          const issue = getCardChoice(card);
+          if (responseMap[issue]) return responseMap[issue];
+          if (card.dataset.custom) return getMappingFieldValue(card, '对应策略');
+          return '';
+        })
+        .filter(Boolean);
       return buildNaturalList(responses, blueprint.response, 3);
     }
 
@@ -2561,7 +2593,7 @@
       const locationText = getSummaryFieldText('#summary-location p');
       const reportAudience = audienceList.length ? limitListText(audienceList, blueprint.people, 5) : blueprint.people;
       const reportIssues = selectedIssues.length ? limitListText(selectedIssues, blueprint.conflict, 4) : blueprint.conflict;
-      const reportResponse = getScenarioResponseText(selectedIssues, blueprint);
+      const reportResponse = getScenarioResponseText(selectedIssues, blueprint, selectedMappingCards);
       const reportGoal = goals.length ? limitListText(goals, blueprint.experience, 2) : blueprint.experience;
       const placeIntro = locationText ? `${locationText}的${topicText}` : topicText;
 
@@ -2647,13 +2679,8 @@
     }
 
     function filterStep3MappingsBySelectedIssues(selectedIssues = []) {
+      ensureGenericMappingsForSelectedIssues(selectedIssues);
       const selectedIssueSet = new Set(selectedIssues);
-      const availableIssueSet = new Set(
-        Array.from(document.querySelectorAll('#mapping-options .selectable-card'))
-          .map(card => card.dataset.choice)
-          .filter(Boolean)
-      );
-      const unmappedIssues = selectedIssues.filter(issue => !availableIssueSet.has(issue));
       let visibleCount = 0;
 
       document.querySelectorAll('#mapping-options .selectable-card').forEach(card => {
@@ -2675,10 +2702,8 @@
         mappingEmptyNote.classList.toggle('hidden', visibleCount > 0);
       }
       if (unmappedIssuesNote) {
-        unmappedIssuesNote.textContent = unmappedIssues.length
-        ? `以下场地细节问题暂无预设映射，可先返回 Step 2 调整，或在后续版本中支持自定义映射：${unmappedIssues.join('、')}`
-          : '';
-        unmappedIssuesNote.classList.toggle('hidden', !unmappedIssues.length);
+        unmappedIssuesNote.textContent = '';
+        unmappedIssuesNote.classList.add('hidden');
       }
     }
 
@@ -3021,6 +3046,6 @@
     renderFocusOptionsForScenario(initialPreset, initialPreset.recommendedFocuses);
     updateScenarioUI();
     showStep(1, false);
-  </script>
+</script>
 </body>
 </html>
