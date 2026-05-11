@@ -229,9 +229,9 @@
     .report-output #report-copy-text.is-empty { text-indent: 0; color: var(--soft); }
     .evidence-strip { display: block; margin-top: 2px; padding-top: 8px; border-top: 1px solid color-mix(in oklch, var(--line) 42%, transparent); }
     .evidence-strip span { color: var(--soft); font-size: 0.78rem; line-height: 1.35; }
-    .full-strategy-output .strategy-list { gap: 8px; padding-left: 18px; }
-    .full-strategy-output .strategy-list li { padding: 10px 12px; background: color-mix(in oklch, var(--panel) 72%, var(--paper-2)); border-color: color-mix(in oklch, var(--line) 60%, transparent); }
-    .full-strategy-output .strategy-list p { font-size: 0.88rem; line-height: 1.42; }
+    .complete-strategy-card .strategy-list { gap: 8px; padding-left: 18px; }
+    .complete-strategy-card .strategy-list li { padding: 10px 12px; background: color-mix(in oklch, var(--panel) 72%, var(--paper-2)); border-color: color-mix(in oklch, var(--line) 60%, transparent); }
+    .complete-strategy-card .strategy-list p { font-size: 0.88rem; line-height: 1.42; }
     .strategy-meta { display: block; margin-top: 4px; color: var(--soft); font-size: 0.8rem; line-height: 1.35; }
     .strategy-action { margin-top: 5px; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
     #step-4-panel { background: var(--panel); border-color: color-mix(in oklch, var(--line-strong) 55%, transparent); }
@@ -300,7 +300,7 @@
     .strategy-list li { margin: 0; padding: 16px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
     .strategy-list p { margin-top: 6px; }
     .result-card.rationale-output { order: 1; }
-    .result-card.full-strategy-output { order: 2; }
+    .result-card.complete-strategy-card { order: 2; }
     .result-card.mapping-output { order: 3; }
     .derivation-summary-card { min-height: auto; background: var(--paper-2); }
     .derivation-summary-list { display: grid; gap: 10px; }
@@ -833,7 +833,7 @@
           </div>
         </details>
 
-        <details class="result-card core-output full-strategy-output support-details">
+        <details class="result-card core-output complete-strategy-card support-details">
           <summary>
             <div class="summary-copy">
               <h3>完整策略清单</h3>
