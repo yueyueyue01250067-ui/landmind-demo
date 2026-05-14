@@ -207,7 +207,6 @@
     .step-kicker { display: inline-flex; align-items: center; width: max-content; margin-bottom: 8px; color: var(--soft); font-size: 0.76rem; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
     .featured-card { background: var(--accent-soft); border: 1px solid color-mix(in oklch, var(--accent) 18%, transparent); }
     .result-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
-    .result-card.active-output { box-shadow: var(--shadow-md); border-color: var(--accent); }
     .result-card h3 { margin: 0; font-size: 1.1rem; color: var(--ink); text-wrap: balance; }
     .result-card h4 { margin: 0 0 10px; font-size: 0.98rem; color: var(--ink); }
     .result-card p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
@@ -302,7 +301,6 @@
     .derivation-summary-card { min-height: auto; background: var(--paper-2); }
     .derivation-summary-list { display: grid; gap: 10px; }
     .derivation-summary-list p { margin: 0; line-height: 1.55; }
-    .highlight-card { background: var(--accent-soft); border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent); box-shadow: var(--shadow-md); }
     @media (max-width: 1180px) {
       .page-body { grid-template-columns: 1fr; }
       .main-grid { flex-direction: column; }
@@ -1544,6 +1542,21 @@
       if (coreContradictionInput) coreContradictionInput.value = '';
     }
 
+    function handlePlainTextPaste(event) {
+      if (!event.currentTarget?.isContentEditable) return;
+      event.preventDefault();
+      const text = event.clipboardData?.getData('text/plain') || '';
+      if (!text) return;
+      const selection = window.getSelection();
+      if (!selection || !selection.rangeCount) {
+        event.currentTarget.textContent += text;
+        return;
+      }
+      selection.deleteFromDocument();
+      selection.getRangeAt(0).insertNode(document.createTextNode(text));
+      selection.collapseToEnd();
+    }
+
     function createSelectableCard(text, description = '') {
       const card = document.createElement('div');
       card.className = 'selectable-card selected';
@@ -1585,6 +1598,7 @@
     function addCoreContradiction(text) {
       coreContradictionOptions.querySelectorAll('.selectable-card').forEach(card => {
         card.classList.remove('selected');
+        card.setAttribute('aria-pressed', 'false');
         const marker = card.querySelector('.select-marker');
         if (marker) marker.textContent = '';
       });
@@ -2385,7 +2399,7 @@
         const issueName = getMappingFieldValue(card, '问题') || card.querySelector('h4')?.textContent.trim() || '补充核心问题';
         const strategyAction = getMappingFieldValue(card, '对应策略');
         if (!strategyAction) return;
-        finalStrategyList.appendChild(createStrategyItem('补充问题回应策略', {
+        finalStrategyList.appendChild(createStrategyItem(`补充问题回应：${issueName}`, {
           relatedIssues: issueName,
           action: strategyAction
         }, issueName));
@@ -2858,6 +2872,7 @@
           field.removeAttribute('role');
           field.removeAttribute('aria-label');
           field.removeAttribute('aria-multiline');
+          field.removeEventListener('paste', handlePlainTextPaste);
         });
       });
       saveSummaryBtn.classList.add('hidden');
@@ -2879,6 +2894,7 @@
           field.setAttribute('role', 'textbox');
           field.setAttribute('aria-label', `编辑${label}`);
           field.setAttribute('aria-multiline', 'true');
+          field.addEventListener('paste', handlePlainTextPaste);
         });
       });
       editSummaryBtn.classList.add('hidden');
